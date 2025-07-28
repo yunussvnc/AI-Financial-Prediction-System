@@ -1,3 +1,10 @@
+# Telegram ve AI için eksik paketler
+python-telegram-bot
+schedule
+yfinance
+xgboost
+tensorflow
+google-generativeai
 # Core dependencies
 streamlit>=1.28.0
 pandas>=2.0.0
@@ -26,7 +33,6 @@ schedule>=1.2.0
 psutil>=5.9.0
 websocket-client>=1.6.0
 tensorflow>=2.13.0
-smtplib-ssl>=1.0.0
 python-telegram-bot>=20.7.0
 
 # Advanced ML and optimization
