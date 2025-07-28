@@ -83,6 +83,10 @@ try:
     genai.configure(api_key=GEMINI_API_KEY)
     GEMINI_MODEL = genai.GenerativeModel('gemini-pro')
     print("✅ Gemini AI başarıyla yüklendi ve yapılandırıldı")
+except Exception as e:
+    GEMINI_ENABLED = False
+    GEMINI_MODEL = None
+    print(f"❌ Gemini AI hatası: {e}")
 
 # Kripto Trading Bot entegrasyonu
 try:
