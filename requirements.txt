@@ -17,6 +17,7 @@ ta>=0.10.2
 pandas-ta>=0.3.14b0
 scikit-learn>=1.3.0
 xgboost>=2.0.0
+feedparser>=6.0.10
 
 # Advanced features
 python-binance>=1.0.17
@@ -41,6 +42,7 @@ keras>=2.15.0
 matplotlib>=3.7.0
 seaborn>=0.12.0
 altair>=5.1.0
+mplfinance>=0.12.9
 
 # Database and caching
 redis>=5.0.0
@@ -131,6 +133,7 @@ holoviews>=1.18.0
 # Real-time processing
 kafka-python>=2.0.2
 websockets>=11.0.0
+finnhub-python>=2.4.0
 
 # Caching and optimization
 joblib>=1.3.0
