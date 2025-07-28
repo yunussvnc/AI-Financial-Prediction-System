@@ -4,9 +4,9 @@ Token'ınızı buraya girin
 """
 
 # Telegram Bot Token'ınızı buraya girin
-TELEGRAM_BOT_TOKEN = "7929856027:AAENP2EyDDngWgH3a9matn27ITRZ01iltWo"
+TELEGRAM_BOT_TOKEN = "8378885062:AAEPRyAzczwMjCHA0lGdDGfstzNn7gLaZEY"
 
-# ✅ Token başarıyla güncellendi!
+# ✅ Yeni bot token'ı güncellendi!
 
 # Chat ID'niz (bot'a /start yazdığınızda otomatik bulunur)
 TELEGRAM_CHAT_ID = None  # Otomatik bulunacak
