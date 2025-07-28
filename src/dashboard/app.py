@@ -375,6 +375,10 @@ class ModernDashboardApp:
             "MATICUSDT", "LTCUSDT", "ATOMUSDT", "LINKUSDT", "UNIUSDT"
         ] if CRYPTO_ENABLED else []
         
+        # Finnhub API başlatıcı
+        if FINNHUB_ENABLED:
+            self.finnhub_api = None  # API key girildikten sonra başlatılacak
+        
     def get_prediction(self, symbol: str, interval: str) -> Optional[Dict]:
         """API'den tahmin alır"""
         try:
