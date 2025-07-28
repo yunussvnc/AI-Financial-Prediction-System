@@ -6,8 +6,96 @@ Telegram Bot Bildirim Sistemi
 import asyncio
 import logging
 from datetime import datetime, timedelta
-from typing import List, Dict, Optional
+from typing import List, Dict, Optional, Any
 import json
+from datetime import datetime
+from dataclasses import dataclass
+from enum import Enum
+import logging
+import os
+import asyncio
+
+    def _save_settings(self):
+        """Ayarları kaydet"""
+        try:
+            settings = {
+                'chat_ids': self.chat_ids,
+                'user_settings': self.user_settings
+            }
+            
+            with open(self.settings_file, 'w') as f:
+                json.dump(settings, f, indent=2)
+                
+        except Exception as e:
+            logger.error(f"❌ Ayar kaydetme hatası: {e}")
+    
+    async def send_urgent_alert(self, message: str, priority: str = "HIGH"):
+        """Acil uyarı gönder - tüm kullanıcılara anında"""
+        try:
+            if not self.bot:
+                logger.warning("⚠️ Bot başlatılmamış")
+                return False
+            
+            # Acil mesaj formatı
+            urgent_message = f"""
+🚨🚨 ACIL TİCARET UYARISI 🚨🚨
+
+{message}
+
+⚡ Öncelik: {priority}
+🕐 Zaman: {datetime.now().strftime('%H:%M:%S')}
+
+Bu bir otomatik AI bildirimidir.
+Hemen değerlendirin!
+            """
+            
+            # Tüm aktif kullanıcılara gönder
+            sent_count = 0
+            for chat_id in self.chat_ids:
+                try:
+                    await self.bot.send_message(
+                        chat_id=chat_id,
+                        text=urgent_message,
+                        parse_mode='Markdown'
+                    )
+                    sent_count += 1
+                    
+                except Exception as e:
+                    logger.error(f"❌ Kullanıcıya acil mesaj gönderme hatası {chat_id}: {e}")
+            
+            logger.info(f"🚨 Acil uyarı gönderildi: {sent_count} kullanıcı")
+            return sent_count > 0
+            
+        except Exception as e:
+            logger.error(f"❌ Acil uyarı gönderme hatası: {e}")
+            return False
+    
+    def send_urgent_alert_sync(self, message: str, priority: str = "HIGH"):
+        """Senkron acil uyarı gönderimi (scheduler için)"""
+        try:
+            if not TELEGRAM_AVAILABLE:
+                logger.info(f"📱 Simülasyon - Acil uyarı: {message[:50]}...")
+                return True
+            
+            import asyncio
+            
+            # Event loop kontrolü
+            try:
+                loop = asyncio.get_running_loop()
+                # Zaten çalışan loop varsa task oluştur
+                task = loop.create_task(self.send_urgent_alert(message, priority))
+                return task
+            except RuntimeError:
+                # Loop yoksa yeni loop oluştur
+                loop = asyncio.new_event_loop()
+                asyncio.set_event_loop(loop)
+                result = loop.run_until_complete(self.send_urgent_alert(message, priority))
+                loop.close()
+                return result
+                
+        except Exception as e:
+            logger.error(f"❌ Senkron acil uyarı hatası: {e}")
+            return Falseon
 import os
 from dataclasses import dataclass
 
@@ -418,6 +506,74 @@ async def test_telegram_bot():
         print(f"✅ Test uyarısı gönderildi: {alert.title}")
     
     print("🎉 Test tamamlandı!")
+
+    async def send_urgent_alert(self, message: str, priority: str = "HIGH"):
+        """Acil uyarı gönder - tüm kullanıcılara anında"""
+        try:
+            if not self.bot:
+                logger.warning("⚠️ Bot başlatılmamış")
+                return False
+            
+            # Acil mesaj formatı
+            urgent_message = f"""
+🚨🚨 ACIL TİCARET UYARISI 🚨🚨
+
+{message}
+
+⚡ Öncelik: {priority}
+🕐 Zaman: {datetime.now().strftime('%H:%M:%S')}
+
+Bu bir otomatik AI bildirimidir.
+Hemen değerlendirin!
+            """
+            
+            # Tüm aktif kullanıcılara gönder
+            sent_count = 0
+            for chat_id in self.chat_ids:
+                try:
+                    await self.bot.send_message(
+                        chat_id=chat_id,
+                        text=urgent_message,
+                        parse_mode='Markdown'
+                    )
+                    sent_count += 1
+                    
+                except Exception as e:
+                    logger.error(f"❌ Kullanıcıya acil mesaj gönderme hatası {chat_id}: {e}")
+            
+            logger.info(f"🚨 Acil uyarı gönderildi: {sent_count} kullanıcı")
+            return sent_count > 0
+            
+        except Exception as e:
+            logger.error(f"❌ Acil uyarı gönderme hatası: {e}")
+            return False
+    
+    def send_urgent_alert_sync(self, message: str, priority: str = "HIGH"):
+        """Senkron acil uyarı gönderimi (scheduler için)"""
+        try:
+            if not TELEGRAM_AVAILABLE:
+                logger.info(f"📱 Simülasyon - Acil uyarı: {message[:50]}...")
+                return True
+            
+            import asyncio
+            
+            # Event loop kontrolü
+            try:
+                loop = asyncio.get_running_loop()
+                # Zaten çalışan loop varsa task oluştur
+                task = loop.create_task(self.send_urgent_alert(message, priority))
+                return task
+            except RuntimeError:
+                # Loop yoksa yeni loop oluştur
+                loop = asyncio.new_event_loop()
+                asyncio.set_event_loop(loop)
+                result = loop.run_until_complete(self.send_urgent_alert(message, priority))
+                loop.close()
+                return result
+                
+        except Exception as e:
+            logger.error(f"❌ Senkron acil uyarı hatası: {e}")
+            return False
 
 if __name__ == "__main__":
     # Async test çalıştır
