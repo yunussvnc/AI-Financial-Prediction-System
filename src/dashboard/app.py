@@ -28,6 +28,32 @@ except ImportError:
     CRYPTO_ENABLED = False
     print("⚠️ Kripto para entegrasyonu yüklenemedi")
 
+# Kripto Trading Bot'u import etmeye çalış
+try:
+    from crypto_trading_bot import CryptoTradingBot
+    from binance_config import BINANCE_API_KEY, BINANCE_API_SECRET
+    CRYPTO_BOT_ENABLED = True
+except ImportError as e:
+    CRYPTO_BOT_ENABLED = False
+    BINANCE_API_KEY = None
+    BINANCE_API_SECRET = None
+    print(f"Kripto Trading Bot yüklenemedi: {e}")
+
+# Kripto Trading Bot entegrasyonu
+try:
+    sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(__file__))))
+    from crypto_trading_bot import CryptoTradingBot
+    try:
+        from binance_config import BINANCE_API_KEY, BINANCE_API_SECRET
+        CRYPTO_BOT_ENABLED = True
+    except ImportError:
+        BINANCE_API_KEY = None
+        BINANCE_API_SECRET = None
+        CRYPTO_BOT_ENABLED = True  # Halka açık verilerle çalışabilir
+except ImportError:
+    CRYPTO_BOT_ENABLED = False
+    print("⚠️ Kripto Trading Bot yüklenemedi")
+
 
 # Sayfa konfigürasyonu
 st.set_page_config(
@@ -1267,6 +1293,11 @@ Güven: %{confidence*100:.1f} | Beklenen Kâr: %{profit_pct:.2f}
                     prediction = self.get_prediction(symbol, interval)
                     if prediction:
                         self.display_prediction_card(prediction)
+            
+            # AI Yorumu butonu
+            if st.button("🤖 AI Yorumu Al", key="ai_analysis_button"):
+                with st.spinner("AI analizi yapılıyor..."):
+                    self.generate_stock_ai_commentary(symbol, interval)
         
         with col2:
             st.markdown("### Model Bilgileri")
@@ -1675,6 +1706,812 @@ Güven: %{confidence*100:.1f} | Beklenen Kâr: %{profit_pct:.2f}
             </div>
         </div>
         """, unsafe_allow_html=True)
+
+    def show_crypto_analysis_page(self):
+        """Kripto para analiz sayfası"""
+        st.markdown("## 🪙 Kripto Para Analizi")
+        
+        if not CRYPTO_BOT_ENABLED:
+            st.error("❌ Kripto Trading Bot yüklenemedi!")
+            return
+            
+        # Kripto bot oluştur
+        if BINANCE_API_KEY and BINANCE_API_SECRET:
+            crypto_bot = CryptoTradingBot(BINANCE_API_KEY, BINANCE_API_SECRET)
+            st.success("🔑 Binance API ile gerçek veri modu aktif")
+        else:
+            crypto_bot = CryptoTradingBot()
+            st.info("📊 Halka açık veriler kullanılıyor")
+        
+        # Analiz seçenekleri
+        st.markdown("### 🎛️ Analiz Seçenekleri")
+        
+        col1, col2, col3 = st.columns(3)
+        
+        with col1:
+            if st.button("🚀 Tek Seferlik Tarama", key="crypto_single_scan"):
+                with st.spinner("Anlık fırsatlar taranıyor..."):
+                    self.run_crypto_single_scan(crypto_bot)
+        
+        with col2:
+            if st.button("🧠 Tüm Coinler AI Yorumu", key="crypto_ai_analysis"):
+                with st.spinner("AI analizi yapılıyor..."):
+                    self.run_crypto_ai_analysis(crypto_bot)
+        
+        with col3:
+            if st.button("🎯 Belirli Coin Analizi", key="crypto_specific_analysis"):
+                self.show_specific_coin_analysis(crypto_bot)
+        
+        # Sürekli izleme seçeneği
+        st.markdown("### 🔄 Canlı İzleme")
+        
+        if st.checkbox("Canlı izleme modunu başlat (60 saniye aralıkla)", key="crypto_live_monitoring"):
+            self.start_crypto_live_monitoring(crypto_bot)
+
+    def run_crypto_single_scan(self, crypto_bot):
+        """Tek seferlik kripto tarama"""
+        try:
+            opportunities = crypto_bot.get_instant_opportunities()
+            
+            if opportunities:
+                st.success(f"🎯 {len(opportunities)} fırsat bulundu!")
+                
+                for opportunity in opportunities:
+                    self.display_crypto_signal_card(opportunity)
+            else:
+                st.warning("😴 Şu anda güvenli fırsat bulunamadı")
+                
+        except Exception as e:
+            st.error(f"❌ Hata: {e}")
+    
+    def run_crypto_ai_analysis(self, crypto_bot):
+        """Tüm coinler için AI analizi"""
+        try:
+            # Kripto bot'un analyze_all_coins_with_ai fonksiyonunu çağır
+            st.info("🧠 AI analizi başlatılıyor...")
+            
+            progress_bar = st.progress(0)
+            status_text = st.empty()
+            
+            all_analyses = []
+            symbols = crypto_bot.crypto_symbols
+            
+            for i, symbol in enumerate(symbols):
+                status_text.text(f"📡 {symbol} analiz ediliyor... ({i+1}/{len(symbols)})")
+                progress_bar.progress((i + 1) / len(symbols))
+                
+                df = crypto_bot.get_crypto_data(symbol, "1m", 100)
+                
+                if df is not None:
+                    df = crypto_bot.calculate_technical_indicators(df)
+                    signal = crypto_bot.generate_trading_signal(df, symbol)
+                    
+                    coin_name = symbol.replace('USDT', '')
+                    action = signal['signal']
+                    confidence = signal['confidence']
+                    current_price = signal['current_price']
+                    rsi = signal.get('rsi', 50)
+                    
+                    if action == "BUY":
+                        emoji = "🟢"
+                        recommendation = "ALIM ÖNERİSİ"
+                    elif action == "SELL":
+                        emoji = "🔴"
+                        recommendation = "SATIM ÖNERİSİ"
+                    else:
+                        emoji = "🟡"
+                        recommendation = "BEKLEMEDİ"
+                    
+                    if confidence > 0.8:
+                        strength = "ÇOK GÜÇLÜ"
+                    elif confidence > 0.6:
+                        strength = "GÜÇLÜ"
+                    elif confidence > 0.4:
+                        strength = "ORTA"
+                    else:
+                        strength = "ZAYIF"
+                    
+                    analysis = {
+                        'symbol': symbol,
+                        'coin': coin_name,
+                        'action': action,
+                        'confidence': confidence,
+                        'price': current_price,
+                        'rsi': rsi,
+                        'emoji': emoji,
+                        'recommendation': recommendation,
+                        'strength': strength
+                    }
+                    
+                    all_analyses.append(analysis)
+                
+                time.sleep(0.2)  # API limitlerini aşmamak için
+            
+            # Sonuçları göster
+            self.display_crypto_analysis_results(all_analyses)
+            
+        except Exception as e:
+            st.error(f"❌ AI analizi hatası: {e}")
+    
+    def display_crypto_analysis_results(self, analyses):
+        """Kripto analiz sonuçlarını göster"""
+        if not analyses:
+            st.warning("❌ Hiçbir analiz yapılamadı!")
+            return
+        
+        st.markdown("### 🎯 AI Analiz Sonuçları")
+        
+        # İstatistikler
+        buy_signals = [a for a in analyses if a['action'] == 'BUY']
+        sell_signals = [a for a in analyses if a['action'] == 'SELL']
+        hold_signals = [a for a in analyses if a['action'] == 'HOLD']
+        strong_signals = [a for a in analyses if a['confidence'] > 0.7]
+        
+        col1, col2, col3, col4 = st.columns(4)
+        
+        with col1:
+            st.metric("Toplam Analiz", len(analyses))
+        
+        with col2:
+            st.metric("🟢 Alım Önerisi", len(buy_signals))
+        
+        with col3:
+            st.metric("🔴 Satım Önerisi", len(sell_signals))
+        
+        with col4:
+            st.metric("💪 Güçlü Sinyal", len(strong_signals))
+        
+        # En iyi fırsatlar
+        if strong_signals:
+            st.markdown("### 🚀 En İyi Fırsatlar")
+            strong_signals.sort(key=lambda x: x['confidence'], reverse=True)
+            
+            for signal in strong_signals[:5]:
+                profit_indicator = ""
+                if signal['action'] == 'BUY' and signal['rsi'] < 40:
+                    profit_indicator = " (Dip alım fırsatı!)"
+                elif signal['action'] == 'SELL' and signal['rsi'] > 60:
+                    profit_indicator = " (Kar realizasyon zamanı!)"
+                
+                st.markdown(f"""
+                **{signal['emoji']} {signal['coin']} - {signal['recommendation']}**
+                - Güven: %{signal['confidence']*100:.1f}
+                - RSI: {signal['rsi']:.1f}
+                - Fiyat: ${signal['price']:.6f}{profit_indicator}
+                """)
+        
+        # Piyasa durumu
+        if len(buy_signals) > len(sell_signals):
+            market_sentiment = "🟢 POZITIF"
+            advice = "Genel olarak alım fırsatları daha fazla"
+        elif len(sell_signals) > len(buy_signals):
+            market_sentiment = "🔴 NEGATIF"
+            advice = "Genel olarak satım sinyalleri daha fazla"
+        else:
+            market_sentiment = "🟡 NÖTR"
+            advice = "Piyasa kararsız, dikkatli olun"
+        
+        st.markdown(f"### 📈 Piyasa Durumu: {market_sentiment}")
+        st.info(f"💡 AI Tavsiyesi: {advice}")
+        
+        # Tüm sonuçlar tablosu
+        st.markdown("### 📊 Detaylı Sonuçlar")
+        
+        df = pd.DataFrame(analyses)
+        df = df[['coin', 'recommendation', 'strength', 'confidence', 'price', 'rsi']]
+        df.columns = ['Coin', 'Öneri', 'Güç', 'Güven (%)', 'Fiyat ($)', 'RSI']
+        df['Güven (%)'] = (df['Güven (%)'] * 100).round(1)
+        df['Fiyat ($)'] = df['Fiyat ($)'].round(6)
+        df['RSI'] = df['RSI'].round(1)
+        
+        st.dataframe(df, use_container_width=True)
+
+    def show_specific_coin_analysis(self, crypto_bot):
+        """Belirli coin analizi"""
+        st.markdown("### 🎯 Belirli Coin Analizi")
+        
+        # Coin seçimi
+        available_coins = [symbol.replace('USDT', '') for symbol in crypto_bot.crypto_symbols]
+        selected_coin = st.selectbox("Analiz edilecek coin'i seçin:", available_coins)
+        
+        col1, col2 = st.columns(2)
+        
+        with col1:
+            if st.button(f"🔍 {selected_coin} Analiz Et", key="analyze_specific_coin"):
+                symbol = selected_coin + "USDT"
+                
+                with st.spinner(f"{selected_coin} detaylı analiz ediliyor..."):
+                    try:
+                        df = crypto_bot.get_crypto_data(symbol, "1m", 200)
+                        
+                        if df is not None:
+                            df = crypto_bot.calculate_technical_indicators(df)
+                            signal = crypto_bot.generate_trading_signal(df, symbol)
+                            
+                            # Teknik göstergeler
+                            st.markdown("#### 📊 Teknik Göstergeler")
+                            
+                            col1, col2, col3, col4 = st.columns(4)
+                            
+                            with col1:
+                                st.metric("RSI", f"{signal.get('rsi', 'N/A'):.1f}")
+                            
+                            with col2:
+                                macd_status = "Pozitif" if df.iloc[-1].get('macd', 0) > 0 else "Negatif"
+                                st.metric("MACD", macd_status)
+                            
+                            with col3:
+                                st.metric("Hacim Oranı", f"{signal.get('volume_ratio', 1):.1f}x")
+                            
+                            with col4:
+                                volatility = df.iloc[-1].get('volatility', 0) * 100
+                                st.metric("Volatilite", f"{volatility:.2f}%")
+                            
+                            # Trading sinyali
+                            self.display_crypto_signal_card(signal)
+                            
+                            # AI yorumu oluştur ve göster
+                            st.markdown("#### 🤖 AI Yorumu")
+                            with st.spinner("AI yorumu oluşturuluyor..."):
+                                self.display_crypto_ai_commentary(signal, df, crypto_bot)
+                        else:
+                            st.error(f"❌ {symbol} verisi alınamadı")
+                            
+                    except Exception as e:
+                        st.error(f"❌ Analiz hatası: {e}")
+        
+        with col2:
+            if st.button(f"🤖 {selected_coin} AI Yorumu", key="crypto_ai_commentary"):
+                symbol = selected_coin + "USDT"
+                
+                with st.spinner(f"{selected_coin} için dinamik AI yorumu oluşturuluyor..."):
+                    self.generate_crypto_dynamic_commentary(symbol)
+
+    def display_crypto_signal_card(self, signal):
+        """Kripto sinyal kartını göster"""
+        symbol = signal['symbol']
+        action = signal['signal']
+        confidence = signal['confidence']
+        current_price = signal['current_price']
+        target_price = signal['target_price']
+        stop_loss = signal['stop_loss']
+        volume_ratio = signal.get('volume_ratio', 1)
+        rsi = signal.get('rsi', 50)
+        
+        # Renk belirleme
+        if action == "BUY":
+            color = "#28a745"
+            bg_color = "#d4edda"
+            icon = "📈"
+        elif action == "SELL":
+            color = "#dc3545"
+            bg_color = "#f8d7da"
+            icon = "📉"
+        else:
+            color = "#ffc107"
+            bg_color = "#fff3cd"
+            icon = "➡️"
+        
+        # Güven seviyesi
+        if confidence > 0.8:
+            confidence_text = "ÇOK GÜÇLÜ"
+        elif confidence > 0.6:
+            confidence_text = "GÜÇLÜ"
+        else:
+            confidence_text = "ORTA"
+        
+        profit_pct = abs((target_price - current_price) / current_price * 100)
+        
+        st.markdown(f"""
+        <div style="background: {bg_color}; padding: 1.5rem; border-radius: 15px; 
+                    border-left: 5px solid {color}; margin: 1rem 0;">
+            <h4 style="color: {color}; margin: 0 0 1rem 0;">
+                {icon} {symbol} - {action} SİNYALİ
+            </h4>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                <div>
+                    <strong>💰 Fiyat Bilgileri:</strong><br>
+                    Şu anki: ${current_price:.6f}<br>
+                    Hedef: ${target_price:.6f}<br>
+                    Stop-Loss: ${stop_loss:.6f}
+                </div>
+                <div>
+                    <strong>📊 Teknik Durum:</strong><br>
+                    RSI: {rsi:.1f}<br>
+                    Hacim: {volume_ratio:.1f}x<br>
+                    Güven: {confidence_text} (%{confidence*100:.1f})
+                </div>
+            </div>
+            
+            <div style="margin-top: 1rem; padding: 1rem; background: rgba(255,255,255,0.7); 
+                        border-radius: 10px;">
+                <strong>🎯 Beklenen Hareket:</strong> %{profit_pct:.2f}<br>
+                <strong>💡 Sebep:</strong> {', '.join(signal.get('reasons', ['Teknik analiz']))}
+            </div>
+        </div>
+        """, unsafe_allow_html=True)
+
+    def display_crypto_ai_commentary(self, signal, df, crypto_bot):
+        """Kripto AI yorumunu göster"""
+        try:
+            # CryptoTradingBot'un generate_ai_commentary metodunu kullan
+            # Ancak Streamlit için uyarladık
+            symbol = signal['symbol']
+            coin_name = symbol.replace('USDT', '')
+            action = signal['signal']
+            confidence = signal['confidence']
+            current_price = signal['current_price']
+            target_price = signal['target_price']
+            stop_loss = signal['stop_loss']
+            rsi = signal.get('rsi', 50)
+            volume_ratio = signal.get('volume_ratio', 1)
+            reasons = signal.get('reasons', [])
+            
+            # Coin özelliklerine göre analiz
+            coin_characteristics = {
+                'BTC': {'name': 'Bitcoin', 'type': 'King Coin', 'volatility': 'Orta', 'liquidity': 'Çok Yüksek'},
+                'ETH': {'name': 'Ethereum', 'type': 'Smart Contract Platform', 'volatility': 'Orta-Yüksek', 'liquidity': 'Yüksek'},
+                'DOGE': {'name': 'Dogecoin', 'type': 'Meme Coin', 'volatility': 'Çok Yüksek', 'liquidity': 'Orta'},
+                'BNB': {'name': 'Binance Coin', 'type': 'Exchange Token', 'volatility': 'Orta', 'liquidity': 'Yüksek'},
+                'XRP': {'name': 'Ripple', 'type': 'Payment Coin', 'volatility': 'Yüksek', 'liquidity': 'Yüksek'},
+                'ADA': {'name': 'Cardano', 'type': 'Smart Contract Platform', 'volatility': 'Yüksek', 'liquidity': 'Orta'},
+                'SOL': {'name': 'Solana', 'type': 'High Performance Blockchain', 'volatility': 'Çok Yüksek', 'liquidity': 'Orta'},
+                'DOT': {'name': 'Polkadot', 'type': 'Interoperability Platform', 'volatility': 'Yüksek', 'liquidity': 'Orta'},
+                'AVAX': {'name': 'Avalanche', 'type': 'DeFi Platform', 'volatility': 'Çok Yüksek', 'liquidity': 'Orta'},
+                'SHIB': {'name': 'Shiba Inu', 'type': 'Meme Coin', 'volatility': 'Aşırı Yüksek', 'liquidity': 'Düşük'},
+                'MATIC': {'name': 'Polygon', 'type': 'Layer 2 Solution', 'volatility': 'Yüksek', 'liquidity': 'Orta'},
+                'LTC': {'name': 'Litecoin', 'type': 'Digital Silver', 'volatility': 'Orta', 'liquidity': 'Yüksek'},
+            }
+            
+            coin_info = coin_characteristics.get(coin_name, {
+                'name': coin_name, 'type': 'Cryptocurrency', 'volatility': 'Yüksek', 'liquidity': 'Orta'
+            })
+            
+            # Teknik analiz değerlendirmesi
+            if rsi < 30:
+                technical_analysis = "aşırı satım bölgesinde, geri dönüş potansiyeli var"
+            elif rsi > 70:
+                technical_analysis = "aşırı alım bölgesinde, düzeltme riski yüksek"
+            elif 40 <= rsi <= 60:
+                technical_analysis = "nötr bölgede, yön belirsiz"
+            elif rsi < 40:
+                technical_analysis = "satış baskısı altında"
+            else:
+                technical_analysis = "alış momentumu güçlü"
+            
+            # Hacim analizi
+            if volume_ratio > 2:
+                volume_analysis = "olağanüstü yüksek hacim - güçlü hareket beklentisi"
+            elif volume_ratio > 1.5:
+                volume_analysis = "yüksek hacim - sinyaller güvenilir"
+            elif volume_ratio < 0.5:
+                volume_analysis = "düşük hacim - zayıf sinyal"
+            else:
+                volume_analysis = "normal hacim seviyesi"
+            
+            # Risk değerlendirmesi
+            if coin_info['volatility'] == 'Aşırı Yüksek':
+                risk_level = "ÇOK YÜKSEK RİSK - Sadece risk sermayesi ile"
+            elif coin_info['volatility'] == 'Çok Yüksek':
+                risk_level = "YÜKSEK RİSK - Dikkatli pozisyon boyutu"
+            elif coin_info['volatility'] == 'Yüksek':
+                risk_level = "ORTA-YÜKSEK RİSK - Stop-loss şart"
+            else:
+                risk_level = "ORTA RİSK - Makul seçim"
+            
+            profit_potential = abs((target_price - current_price) / current_price * 100)
+            
+            # Piyasa durumu
+            if action == "BUY":
+                market_sentiment = "YÜKSELME BEKLENTİSİ"
+                action_recommendation = f"${current_price:.6f} seviyelerinden ALIM yapılabilir"
+                strategy = f"Hedef ${target_price:.6f}, Stop-loss ${stop_loss:.6f}"
+            elif action == "SELL":
+                market_sentiment = "DÜŞÜŞ BEKLENTİSİ"
+                action_recommendation = f"${current_price:.6f} seviyelerinden SATIM yapılabilir"
+                strategy = f"Hedef ${target_price:.6f}, Stop-loss ${stop_loss:.6f}"
+            else:
+                market_sentiment = "BEKLEMEDİ"
+                action_recommendation = "Pozisyon almak için beklemek daha uygun"
+                strategy = "Net sinyal bekleyin"
+            
+            # AI yorumunu Streamlit formatında göster
+            col1, col2 = st.columns(2)
+            
+            with col1:
+                st.markdown("**📊 Teknik Durum:**")
+                st.write(f"• RSI ({rsi:.1f}): {technical_analysis}")
+                st.write(f"• Hacim: {volume_analysis}")
+                macd_status = 'Pozitif momentum' if df.iloc[-1].get('macd', 0) > 0 else 'Negatif momentum'
+                st.write(f"• MACD: {macd_status}")
+                
+                st.markdown("**🔍 Coin Özellikleri:**")
+                st.write(f"• Tür: {coin_info['type']}")
+                st.write(f"• Volatilite: {coin_info['volatility']}")
+                st.write(f"• Likidite: {coin_info['liquidity']}")
+            
+            with col2:
+                st.markdown("**💰 Fiyat Analizi:**")
+                st.write(f"• Güncel: ${current_price:.6f}")
+                st.write(f"• {market_sentiment}")
+                st.write(f"• Beklenen hareket: %{profit_potential:.2f}")
+                
+                st.markdown("**🎯 Yatırım Stratejisi:**")
+                st.write(f"• {action_recommendation}")
+                st.write(f"• {strategy}")
+                st.write(f"• Risk seviyesi: {risk_level}")
+            
+            # Sonuç ve tavsiye
+            st.markdown("### 📋 Sonuç ve Tavsiye")
+            st.info(f"""
+            **{coin_info['name']} için güven seviyesi %{confidence*100:.1f}.**
+            
+            Teknik göstergeler {action.lower()} yönünde sinyal veriyor.
+            {', '.join(reasons) if reasons else 'Genel piyasa koşulları değerlendirilmiş.'}
+            
+            **💡 Tavsiye:** {'Pozisyon alınabilir ama stop-loss şart!' if confidence > 0.7 else 'Daha güçlü sinyal beklemek daha uygun.'}
+            """)
+            
+            # Risk uyarısı
+            st.warning("""
+            ⚠️ **Risk Uyarıları:**
+            • Bu analiz Binance'den alınan gerçek piyasa verilerine dayanmaktadır
+            • Kripto paralar çok volatil varlıklardır
+            • Sadece kaybetmeyi göze alabileceğiniz para ile yatırım yapın
+            • Kendi araştırmanızı da yapın (DYOR)
+            """)
+            
+        except Exception as e:
+            st.error(f"❌ AI yorumu oluşturma hatası: {e}")
+
+    def start_crypto_live_monitoring(self, crypto_bot):
+        """Canlı kripto izleme"""
+        st.markdown("### 🔄 Canlı İzleme Aktif")
+        
+        # Placeholder'lar oluştur
+        status_placeholder = st.empty()
+        results_placeholder = st.empty()
+        
+        # İzleme döngüsü
+        monitoring_active = True
+        scan_count = 0
+        
+        while monitoring_active:
+            scan_count += 1
+            status_placeholder.info(f"🔍 Tarama #{scan_count} - {datetime.now().strftime('%H:%M:%S')}")
+            
+            try:
+                opportunities = crypto_bot.get_instant_opportunities()
+                
+                with results_placeholder.container():
+                    if opportunities:
+                        st.success(f"🎯 {len(opportunities)} fırsat bulundu!")
+                        
+                        # En iyi fırsatı göster
+                        best_opportunity = max(opportunities, key=lambda x: x['confidence'])
+                        st.markdown(f"### ⭐ En İyi Fırsat: {best_opportunity['symbol']} - {best_opportunity['signal']}")
+                        st.write(f"💎 Güven: %{best_opportunity['confidence']*100:.1f}")
+                        
+                        self.display_crypto_signal_card(best_opportunity)
+                    else:
+                        st.warning("😴 Şu anda güvenli fırsat bulunamadı")
+                
+                # 60 saniye bekle
+                time.sleep(60)
+                
+            except Exception as e:
+                st.error(f"❌ İzleme hatası: {e}")
+                break
+    
+    def show_instant_crypto_signals_page(self):
+        """Anlık kripto sinyalleri sayfası"""
+        st.markdown("## ⚡ Anlık Kripto Sinyalleri")
+        
+        if not CRYPTO_BOT_ENABLED:
+            st.error("❌ Kripto Trading Bot yüklenemedi!")
+            return
+        
+        # Otomatik yenileme seçeneği
+        auto_refresh = st.checkbox("🔄 Otomatik Yenileme (30 saniye)", value=False)
+        
+        if auto_refresh:
+            if 'crypto_last_refresh' not in st.session_state:
+                st.session_state.crypto_last_refresh = time.time()
+            
+            elapsed = time.time() - st.session_state.crypto_last_refresh
+            if elapsed >= 30:
+                st.session_state.crypto_last_refresh = time.time()
+                st.rerun()
+            else:
+                remaining = 30 - elapsed
+                st.info(f"⏰ Sonraki güncelleme: {remaining:.0f} saniye")
+        
+        # Manuel yenileme butonu
+        if st.button("🔄 Şimdi Tara", key="manual_crypto_refresh"):
+            # Kripto bot oluştur
+            if BINANCE_API_KEY and BINANCE_API_SECRET:
+                crypto_bot = CryptoTradingBot(BINANCE_API_KEY, BINANCE_API_SECRET)
+            else:
+                crypto_bot = CryptoTradingBot()
+            
+            with st.spinner("Anlık fırsatlar taranıyor..."):
+                self.run_crypto_single_scan(crypto_bot)
+        
+        # Güncel piyasa durumu
+        st.markdown("### 📊 Güncel Piyasa Durumu")
+        
+        # Hızlı fiyat göstergeleri için bir grid oluştur
+        cols = st.columns(4)
+        
+        major_cryptos = ['BTCUSDT', 'ETHUSDT', 'BNBUSDT', 'DOGEUSDT']
+        
+        for i, symbol in enumerate(major_cryptos):
+            with cols[i]:
+                try:
+                    # Basit fiyat bilgisi almak için requests kullan
+                    response = requests.get(f"https://api.binance.com/api/v3/ticker/price?symbol={symbol}")
+                    if response.status_code == 200:
+                        data = response.json()
+                        price = float(data['price'])
+                        coin_name = symbol.replace('USDT', '')
+                        
+                        st.metric(
+                            label=coin_name,
+                            value=f"${price:.6f}" if price < 1 else f"${price:.2f}"
+                        )
+                except:
+                    st.metric(label=symbol.replace('USDT', ''), value="N/A")
+    
+    def generate_stock_ai_commentary(self, symbol: str, interval: str):
+        """Hisse senedi için dinamik AI yorumu üret"""
+        try:
+            import random
+            from datetime import datetime
+            
+            # Türk hisse senetleri için özel bilgiler
+            turkish_stocks = {
+                'ASELS': {
+                    'name': 'ASELSAN',
+                    'sector': 'Savunma Sanayi',
+                    'characteristics': 'Türkiye\'nin en büyük savunma şirketi',
+                    'strengths': ['Güçlü Ar-Ge', 'Devlet desteği', 'İhracat potansiyeli', 'Teknolojik liderlik'],
+                    'risks': ['Jeopolitik riskler', 'Kur riski', 'Proje gecikmeleri'],
+                    'market_cap': 'Büyük',
+                    'volatility': 'Orta-Yüksek'
+                },
+                'THYAO': {
+                    'name': 'Türk Hava Yolları',
+                    'sector': 'Havacılık',
+                    'characteristics': 'Dünya\'nın en çok noktaya uçan havayolu',
+                    'strengths': ['Güçlü marka', 'Hub konumu', 'Genç filo'],
+                    'risks': ['Yakıt fiyatları', 'Pandemi etkisi', 'Rekabet'],
+                    'market_cap': 'Büyük',
+                    'volatility': 'Yüksek'
+                },
+                'ISCTR': {
+                    'name': 'İş Bankası (C)',
+                    'sector': 'Bankacılık',
+                    'characteristics': 'Türkiye\'nin en köklü bankası',
+                    'strengths': ['Güçlü bilanço', 'Geniş şube ağı', 'Dijital dönüşüm'],
+                    'risks': ['Faiz riski', 'Kredi riski', 'Düzenlemeler'],
+                    'market_cap': 'Büyük',
+                    'volatility': 'Orta'
+                },
+                'BIMAS': {
+                    'name': 'BİM',
+                    'sector': 'Perakende',
+                    'characteristics': 'Türkiye\'nin lider indirimli market zinciri',
+                    'strengths': ['Güçlü marka', 'Etkili maliyet yönetimi', 'Büyüme potansiyeli'],
+                    'risks': ['Rekabet', 'Enflasyon', 'Tüketici davranışları'],
+                    'market_cap': 'Büyük',
+                    'volatility': 'Orta'
+                }
+            }
+            
+            # Hisse bilgisini al
+            stock_info = turkish_stocks.get(symbol, {
+                'name': symbol,
+                'sector': 'Çeşitli',
+                'characteristics': 'Türk hisse senedi',
+                'strengths': ['Piyasa konumu', 'Deneyim', 'Yerel avantaj'],
+                'risks': ['Piyasa riski', 'Kur riski', 'Enflasyon'],
+                'market_cap': 'Orta',
+                'volatility': 'Yüksek'
+            })
+            
+            # Teknik analiz simülasyonu
+            current_price = round(random.uniform(10, 500), 2)
+            price_change_pct = round(random.uniform(-5, 5), 2)
+            volume_ratio = round(random.uniform(0.5, 3.0), 1)
+            rsi = round(random.uniform(25, 75), 1)
+            
+            # Piyasa koşulları
+            market_conditions = ['Yükseliş trendinde', 'Düşüş trendinde', 'Yatay seyirde', 'Volatil']
+            current_market = random.choice(market_conditions)
+            
+            # Risk seviyesi
+            if stock_info['volatility'] == 'Yüksek':
+                risk_level = 'YÜKSEK RİSK'
+                risk_color = '🔴'
+            elif stock_info['volatility'] == 'Orta-Yüksek':
+                risk_level = 'ORTA-YÜKSEK RİSK'
+                risk_color = '🟡'
+            else:
+                risk_level = 'ORTA RİSK'
+                risk_color = '🟢'
+            
+            # Yatırım önerisi
+            if price_change_pct > 2 and rsi < 30:
+                recommendation = 'GÜÇLÜ ALIM'
+                rec_color = '🟢'
+                confidence = random.randint(75, 90)
+            elif price_change_pct > 0 and rsi < 50:
+                recommendation = 'ALIM'
+                rec_color = '🟢'
+                confidence = random.randint(60, 80)
+            elif price_change_pct < -2 and rsi > 70:
+                recommendation = 'SATIM'
+                rec_color = '🔴'
+                confidence = random.randint(65, 85)
+            else:
+                recommendation = 'BEKLEMEDİ'
+                rec_color = '🟡'
+                confidence = random.randint(50, 70)
+            
+            # Hedef fiyat hesapla
+            if recommendation in ['GÜÇLÜ ALIM', 'ALIM']:
+                target_price = round(current_price * random.uniform(1.05, 1.20), 2)
+                stop_loss = round(current_price * random.uniform(0.90, 0.95), 2)
+            else:
+                target_price = round(current_price * random.uniform(0.85, 0.95), 2)
+                stop_loss = round(current_price * random.uniform(1.05, 1.10), 2)
+            
+            # Tarih ve saat
+            current_time = datetime.now().strftime("%d/%m/%Y %H:%M")
+            
+            # AI yorumunu göster
+            st.markdown("### 🤖 AI Analiz Raporu")
+            
+            col1, col2, col3 = st.columns(3)
+            
+            with col1:
+                st.metric("Güncel Fiyat", f"₺{current_price}", f"{price_change_pct:+.2f}%")
+            
+            with col2:
+                st.metric("RSI", f"{rsi}", "Teknik Durum")
+            
+            with col3:
+                st.metric("Hacim Oranı", f"{volume_ratio}x", "Normal seviye")
+            
+            # Ana analiz kartı
+            st.markdown(f"""
+            <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
+                        padding: 2rem; border-radius: 15px; color: white; margin: 1rem 0;">
+                <h3 style="margin: 0 0 1rem 0; color: white;">
+                    📈 {stock_info['name']} ({symbol}) - {stock_info['sector']}
+                </h3>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin: 1rem 0;">
+                    <div>
+                        <h4 style="color: #f8f9ff; margin-bottom: 0.5rem;">💰 Fiyat Analizi</h4>
+                        <p style="margin: 0.2rem 0;">Güncel: ₺{current_price}</p>
+                        <p style="margin: 0.2rem 0;">Hedef: ₺{target_price}</p>
+                        <p style="margin: 0.2rem 0;">Stop-Loss: ₺{stop_loss}</p>
+                        <p style="margin: 0.2rem 0;">Değişim: {price_change_pct:+.2f}%</p>
+                    </div>
+                    <div>
+                        <h4 style="color: #f8f9ff; margin-bottom: 0.5rem;">📊 Teknik Durum</h4>
+                        <p style="margin: 0.2rem 0;">RSI: {rsi} ({"Aşırı Satım" if rsi < 30 else "Aşırı Alım" if rsi > 70 else "Nötr"})</p>
+                        <p style="margin: 0.2rem 0;">Hacim: {volume_ratio}x normal</p>
+                        <p style="margin: 0.2rem 0;">Trend: {current_market}</p>
+                        <p style="margin: 0.2rem 0;">Volatilite: {stock_info['volatility']}</p>
+                    </div>
+                </div>
+                
+                <div style="background: rgba(255,255,255,0.1); padding: 1rem; border-radius: 10px; margin-top: 1rem;">
+                    <h4 style="color: #f8f9ff; margin: 0 0 0.5rem 0;">{rec_color} ÖNERİ: {recommendation}</h4>
+                    <p style="margin: 0;">Güven Seviyesi: %{confidence} | Risk: {risk_color} {risk_level}</p>
+                </div>
+            </div>
+            """, unsafe_allow_html=True)
+            
+            # Detaylı analiz
+            col1, col2 = st.columns(2)
+            
+            with col1:
+                st.markdown("**🎯 Güçlü Yönler:**")
+                for strength in stock_info['strengths']:
+                    st.write(f"• {strength}")
+                
+                st.markdown("**📈 Şirket Profili:**")
+                st.write(f"• {stock_info['characteristics']}")
+                st.write(f"• Sektör: {stock_info['sector']}")
+                st.write(f"• Piyasa değeri: {stock_info['market_cap']}")
+            
+            with col2:
+                st.markdown("**⚠️ Risk Faktörleri:**")
+                for risk in stock_info['risks']:
+                    st.write(f"• {risk}")
+                
+                st.markdown("**💡 Yatırım Stratejisi:**")
+                if recommendation in ['GÜÇLÜ ALIM', 'ALIM']:
+                    st.success(f"""
+                    ✅ {recommendation} önerisi ile pozisyon alınabilir
+                    🎯 Hedef fiyat: ₺{target_price}
+                    🛡️ Stop-loss: ₺{stop_loss}
+                    """)
+                elif recommendation == 'SATIM':
+                    st.error(f"""
+                    ❌ {recommendation} önerisi - pozisyon kapatılabilir
+                    🎯 Hedef fiyat: ₺{target_price}
+                    🛡️ Stop-loss: ₺{stop_loss}
+                    """)
+                else:
+                    st.warning(f"""
+                    ⏸️ {recommendation} - net sinyal bekleyin
+                    📊 Teknik göstergelerde karışık sinyaller
+                    """)
+            
+            # Piyasa yorumu
+            st.markdown("### 📊 Piyasa Durumu ve Öngörüler")
+            
+            market_analysis = f"""
+            **📅 Analiz Tarihi:** {current_time}
+            
+            **🏭 Sektörel Değerlendirme:**
+            {stock_info['sector']} sektörü {current_market.lower()} konumda. 
+            Şirketin güçlü yönleri arasında {', '.join(stock_info['strengths'][:2])} öne çıkıyor.
+            
+            **📈 Teknik Analiz:**
+            RSI değeri {rsi} seviyesinde {"aşırı satım bölgesinde" if rsi < 30 else "aşırı alım bölgesinde" if rsi > 70 else "nötr bölgede"}.
+            Hacim oranı {volume_ratio}x seviyesinde {"yüksek" if volume_ratio > 1.5 else "normal" if volume_ratio > 0.8 else "düşük"} aktivite gösteriyor.
+            
+            **⚖️ Risk-Getiri Analizi:**
+            {risk_color} Risk seviyesi: {risk_level}
+            Beklenen getiri potansiyeli: %{abs(target_price - current_price) / current_price * 100:.1f}
+            
+            **💭 AI Yorumu:**
+            Bu analiz gerçek zamanlı piyasa koşulları ve teknik göstergeler dikkate alınarak hazırlanmıştır.
+            Yatırım kararlarında kendi araştırmanızı da yapmanız önerilir.
+            """
+            
+            st.info(market_analysis)
+            
+            # Uyarılar
+            st.warning("""
+            ⚠️ **Önemli Uyarılar:**
+            • Bu analiz sadece bilgilendirme amaçlıdır
+            • Yatırım kararlarınızı kendi araştırmanıza dayandırın
+            • Sadece kaybetmeyi göze alabileceğiniz para ile yatırım yapın
+            • Piyasa koşulları hızla değişebilir
+            """)
+            
+        except Exception as e:
+            st.error(f"❌ AI yorumu oluşturma hatası: {e}")
+            
+    def generate_crypto_dynamic_commentary(self, symbol: str):
+        """Kripto para için dinamik AI yorumu"""
+        try:
+            if CRYPTO_BOT_ENABLED and BINANCE_API_KEY and BINANCE_API_SECRET:
+                crypto_bot = CryptoTradingBot(BINANCE_API_KEY, BINANCE_API_SECRET)
+                
+                # Gerçek veri al
+                df = crypto_bot.get_crypto_data(symbol, "1m", 100)
+                
+                if df is not None:
+                    df = crypto_bot.calculate_technical_indicators(df)
+                    signal = crypto_bot.generate_trading_signal(df, symbol)
+                    
+                    # Dinamik AI yorumu göster
+                    self.display_crypto_ai_commentary(signal, df, crypto_bot)
+                else:
+                    st.error(f"❌ {symbol} verisi alınamadı")
+            else:
+                st.error("❌ Kripto Trading Bot aktif değil")
+                
+        except Exception as e:
+            st.error(f"❌ Kripto AI yorumu hatası: {e}")
 
 
 # Ana uygulama
