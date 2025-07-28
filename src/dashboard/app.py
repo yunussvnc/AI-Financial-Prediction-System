@@ -65,6 +65,18 @@ except ImportError as e:
     ADVANCED_FEATURES_ENABLED = False
     print(f"⚠️ Gelişmiş özellikler yüklenemedi: {e}")
 
+# Yeni özellikler import
+try:
+    from src.data.collectors.rss_news_collector import RSSNewsCollector
+    from src.features.technical_indicators.advanced_ta import AdvancedTechnicalAnalyzer
+    from src.notifications.telegram_bot import TelegramNotificationBot
+    from src.automation.scheduler import AutomationScheduler
+    NEW_FEATURES_ENABLED = True
+    print("✅ Yeni özellikler yüklendi")
+except ImportError as e:
+    NEW_FEATURES_ENABLED = False
+    print(f"⚠️ Yeni özellikler yüklenemedi: {e}")
+
 # Finnhub API import
 try:
     from src.data.collectors.finnhub_collector import FinnhubAPI, FinnhubDataProcessor
@@ -1015,6 +1027,15 @@ Güven: %{confidence*100:.1f} | Beklenen Kâr: %{profit_pct:.2f}
                     "📊 Sistem Durumu"
                 ])
             
+            # Yeni özellikler varsa ekle
+            if NEW_FEATURES_ENABLED:
+                page_options.extend([
+                    "📰 RSS Haberler",
+                    "📊 Gelişmiş Teknik Analiz", 
+                    "💬 Telegram Bot",
+                    "⏰ Otomatik Görevler"
+                ])
+            
             # Finnhub API özelliklerini ekle
             if FINNHUB_ENABLED:
                 page_options.extend([
@@ -1133,6 +1154,14 @@ Güven: %{confidence*100:.1f} | Beklenen Kâr: %{profit_pct:.2f}
             self.show_finnhub_insider_page()
         elif page == "📈 Finnhub Analizler" and FINNHUB_ENABLED:
             self.show_finnhub_analysis_page()
+        elif page == "📰 RSS Haberler" and NEW_FEATURES_ENABLED:
+            self.show_rss_news_page()
+        elif page == "📊 Gelişmiş Teknik Analiz" and NEW_FEATURES_ENABLED:
+            self.show_advanced_technical_analysis_page()
+        elif page == "💬 Telegram Bot" and NEW_FEATURES_ENABLED:
+            self.show_telegram_bot_page()
+        elif page == "⏰ Otomatik Görevler" and NEW_FEATURES_ENABLED:
+            self.show_automation_page()
     
     def show_home_page(self):
         """Modern ana sayfa"""
