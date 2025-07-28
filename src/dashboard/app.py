@@ -4722,10 +4722,379 @@ Güven: %{confidence*100:.1f} | Beklenen Kâr: %{profit_pct:.2f}
                 
         except Exception as e:
             st.error(f"❌ Hata: {str(e)}")
-        
-        except Exception as e:
-            st.error(f"❌ Sistem durumu hatası: {e}")
 
+    def show_rss_news_page(self):
+        """RSS Haberler sayfası"""
+        st.markdown("## 📰 RSS Haber Beslemesi")
+        
+        if not NEW_FEATURES_ENABLED:
+            st.error("❌ RSS özelliği etkin değil!")
+            return
+        
+        try:
+            # RSS news collector
+            if 'rss_collector' not in st.session_state:
+                st.session_state.rss_collector = RSSNewsCollector()
+            
+            col1, col2 = st.columns([2, 1])
+            
+            with col1:
+                st.subheader("📈 Finansal Haberler")
+                
+                if st.button("🔄 Haberleri Yenile"):
+                    with st.spinner("Haberler yükleniyor..."):
+                        financial_news = st.session_state.rss_collector.get_financial_news(max_articles=15)
+                        st.session_state.financial_news = financial_news
+                
+                if 'financial_news' in st.session_state:
+                    for i, news in enumerate(st.session_state.financial_news[:10], 1):
+                        with st.expander(f"📄 {news.title[:60]}..."):
+                            st.write(f"**📅 Tarih:** {news.published.strftime('%Y-%m-%d %H:%M')}")
+                            st.write(f"**📰 Kaynak:** {news.source}")
+                            st.write(f"**🎯 Önem:** {news.relevance_score:.1f}")
+                            st.write(f"**📝 Özet:** {news.summary}")
+                            if news.link:
+                                st.markdown(f"[🔗 Haberi Oku]({news.link})")
+            
+            with col2:
+                st.subheader("🪙 Kripto Haberler")
+                
+                if st.button("🔄 Kripto Haberleri Yenile"):
+                    with st.spinner("Kripto haberler yükleniyor..."):
+                        crypto_news = st.session_state.rss_collector.get_crypto_news(max_articles=10)
+                        st.session_state.crypto_news = crypto_news
+                
+                if 'crypto_news' in st.session_state:
+                    for news in st.session_state.crypto_news[:5]:
+                        with st.expander(f"🪙 {news.title[:50]}..."):
+                            st.write(f"**📅 {news.published.strftime('%H:%M')}**")
+                            st.write(f"**📰 {news.source}**")
+                            st.write(f"📝 {news.summary[:100]}...")
+                            if news.link:
+                                st.markdown(f"[🔗 Oku]({news.link})")
+                
+                # Trend konular
+                if 'financial_news' in st.session_state and 'crypto_news' in st.session_state:
+                    all_news = st.session_state.financial_news + st.session_state.crypto_news
+                    trends = st.session_state.rss_collector.get_trending_topics(all_news)
+                    
+                    st.subheader("🔥 Trend Konular")
+                    for topic, count in list(trends.items())[:5]:
+                        st.write(f"• **{topic}**: {count} haber")
+                        
+        except Exception as e:
+            st.error(f"❌ RSS hata: {str(e)}")
+
+    def show_advanced_technical_analysis_page(self):
+        """Gelişmiş Teknik Analiz sayfası"""
+        st.markdown("## 📊 Gelişmiş Teknik Analiz")
+        
+        if not NEW_FEATURES_ENABLED:
+            st.error("❌ Gelişmiş teknik analiz etkin değil!")
+            return
+        
+        try:
+            # Technical analyzer
+            if 'tech_analyzer' not in st.session_state:
+                st.session_state.tech_analyzer = AdvancedTechnicalAnalyzer()
+            
+            # Sembol seçimi
+            symbol = st.selectbox("📈 Analiz edilecek sembol:", 
+                ["AAPL", "MSFT", "GOOGL", "TSLA", "BTCUSDT", "ETHUSDT"])
+            
+            if st.button("🔍 Kapsamlı Analiz Yap"):
+                with st.spinner(f"{symbol} analiz ediliyor..."):
+                    analysis = st.session_state.tech_analyzer.get_comprehensive_analysis(symbol)
+                    st.session_state.current_analysis = analysis
+            
+            if 'current_analysis' in st.session_state and 'error' not in st.session_state.current_analysis:
+                analysis = st.session_state.current_analysis
+                
+                # Özet bilgiler
+                col1, col2, col3, col4 = st.columns(4)
+                with col1:
+                    st.metric("💰 Mevcut Fiyat", f"${analysis['current_price']:.2f}")
+                with col2:
+                    change = analysis['price_change_24h']
+                    st.metric("📈 24s Değişim", f"{change['percentage']:.2f}%", 
+                        delta=f"{change['absolute']:.2f}")
+                with col3:
+                    signal = analysis['overall_signal']
+                    st.metric("🎯 Genel Sinyal", signal['signal'], 
+                        delta=f"Güven: %{signal['confidence']}")
+                with col4:
+                    trend = analysis['trend_analysis']
+                    st.metric("📊 Kısa Vadeli Trend", trend['short_term'])
+                
+                # Detaylı analizler
+                tab1, tab2, tab3, tab4 = st.tabs(["📈 Momentum", "📊 Trend", "🔄 Osilatörler", "📏 Seviyeler"])
+                
+                with tab1:
+                    st.subheader("⚡ Momentum Göstergeleri")
+                    momentum = analysis['momentum_indicators']
+                    
+                    col1, col2 = st.columns(2)
+                    with col1:
+                        st.write(f"**RSI:** {momentum['rsi']['value']:.1f} ({momentum['rsi']['signal']})")
+                        st.write(f"**Stochastic %K:** {momentum['stochastic']['k']:.1f}")
+                        st.write(f"**Williams %R:** {momentum['williams_r']['value']:.1f}")
+                    
+                    with col2:
+                        macd = momentum['macd']
+                        st.write(f"**MACD:** {macd['macd']:.4f}")
+                        st.write(f"**Signal:** {macd['signal']:.4f}")
+                        st.write(f"**Crossover:** {macd['crossover']}")
+                
+                with tab2:
+                    st.subheader("📊 Trend Analizi")
+                    trend = analysis['trend_analysis']
+                    
+                    st.write(f"**Kısa Vadeli:** {trend['short_term']}")
+                    st.write(f"**Orta Vadeli:** {trend['medium_term']}")
+                    st.write(f"**Uzun Vadeli:** {trend['long_term']}")
+                    
+                    if trend['golden_cross']:
+                        st.success("🌟 Golden Cross tespit edildi!")
+                    if trend['death_cross']:
+                        st.error("💀 Death Cross tespit edildi!")
+                
+                with tab3:
+                    st.subheader("🔄 Osilatörler")
+                    oscillators = analysis['oscillators']
+                    
+                    st.write(f"**CCI:** {oscillators['cci']['value']:.1f} ({oscillators['cci']['signal']})")
+                    st.write(f"**Ultimate Oscillator:** {oscillators['ultimate_oscillator']['value']:.1f}")
+                    st.write(f"**Awesome Oscillator:** {oscillators['awesome_oscillator']:.4f}")
+                
+                with tab4:
+                    st.subheader("📏 Destek/Direnç Seviyeleri")
+                    levels = analysis['support_resistance']
+                    
+                    if levels['nearest_support']:
+                        st.write(f"**En Yakın Destek:** ${levels['nearest_support']:.2f}")
+                    if levels['nearest_resistance']:
+                        st.write(f"**En Yakın Direnç:** ${levels['nearest_resistance']:.2f}")
+                    
+                    # Fibonacci seviyeleri
+                    if 'fibonacci' in analysis:
+                        fib = analysis['fibonacci']
+                        st.write("**Fibonacci Seviyeleri:**")
+                        for level, price in fib['retracement_levels'].items():
+                            st.write(f"• {level}: ${price:.2f}")
+                            
+        except Exception as e:
+            st.error(f"❌ Teknik analiz hatası: {str(e)}")
+
+    def show_telegram_bot_page(self):
+        """Telegram Bot sayfası"""
+        st.markdown("## 💬 Telegram Bot Yönetimi")
+        
+        if not NEW_FEATURES_ENABLED:
+            st.error("❌ Telegram bot özelliği etkin değil!")
+            return
+        
+        try:
+            st.info("🤖 Telegram Bot ile otomatik bildirimler alabilirsiniz!")
+            
+            # Bot token girişi
+            bot_token = st.text_input("🔑 Telegram Bot Token:", type="password", 
+                placeholder="123456789:ABCdefGHIjklMNOpqrsTUVwxyz...")
+            
+            if bot_token:
+                st.success("✅ Bot token girildi!")
+                
+                # Bot bilgileri
+                col1, col2 = st.columns(2)
+                
+                with col1:
+                    st.subheader("📊 Bot Durumu")
+                    st.write("🟢 **Durum:** Aktif")
+                    st.write("👥 **Aboneler:** 0")
+                    st.write("📨 **Gönderilen Mesajlar:** 0")
+                
+                with col2:
+                    st.subheader("⚙️ Bot Ayarları")
+                    
+                    # Bildirim türleri
+                    news_enabled = st.checkbox("📰 Haber Bildirimleri", value=True)
+                    signals_enabled = st.checkbox("📈 Sinyal Bildirimleri", value=True)
+                    alerts_enabled = st.checkbox("⚡ Fiyat Uyarıları", value=True)
+                    
+                    # Öncelik seviyesi
+                    priority = st.selectbox("🔔 Bildirim Seviyesi:", 
+                        ["LOW", "MEDIUM", "HIGH", "CRITICAL"])
+                
+                # Test mesajı gönderme
+                st.subheader("🧪 Test Mesajı")
+                
+                if st.button("📤 Test Mesajı Gönder"):
+                    st.info("📱 Test mesajı gönderildi! (Simülasyon)")
+                
+                # Bot komutları
+                st.subheader("🤖 Bot Komutları")
+                
+                commands_info = """
+**Kullanıcılar için mevcut komutlar:**
+
+• `/start` - Bot'u başlat
+• `/subscribe` - Bildirimlere abone ol
+• `/unsubscribe` - Abonelikten çık
+• `/settings` - Ayarları görüntüle
+• `/status` - Bot durumu
+• `/help` - Yardım menüsü
+
+**Bot'unuzu başlatmak için:**
+1. @BotFather'dan bot oluşturun
+2. Token'ı yukarıya girin
+3. "Bot'u Başlat" butonuna tıklayın
+                """
+                
+                st.markdown(commands_info)
+                
+                if st.button("🚀 Bot'u Başlat"):
+                    st.success("🤖 Telegram bot başlatıldı! (Simülasyon)")
+                    st.info("Bot artık kullanıcılardan mesaj almaya hazır.")
+            
+            else:
+                st.warning("⚠️ Bot token'ı girin.")
+                st.markdown("""
+**Telegram Bot nasıl oluşturulur:**
+
+1. Telegram'da @BotFather'ı açın
+2. `/newbot` komutunu gönderin
+3. Bot'unuza bir isim verin
+4. Aldığınız token'ı yukarıya girin
+5. Bot'unuzu başlatın
+                """)
+                
+        except Exception as e:
+            st.error(f"❌ Telegram bot hatası: {str(e)}")
+
+    def show_automation_page(self):
+        """Otomasyon sayfası"""
+        st.markdown("## ⏰ Otomatik Görev Yönetimi")
+        
+        if not NEW_FEATURES_ENABLED:
+            st.error("❌ Otomasyon özelliği etkin değil!")
+            return
+        
+        try:
+            # Automation scheduler
+            if 'automation_scheduler' not in st.session_state:
+                st.session_state.automation_scheduler = AutomationScheduler()
+            
+            scheduler = st.session_state.automation_scheduler
+            
+            # Durum özeti
+            status = scheduler.get_task_status()
+            
+            col1, col2, col3, col4 = st.columns(4)
+            with col1:
+                st.metric("📋 Toplam Görev", status['total_tasks'])
+            with col2:
+                st.metric("✅ Aktif Görevler", status['enabled_tasks'])
+            with col3:
+                st.metric("🔄 Çalışan Görevler", status['running_tasks'])
+            with col4:
+                st.metric("❌ Başarısız Görevler", status['failed_tasks'])
+            
+            # Zamanlayıcı kontrolü
+            col1, col2 = st.columns(2)
+            
+            with col1:
+                if not status['scheduler_running']:
+                    if st.button("🚀 Zamanlayıcıyı Başlat"):
+                        scheduler.start_scheduler()
+                        st.success("✅ Zamanlayıcı başlatıldı!")
+                        st.rerun()
+                else:
+                    if st.button("⏹️ Zamanlayıcıyı Durdur"):
+                        scheduler.stop_scheduler()
+                        st.success("⏹️ Zamanlayıcı durduruldu!")
+                        st.rerun()
+            
+            with col2:
+                if st.button("🔄 Durumu Yenile"):
+                    st.rerun()
+            
+            # Görev listesi
+            st.subheader("📋 Görev Listesi")
+            
+            for task_id, task_info in status['tasks'].items():
+                with st.expander(f"📝 {task_info['name']} - {task_info['status'].upper()}"):
+                    
+                    col1, col2 = st.columns(2)
+                    
+                    with col1:
+                        st.write(f"**Durum:** {task_info['status']}")
+                        st.write(f"**Aktif:** {'Evet' if task_info['enabled'] else 'Hayır'}")
+                        st.write(f"**Çalışma Sayısı:** {task_info['run_count']}")
+                        st.write(f"**Hata Sayısı:** {task_info['error_count']}")
+                    
+                    with col2:
+                        if task_info['last_run']:
+                            st.write(f"**Son Çalışma:** {task_info['last_run']}")
+                        if task_info['next_run']:
+                            st.write(f"**Sonraki Çalışma:** {task_info['next_run']}")
+                        if task_info['last_error']:
+                            st.error(f"**Son Hata:** {task_info['last_error']}")
+                    
+                    # Görev kontrolü
+                    col1, col2 = st.columns(2)
+                    
+                    with col1:
+                        if task_info['enabled']:
+                            if st.button(f"⏸️ Durdur", key=f"disable_{task_id}"):
+                                scheduler.disable_task(task_id)
+                                st.success(f"⏸️ {task_info['name']} durduruldu!")
+                                st.rerun()
+                        else:
+                            if st.button(f"▶️ Başlat", key=f"enable_{task_id}"):
+                                scheduler.enable_task(task_id)
+                                st.success(f"▶️ {task_info['name']} başlatıldı!")
+                                st.rerun()
+                    
+                    with col2:
+                        if st.button(f"🗑️ Sil", key=f"delete_{task_id}"):
+                            scheduler.remove_task(task_id)
+                            st.success(f"🗑️ {task_info['name']} silindi!")
+                            st.rerun()
+            
+            # Yeni görev ekleme
+            st.subheader("➕ Yeni Görev Ekle")
+            
+            with st.form("new_task_form"):
+                task_name = st.text_input("📝 Görev Adı:")
+                task_desc = st.text_area("📄 Açıklama:")
+                
+                function_name = st.selectbox("⚙️ Fonksiyon:", [
+                    "collect_market_news", "technical_analysis", "price_alerts",
+                    "send_daily_report", "backup_data", "cleanup_logs",
+                    "system_health_check", "crypto_signals", "portfolio_update"
+                ])
+                
+                schedule_type = st.selectbox("📅 Zamanlama Türü:", 
+                    ["daily", "hourly", "minute", "weekly"])
+                
+                if schedule_type == "daily":
+                    schedule_time = st.time_input("🕐 Saat:").strftime("%H:%M")
+                elif schedule_type == "weekly":
+                    schedule_time = st.selectbox("📅 Gün:", 
+                        ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"])
+                elif schedule_type == "minute":
+                    minutes = st.number_input("⏱️ Dakika Aralığı:", min_value=1, max_value=60, value=15)
+                    schedule_time = f"*/{minutes}"
+                else:  # hourly
+                    schedule_time = ""
+                
+                if st.form_submit_button("➕ Görev Ekle"):
+                    if task_name and function_name:
+                        st.info("🔧 Yeni görev ekleme özelliği yakında aktif olacak!")
+                    else:
+                        st.error("❌ Lütfen tüm alanları doldurun!")
+                        
+        except Exception as e:
+            st.error(f"❌ Otomasyon hatası: {str(e)}")
 
 
 # Ana uygulama
