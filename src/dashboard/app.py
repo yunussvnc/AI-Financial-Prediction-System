@@ -4243,6 +4243,9 @@ Güven: %{confidence*100:.1f} | Beklenen Kâr: %{profit_pct:.2f}
                         del st.session_state[key]
                     
                     st.success(f"✅ {len(keys_to_clear)} cache temizlendi")
+            
+        except Exception as e:
+            st.error(f"❌ Sistem durumu sayfası hatası: {e}")
 
     def show_finnhub_news_page(self):
         """Finnhub Haberler sayfası"""
