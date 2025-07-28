@@ -12,12 +12,33 @@ from typing import Dict, List, Optional
 import warnings
 warnings.filterwarnings('ignore')
 
+# API konfigürasyonunu yükle
+try:
+    from binance_config import BINANCE_API_KEY, BINANCE_API_SECRET
+    print("✅ Binance API konfigürasyonu yüklendi")
+except ImportError:
+    print("⚠️ binance_config.py bulunamadı - halka açık veriler kullanılacak")
+    BINANCE_API_KEY = None
+    BINANCE_API_SECRET = None
+
 class CryptoTradingBot:
     """Kripto para trading bot sınıfı"""
     
-    def __init__(self):
-        # Binance API (demo modda çalışacak)
+    def __init__(self, api_key: str = None, api_secret: str = None):
+        # Binance API ayarları
         self.base_url = "https://api.binance.com/api/v3"
+        self.api_key = api_key
+        self.api_secret = api_secret
+        
+        # API anahtarları kontrolü
+        if api_key and api_secret:
+            print("🔑 Binance API anahtarları yüklendi - GERÇEK VERİ MODU")
+            self.headers = {
+                'X-MBX-APIKEY': api_key
+            }
+        else:
+            print("📊 Binance halka açık veriler kullanılıyor - GÜVENLİ OKUMA MODU")
+            self.headers = {}
         
         # Popüler kripto paralar
         self.crypto_symbols = [
@@ -34,8 +55,9 @@ class CryptoTradingBot:
         self.volume_threshold = 1000000   # Minimum işlem hacmi
         
     def get_crypto_data(self, symbol: str, interval: str = "1m", limit: int = 100) -> Optional[pd.DataFrame]:
-        """Kripto para verilerini alır"""
+        """Binance API'den gerçek kripto para verilerini alır"""
         try:
+            # Gerçek Binance API endpoint'i
             url = f"{self.base_url}/klines"
             params = {
                 'symbol': symbol,
@@ -43,10 +65,15 @@ class CryptoTradingBot:
                 'limit': limit
             }
             
-            response = requests.get(url, params=params, timeout=10)
+            print(f"📡 {symbol} için gerçek piyasa verisi alınıyor...")
+            response = requests.get(url, params=params, headers=self.headers, timeout=15)
             
             if response.status_code == 200:
                 data = response.json()
+                
+                if not data:
+                    print(f"❌ {symbol} için veri bulunamadı")
+                    return None
                 
                 df = pd.DataFrame(data, columns=[
                     'timestamp', 'open', 'high', 'low', 'close', 'volume',
@@ -57,18 +84,30 @@ class CryptoTradingBot:
                 # Veri tiplerini dönüştür
                 numeric_columns = ['open', 'high', 'low', 'close', 'volume']
                 for col in numeric_columns:
-                    df[col] = pd.to_numeric(df[col])
+                    df[col] = pd.to_numeric(df[col], errors='coerce')
                 
                 df['timestamp'] = pd.to_datetime(df['timestamp'], unit='ms')
                 df.set_index('timestamp', inplace=True)
                 
+                # Veri kalitesi kontrolü
+                if df[numeric_columns].isnull().any().any():
+                    print(f"⚠️ {symbol} verisinde eksik değerler var")
+                    df = df.dropna()
+                
+                print(f"✅ {symbol} - {len(df)} adet gerçek veri noktası alındı")
                 return df[numeric_columns]
             else:
-                print(f"❌ {symbol} veri hatası: {response.status_code}")
+                print(f"❌ {symbol} API hatası: {response.status_code} - {response.text}")
                 return None
                 
+        except requests.exceptions.Timeout:
+            print(f"⏱️ {symbol} zaman aşımı - API yanıt vermiyor")
+            return None
+        except requests.exceptions.ConnectionError:
+            print(f"🌐 {symbol} bağlantı hatası - İnternet bağlantınızı kontrol edin")
+            return None
         except Exception as e:
-            print(f"❌ {symbol} veri alma hatası: {e}")
+            print(f"❌ {symbol} beklenmeyen hata: {e}")
             return None
     
     def calculate_technical_indicators(self, df: pd.DataFrame) -> pd.DataFrame:
@@ -493,7 +532,7 @@ class CryptoTradingBot:
 • Likidite: {coin_info['liquidity']}
 
 ⚠️ **RİSK UYARILARI:**
-• Bu analiz demo verilerine dayanmaktadır
+• Bu analiz Binance'den alınan gerçek piyasa verilerine dayanmaktadır
 • Kripto paralar çok volatil varlıklardır
 • Sadece kaybetmeyi göze alabileceğiniz para ile yatırım yapın
 • Kendi araştırmanızı da yapın
@@ -632,7 +671,7 @@ Teknik göstergeler {action.lower()} yönünde sinyal veriyor.
         
         # Risk uyarısı
         print(f"\n⚠️ **GENEL RİSK UYARILARI:**")
-        print("• Bu analizler demo verilerine dayanmaktadır")
+        print("• Bu analizler Binance'den alınan gerçek piyasa verilerine dayanmaktadır")
         print("• Kripto para piyasası 7/24 açık ve çok volatildir")
         print("• Sadece kaybetmeyi göze alabileceğiniz para ile yatırım yapın")
         print("• Her zaman stop-loss kullanın")
@@ -644,9 +683,43 @@ Teknik göstergeler {action.lower()} yönünde sinyal veriyor.
 
 def main():
     """Ana fonksiyon"""
-    bot = CryptoTradingBot()
+    print("🔐 BİNANCE API AYARLARI")
+    print("=" * 50)
+    print("1️⃣ Konfigürasyon dosyasından yükle")
+    print("2️⃣ Manuel API anahtarı gir")
+    print("3️⃣ API anahtarı olmadan devam et (halka açık veriler)")
+    print("=" * 50)
     
-    print("🤖 KRİPTO TRADING BOT BAŞLATILDI")
+    api_mode = input("Seçiminizi yapın (1-3): ").strip()
+    
+    if api_mode == "1":
+        # Konfigürasyon dosyasından yükle
+        if BINANCE_API_KEY and BINANCE_API_SECRET and BINANCE_API_KEY != "your_api_key_here":
+            bot = CryptoTradingBot(BINANCE_API_KEY, BINANCE_API_SECRET)
+        else:
+            print("❌ Konfigürasyon dosyasında geçerli API anahtarları bulunamadı")
+            print("📝 binance_config.py dosyasını düzenleyip API anahtarlarınızı girin")
+            bot = CryptoTradingBot()
+    
+    elif api_mode == "2":
+        print("\n🔑 Binance API Anahtarlarını Girin:")
+        print("📋 API anahtarınızı almak için:")
+        print("   1. Binance.com > Profil > API Management")
+        print("   2. Create API > System Generated")
+        print("   3. Spot & Margin Trading aktif edin")
+        api_key = input("\nAPI Key: ").strip()
+        api_secret = input("API Secret: ").strip()
+        
+        if api_key and api_secret:
+            bot = CryptoTradingBot(api_key, api_secret)
+        else:
+            print("❌ API anahtarları girilmedi, halka açık verilerle devam edilecek")
+            bot = CryptoTradingBot()
+    else:
+        print("📊 Halka açık verilerle devam ediliyor...")
+        bot = CryptoTradingBot()
+    
+    print("\n🤖 KRİPTO TRADING BOT BAŞLATILDI")
     print("=" * 50)
     print("1️⃣ Tek seferlik tarama")
     print("2️⃣ Sürekli izleme (60 saniye)")

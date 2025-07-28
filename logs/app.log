@@ -1018,3 +1018,261 @@
 2025-07-28 14:47:28 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: SISE_30min
 2025-07-28 14:47:28 | INFO     | src.api.main:load_all_models:140 - 📊 Toplam 30 model durumu kontrol edildi
 2025-07-28 14:47:28 | INFO     | src.api.main:startup_event:122 - ✅ API başlatıldı
+2025-07-28 14:47:48 | INFO     | __main__:<module>:52 - Piyasa Tahmin Sistemi başlatılıyor...
+2025-07-28 14:47:48 | INFO     | __main__:<module>:53 - Desteklenen hisse senetleri: 52
+2025-07-28 14:47:48 | INFO     | __main__:<module>:54 - Tahmin aralıkları: ['5min', '15min', '30min']
+2025-07-28 14:47:48 | INFO     | __main__:<module>:55 - API sunucusu başlatılıyor: http://0.0.0.0:8001
+2025-07-28 14:47:51 | INFO     | src.data.collectors.yahoo_finance_collector:_setup_session:25 - Yahoo Finance session kuruldu
+2025-07-28 14:47:51 | INFO     | src.api.main:startup_event:117 - 🚀 Piyasa Tahmin Sistemi API başlatılıyor...
+2025-07-28 14:47:51 | INFO     | src.models.classical.xgboost_model:load_models:472 - Model yüklendi: models/AKBNK_5min_xgboost_model.pkl
+2025-07-28 14:47:51 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/AKBNK_5min_ensemble_model.pkl'
+2025-07-28 14:47:51 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: AKBNK_5min
+2025-07-28 14:47:51 | INFO     | src.models.classical.xgboost_model:load_models:472 - Model yüklendi: models/AKBNK_15min_xgboost_model.pkl
+2025-07-28 14:47:51 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/AKBNK_15min_ensemble_model.pkl'
+2025-07-28 14:47:51 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: AKBNK_15min
+2025-07-28 14:47:51 | INFO     | src.models.classical.xgboost_model:load_models:472 - Model yüklendi: models/AKBNK_30min_xgboost_model.pkl
+2025-07-28 14:47:51 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/AKBNK_30min_ensemble_model.pkl'
+2025-07-28 14:47:51 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: AKBNK_30min
+2025-07-28 14:47:51 | INFO     | src.models.classical.xgboost_model:load_models:472 - Model yüklendi: models/GARAN_5min_xgboost_model.pkl
+2025-07-28 14:47:51 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/GARAN_5min_ensemble_model.pkl'
+2025-07-28 14:47:51 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: GARAN_5min
+2025-07-28 14:47:51 | INFO     | src.models.classical.xgboost_model:load_models:472 - Model yüklendi: models/GARAN_15min_xgboost_model.pkl
+2025-07-28 14:47:51 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/GARAN_15min_ensemble_model.pkl'
+2025-07-28 14:47:51 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: GARAN_15min
+2025-07-28 14:47:51 | INFO     | src.models.classical.xgboost_model:load_models:472 - Model yüklendi: models/GARAN_30min_xgboost_model.pkl
+2025-07-28 14:47:51 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/GARAN_30min_ensemble_model.pkl'
+2025-07-28 14:47:51 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: GARAN_30min
+2025-07-28 14:47:51 | INFO     | src.models.classical.xgboost_model:load_models:472 - Model yüklendi: models/ISCTR_5min_xgboost_model.pkl
+2025-07-28 14:47:51 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/ISCTR_5min_ensemble_model.pkl'
+2025-07-28 14:47:51 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: ISCTR_5min
+2025-07-28 14:47:51 | INFO     | src.models.classical.xgboost_model:load_models:472 - Model yüklendi: models/ISCTR_15min_xgboost_model.pkl
+2025-07-28 14:47:51 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/ISCTR_15min_ensemble_model.pkl'
+2025-07-28 14:47:51 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: ISCTR_15min
+2025-07-28 14:47:51 | INFO     | src.models.classical.xgboost_model:load_models:472 - Model yüklendi: models/ISCTR_30min_xgboost_model.pkl
+2025-07-28 14:47:51 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/ISCTR_30min_ensemble_model.pkl'
+2025-07-28 14:47:51 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: ISCTR_30min
+2025-07-28 14:47:51 | INFO     | src.models.classical.xgboost_model:load_models:472 - Model yüklendi: models/THYAO_5min_xgboost_model.pkl
+2025-07-28 14:47:51 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/THYAO_5min_ensemble_model.pkl'
+2025-07-28 14:47:51 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: THYAO_5min
+2025-07-28 14:47:51 | INFO     | src.models.classical.xgboost_model:load_models:472 - Model yüklendi: models/THYAO_15min_xgboost_model.pkl
+2025-07-28 14:47:51 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/THYAO_15min_ensemble_model.pkl'
+2025-07-28 14:47:52 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: THYAO_15min
+2025-07-28 14:47:52 | INFO     | src.models.classical.xgboost_model:load_models:472 - Model yüklendi: models/THYAO_30min_xgboost_model.pkl
+2025-07-28 14:47:52 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/THYAO_30min_ensemble_model.pkl'
+2025-07-28 14:47:52 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: THYAO_30min
+2025-07-28 14:47:52 | INFO     | src.models.classical.xgboost_model:load_models:472 - Model yüklendi: models/ASELS_5min_xgboost_model.pkl
+2025-07-28 14:47:52 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/ASELS_5min_ensemble_model.pkl'
+2025-07-28 14:47:52 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: ASELS_5min
+2025-07-28 14:47:52 | INFO     | src.models.classical.xgboost_model:load_models:472 - Model yüklendi: models/ASELS_15min_xgboost_model.pkl
+2025-07-28 14:47:52 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/ASELS_15min_ensemble_model.pkl'
+2025-07-28 14:47:52 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: ASELS_15min
+2025-07-28 14:47:52 | INFO     | src.models.classical.xgboost_model:load_models:472 - Model yüklendi: models/ASELS_30min_xgboost_model.pkl
+2025-07-28 14:47:52 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/ASELS_30min_ensemble_model.pkl'
+2025-07-28 14:47:52 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: ASELS_30min
+2025-07-28 14:47:52 | INFO     | src.models.classical.xgboost_model:load_models:472 - Model yüklendi: models/KCHOL_5min_xgboost_model.pkl
+2025-07-28 14:47:52 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/KCHOL_5min_ensemble_model.pkl'
+2025-07-28 14:47:52 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: KCHOL_5min
+2025-07-28 14:47:52 | INFO     | src.models.classical.xgboost_model:load_models:472 - Model yüklendi: models/KCHOL_15min_xgboost_model.pkl
+2025-07-28 14:47:52 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/KCHOL_15min_ensemble_model.pkl'
+2025-07-28 14:47:52 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: KCHOL_15min
+2025-07-28 14:47:52 | INFO     | src.models.classical.xgboost_model:load_models:472 - Model yüklendi: models/KCHOL_30min_xgboost_model.pkl
+2025-07-28 14:47:52 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/KCHOL_30min_ensemble_model.pkl'
+2025-07-28 14:47:52 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: KCHOL_30min
+2025-07-28 14:47:52 | INFO     | src.models.classical.xgboost_model:load_models:472 - Model yüklendi: models/SAHOL_5min_xgboost_model.pkl
+2025-07-28 14:47:52 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/SAHOL_5min_ensemble_model.pkl'
+2025-07-28 14:47:52 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: SAHOL_5min
+2025-07-28 14:47:52 | INFO     | src.models.classical.xgboost_model:load_models:472 - Model yüklendi: models/SAHOL_15min_xgboost_model.pkl
+2025-07-28 14:47:52 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/SAHOL_15min_ensemble_model.pkl'
+2025-07-28 14:47:52 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: SAHOL_15min
+2025-07-28 14:47:52 | INFO     | src.models.classical.xgboost_model:load_models:472 - Model yüklendi: models/SAHOL_30min_xgboost_model.pkl
+2025-07-28 14:47:52 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/SAHOL_30min_ensemble_model.pkl'
+2025-07-28 14:47:52 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: SAHOL_30min
+2025-07-28 14:47:52 | INFO     | src.models.classical.xgboost_model:load_models:472 - Model yüklendi: models/EREGL_5min_xgboost_model.pkl
+2025-07-28 14:47:52 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/EREGL_5min_ensemble_model.pkl'
+2025-07-28 14:47:52 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: EREGL_5min
+2025-07-28 14:47:52 | INFO     | src.models.classical.xgboost_model:load_models:472 - Model yüklendi: models/EREGL_15min_xgboost_model.pkl
+2025-07-28 14:47:52 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/EREGL_15min_ensemble_model.pkl'
+2025-07-28 14:47:52 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: EREGL_15min
+2025-07-28 14:47:52 | INFO     | src.models.classical.xgboost_model:load_models:472 - Model yüklendi: models/EREGL_30min_xgboost_model.pkl
+2025-07-28 14:47:52 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/EREGL_30min_ensemble_model.pkl'
+2025-07-28 14:47:52 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: EREGL_30min
+2025-07-28 14:47:52 | INFO     | src.models.classical.xgboost_model:load_models:472 - Model yüklendi: models/TUPRS_5min_xgboost_model.pkl
+2025-07-28 14:47:52 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/TUPRS_5min_ensemble_model.pkl'
+2025-07-28 14:47:52 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: TUPRS_5min
+2025-07-28 14:47:52 | INFO     | src.models.classical.xgboost_model:load_models:472 - Model yüklendi: models/TUPRS_15min_xgboost_model.pkl
+2025-07-28 14:47:52 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/TUPRS_15min_ensemble_model.pkl'
+2025-07-28 14:47:52 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: TUPRS_15min
+2025-07-28 14:47:52 | INFO     | src.models.classical.xgboost_model:load_models:472 - Model yüklendi: models/TUPRS_30min_xgboost_model.pkl
+2025-07-28 14:47:52 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/TUPRS_30min_ensemble_model.pkl'
+2025-07-28 14:47:52 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: TUPRS_30min
+2025-07-28 14:47:52 | INFO     | src.models.classical.xgboost_model:load_models:472 - Model yüklendi: models/SISE_5min_xgboost_model.pkl
+2025-07-28 14:47:52 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/SISE_5min_ensemble_model.pkl'
+2025-07-28 14:47:52 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: SISE_5min
+2025-07-28 14:47:52 | INFO     | src.models.classical.xgboost_model:load_models:472 - Model yüklendi: models/SISE_15min_xgboost_model.pkl
+2025-07-28 14:47:52 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/SISE_15min_ensemble_model.pkl'
+2025-07-28 14:47:52 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: SISE_15min
+2025-07-28 14:47:52 | INFO     | src.models.classical.xgboost_model:load_models:472 - Model yüklendi: models/SISE_30min_xgboost_model.pkl
+2025-07-28 14:47:52 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/SISE_30min_ensemble_model.pkl'
+2025-07-28 14:47:52 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: SISE_30min
+2025-07-28 14:47:52 | INFO     | src.api.main:load_all_models:140 - 📊 Toplam 30 model durumu kontrol edildi
+2025-07-28 14:47:52 | INFO     | src.api.main:startup_event:122 - ✅ API başlatıldı
+2025-07-28 14:48:13 | INFO     | src.api.main:predict_movement:168 - 📊 AKBNK verisi toplanıyor...
+2025-07-28 14:48:13 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:113 - AKBNK.IS geçmiş veri toplanıyor (2025-07-21 - 2025-07-28)
+2025-07-28 14:48:14 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:127 - AKBNK.IS için 5 satır geçmiş veri toplandı
+2025-07-28 14:48:14 | INFO     | src.api.main:predict_movement:212 - ✅ AKBNK tahmin tamamlandı: UP
+2025-07-28 14:52:18 | INFO     | src.api.main:predict_movement:168 - 📊 AKBNK verisi toplanıyor...
+2025-07-28 14:52:18 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:113 - AKBNK.IS geçmiş veri toplanıyor (2025-07-21 - 2025-07-28)
+2025-07-28 14:52:18 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:127 - AKBNK.IS için 5 satır geçmiş veri toplandı
+2025-07-28 14:52:18 | INFO     | src.api.main:predict_movement:212 - ✅ AKBNK tahmin tamamlandı: UP
+2025-07-28 14:56:02 | INFO     | src.api.main:predict_movement:168 - 📊 AKBNK verisi toplanıyor...
+2025-07-28 14:56:02 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:113 - AKBNK.IS geçmiş veri toplanıyor (2025-07-21 - 2025-07-28)
+2025-07-28 14:56:02 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:127 - AKBNK.IS için 5 satır geçmiş veri toplandı
+2025-07-28 14:56:02 | INFO     | src.api.main:predict_movement:212 - ✅ AKBNK tahmin tamamlandı: UP
+2025-07-28 14:56:04 | INFO     | src.api.main:predict_movement:168 - 📊 AKBNK verisi toplanıyor...
+2025-07-28 14:56:04 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:113 - AKBNK.IS geçmiş veri toplanıyor (2025-07-21 - 2025-07-28)
+2025-07-28 14:56:04 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:127 - AKBNK.IS için 5 satır geçmiş veri toplandı
+2025-07-28 14:56:04 | INFO     | src.api.main:predict_movement:212 - ✅ AKBNK tahmin tamamlandı: UP
+2025-07-28 14:56:06 | INFO     | src.api.main:predict_movement:168 - 📊 GARAN verisi toplanıyor...
+2025-07-28 14:56:06 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:113 - GARAN.IS geçmiş veri toplanıyor (2025-07-21 - 2025-07-28)
+2025-07-28 14:56:07 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:127 - GARAN.IS için 5 satır geçmiş veri toplandı
+2025-07-28 14:56:07 | INFO     | src.api.main:predict_movement:212 - ✅ GARAN tahmin tamamlandı: UP
+2025-07-28 14:56:09 | INFO     | src.api.main:predict_movement:168 - 📊 THYAO verisi toplanıyor...
+2025-07-28 14:56:09 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:113 - THYAO.IS geçmiş veri toplanıyor (2025-07-21 - 2025-07-28)
+2025-07-28 14:56:09 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:127 - THYAO.IS için 5 satır geçmiş veri toplandı
+2025-07-28 14:56:09 | INFO     | src.api.main:predict_movement:212 - ✅ THYAO tahmin tamamlandı: UP
+2025-07-28 14:56:12 | INFO     | src.api.main:predict_movement:168 - 📊 AKBNK verisi toplanıyor...
+2025-07-28 14:56:12 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:113 - AKBNK.IS geçmiş veri toplanıyor (2025-07-21 - 2025-07-28)
+2025-07-28 14:56:12 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:127 - AKBNK.IS için 5 satır geçmiş veri toplandı
+2025-07-28 14:56:12 | INFO     | src.api.main:predict_movement:212 - ✅ AKBNK tahmin tamamlandı: UP
+2025-07-28 14:56:14 | INFO     | src.api.main:predict_movement:168 - 📊 AKBNK verisi toplanıyor...
+2025-07-28 14:56:14 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:113 - AKBNK.IS geçmiş veri toplanıyor (2025-07-21 - 2025-07-28)
+2025-07-28 14:56:14 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:127 - AKBNK.IS için 5 satır geçmiş veri toplandı
+2025-07-28 14:56:14 | INFO     | src.api.main:predict_movement:212 - ✅ AKBNK tahmin tamamlandı: UP
+2025-07-28 14:56:16 | INFO     | src.api.main:predict_movement:168 - 📊 GARAN verisi toplanıyor...
+2025-07-28 14:56:16 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:113 - GARAN.IS geçmiş veri toplanıyor (2025-07-21 - 2025-07-28)
+2025-07-28 14:56:16 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:127 - GARAN.IS için 5 satır geçmiş veri toplandı
+2025-07-28 14:56:16 | INFO     | src.api.main:predict_movement:212 - ✅ GARAN tahmin tamamlandı: UP
+2025-07-28 14:56:18 | INFO     | src.api.main:predict_movement:168 - 📊 THYAO verisi toplanıyor...
+2025-07-28 14:56:18 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:113 - THYAO.IS geçmiş veri toplanıyor (2025-07-21 - 2025-07-28)
+2025-07-28 14:56:18 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:127 - THYAO.IS için 5 satır geçmiş veri toplandı
+2025-07-28 14:56:18 | INFO     | src.api.main:predict_movement:212 - ✅ THYAO tahmin tamamlandı: UP
+2025-07-28 14:57:43 | INFO     | src.api.main:predict_movement:168 - 📊 AKBNK verisi toplanıyor...
+2025-07-28 14:57:43 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:113 - AKBNK.IS geçmiş veri toplanıyor (2025-07-21 - 2025-07-28)
+2025-07-28 14:57:43 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:127 - AKBNK.IS için 5 satır geçmiş veri toplandı
+2025-07-28 14:57:43 | INFO     | src.api.main:predict_movement:212 - ✅ AKBNK tahmin tamamlandı: UP
+2025-07-28 14:57:45 | INFO     | src.api.main:predict_movement:168 - 📊 GARAN verisi toplanıyor...
+2025-07-28 14:57:45 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:113 - GARAN.IS geçmiş veri toplanıyor (2025-07-21 - 2025-07-28)
+2025-07-28 14:57:45 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:127 - GARAN.IS için 5 satır geçmiş veri toplandı
+2025-07-28 14:57:45 | INFO     | src.api.main:predict_movement:212 - ✅ GARAN tahmin tamamlandı: UP
+2025-07-28 14:57:47 | INFO     | src.api.main:predict_movement:168 - 📊 THYAO verisi toplanıyor...
+2025-07-28 14:57:47 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:113 - THYAO.IS geçmiş veri toplanıyor (2025-07-21 - 2025-07-28)
+2025-07-28 14:57:47 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:127 - THYAO.IS için 5 satır geçmiş veri toplandı
+2025-07-28 14:57:47 | INFO     | src.api.main:predict_movement:212 - ✅ THYAO tahmin tamamlandı: UP
+2025-07-28 14:57:49 | INFO     | src.api.main:predict_movement:168 - 📊 ASELS verisi toplanıyor...
+2025-07-28 14:57:49 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:113 - ASELS.IS geçmiş veri toplanıyor (2025-07-21 - 2025-07-28)
+2025-07-28 14:57:49 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:127 - ASELS.IS için 5 satır geçmiş veri toplandı
+2025-07-28 14:57:49 | INFO     | src.api.main:predict_movement:212 - ✅ ASELS tahmin tamamlandı: UP
+2025-07-28 14:57:51 | INFO     | src.api.main:predict_movement:168 - 📊 ISCTR verisi toplanıyor...
+2025-07-28 14:57:51 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:113 - ISCTR.IS geçmiş veri toplanıyor (2025-07-21 - 2025-07-28)
+2025-07-28 14:57:51 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:127 - ISCTR.IS için 5 satır geçmiş veri toplandı
+2025-07-28 14:57:51 | INFO     | src.api.main:predict_movement:212 - ✅ ISCTR tahmin tamamlandı: UP
+2025-07-28 14:58:41 | INFO     | src.api.main:predict_movement:168 - 📊 AKBNK verisi toplanıyor...
+2025-07-28 14:58:41 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:113 - AKBNK.IS geçmiş veri toplanıyor (2025-07-21 - 2025-07-28)
+2025-07-28 14:58:41 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:127 - AKBNK.IS için 5 satır geçmiş veri toplandı
+2025-07-28 14:58:41 | INFO     | src.api.main:predict_movement:212 - ✅ AKBNK tahmin tamamlandı: UP
+2025-07-28 14:58:43 | INFO     | src.api.main:predict_movement:168 - 📊 GARAN verisi toplanıyor...
+2025-07-28 14:58:43 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:113 - GARAN.IS geçmiş veri toplanıyor (2025-07-21 - 2025-07-28)
+2025-07-28 14:58:43 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:127 - GARAN.IS için 5 satır geçmiş veri toplandı
+2025-07-28 14:58:43 | INFO     | src.api.main:predict_movement:212 - ✅ GARAN tahmin tamamlandı: UP
+2025-07-28 14:58:45 | INFO     | src.api.main:predict_movement:168 - 📊 THYAO verisi toplanıyor...
+2025-07-28 14:58:45 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:113 - THYAO.IS geçmiş veri toplanıyor (2025-07-21 - 2025-07-28)
+2025-07-28 14:58:45 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:127 - THYAO.IS için 5 satır geçmiş veri toplandı
+2025-07-28 14:58:45 | INFO     | src.api.main:predict_movement:212 - ✅ THYAO tahmin tamamlandı: UP
+2025-07-28 14:58:47 | INFO     | src.api.main:predict_movement:168 - 📊 ASELS verisi toplanıyor...
+2025-07-28 14:58:47 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:113 - ASELS.IS geçmiş veri toplanıyor (2025-07-21 - 2025-07-28)
+2025-07-28 14:58:47 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:127 - ASELS.IS için 5 satır geçmiş veri toplandı
+2025-07-28 14:58:47 | INFO     | src.api.main:predict_movement:212 - ✅ ASELS tahmin tamamlandı: UP
+2025-07-28 14:58:49 | INFO     | src.api.main:predict_movement:168 - 📊 ISCTR verisi toplanıyor...
+2025-07-28 14:58:49 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:113 - ISCTR.IS geçmiş veri toplanıyor (2025-07-21 - 2025-07-28)
+2025-07-28 14:58:49 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:127 - ISCTR.IS için 5 satır geçmiş veri toplandı
+2025-07-28 14:58:49 | INFO     | src.api.main:predict_movement:212 - ✅ ISCTR tahmin tamamlandı: UP
+2025-07-28 15:01:59 | INFO     | src.api.main:predict_movement:168 - 📊 AKBNK verisi toplanıyor...
+2025-07-28 15:01:59 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:113 - AKBNK.IS geçmiş veri toplanıyor (2025-07-21 - 2025-07-28)
+2025-07-28 15:01:59 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:127 - AKBNK.IS için 5 satır geçmiş veri toplandı
+2025-07-28 15:01:59 | INFO     | src.api.main:predict_movement:212 - ✅ AKBNK tahmin tamamlandı: UP
+2025-07-28 15:02:01 | INFO     | src.api.main:predict_movement:168 - 📊 GARAN verisi toplanıyor...
+2025-07-28 15:02:01 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:113 - GARAN.IS geçmiş veri toplanıyor (2025-07-21 - 2025-07-28)
+2025-07-28 15:02:02 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:127 - GARAN.IS için 5 satır geçmiş veri toplandı
+2025-07-28 15:02:02 | INFO     | src.api.main:predict_movement:212 - ✅ GARAN tahmin tamamlandı: UP
+2025-07-28 15:02:04 | INFO     | src.api.main:predict_movement:168 - 📊 THYAO verisi toplanıyor...
+2025-07-28 15:02:04 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:113 - THYAO.IS geçmiş veri toplanıyor (2025-07-21 - 2025-07-28)
+2025-07-28 15:02:04 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:127 - THYAO.IS için 5 satır geçmiş veri toplandı
+2025-07-28 15:02:04 | INFO     | src.api.main:predict_movement:212 - ✅ THYAO tahmin tamamlandı: UP
+2025-07-28 15:02:06 | INFO     | src.api.main:predict_movement:168 - 📊 ASELS verisi toplanıyor...
+2025-07-28 15:02:06 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:113 - ASELS.IS geçmiş veri toplanıyor (2025-07-21 - 2025-07-28)
+2025-07-28 15:02:06 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:127 - ASELS.IS için 5 satır geçmiş veri toplandı
+2025-07-28 15:02:06 | INFO     | src.api.main:predict_movement:212 - ✅ ASELS tahmin tamamlandı: UP
+2025-07-28 15:02:08 | INFO     | src.api.main:predict_movement:168 - 📊 ISCTR verisi toplanıyor...
+2025-07-28 15:02:08 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:113 - ISCTR.IS geçmiş veri toplanıyor (2025-07-21 - 2025-07-28)
+2025-07-28 15:02:08 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:127 - ISCTR.IS için 5 satır geçmiş veri toplandı
+2025-07-28 15:02:08 | INFO     | src.api.main:predict_movement:212 - ✅ ISCTR tahmin tamamlandı: UP
+2025-07-28 15:02:10 | INFO     | src.api.main:predict_movement:168 - 📊 KCHOL verisi toplanıyor...
+2025-07-28 15:02:10 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:113 - KCHOL.IS geçmiş veri toplanıyor (2025-07-21 - 2025-07-28)
+2025-07-28 15:02:10 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:127 - KCHOL.IS için 5 satır geçmiş veri toplandı
+2025-07-28 15:02:10 | INFO     | src.api.main:predict_movement:212 - ✅ KCHOL tahmin tamamlandı: UP
+2025-07-28 15:02:12 | INFO     | src.api.main:predict_movement:168 - 📊 TCELL verisi toplanıyor...
+2025-07-28 15:02:12 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:113 - TCELL.IS geçmiş veri toplanıyor (2025-07-21 - 2025-07-28)
+2025-07-28 15:02:12 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:127 - TCELL.IS için 5 satır geçmiş veri toplandı
+2025-07-28 15:02:12 | INFO     | src.api.main:predict_movement:212 - ✅ TCELL tahmin tamamlandı: UP
+2025-07-28 15:02:14 | INFO     | src.api.main:predict_movement:168 - 📊 ARCLK verisi toplanıyor...
+2025-07-28 15:02:14 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:113 - ARCLK.IS geçmiş veri toplanıyor (2025-07-21 - 2025-07-28)
+2025-07-28 15:02:15 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:127 - ARCLK.IS için 5 satır geçmiş veri toplandı
+2025-07-28 15:02:15 | INFO     | src.api.main:predict_movement:212 - ✅ ARCLK tahmin tamamlandı: UP
+2025-07-28 15:10:14 | INFO     | src.api.main:predict_movement:168 - 📊 AKBNK verisi toplanıyor...
+2025-07-28 15:10:14 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:113 - AKBNK.IS geçmiş veri toplanıyor (2025-07-21 - 2025-07-28)
+2025-07-28 15:10:14 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:127 - AKBNK.IS için 5 satır geçmiş veri toplandı
+2025-07-28 15:10:14 | INFO     | src.api.main:predict_movement:212 - ✅ AKBNK tahmin tamamlandı: UP
+2025-07-28 15:10:16 | INFO     | src.api.main:predict_movement:168 - 📊 AKBNK verisi toplanıyor...
+2025-07-28 15:10:16 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:113 - AKBNK.IS geçmiş veri toplanıyor (2025-07-21 - 2025-07-28)
+2025-07-28 15:10:16 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:127 - AKBNK.IS için 5 satır geçmiş veri toplandı
+2025-07-28 15:10:16 | INFO     | src.api.main:predict_movement:212 - ✅ AKBNK tahmin tamamlandı: UP
+2025-07-28 15:10:18 | INFO     | src.api.main:predict_movement:168 - 📊 GARAN verisi toplanıyor...
+2025-07-28 15:10:18 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:113 - GARAN.IS geçmiş veri toplanıyor (2025-07-21 - 2025-07-28)
+2025-07-28 15:10:18 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:127 - GARAN.IS için 5 satır geçmiş veri toplandı
+2025-07-28 15:10:18 | INFO     | src.api.main:predict_movement:212 - ✅ GARAN tahmin tamamlandı: UP
+2025-07-28 15:10:20 | INFO     | src.api.main:predict_movement:168 - 📊 THYAO verisi toplanıyor...
+2025-07-28 15:10:20 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:113 - THYAO.IS geçmiş veri toplanıyor (2025-07-21 - 2025-07-28)
+2025-07-28 15:10:20 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:127 - THYAO.IS için 5 satır geçmiş veri toplandı
+2025-07-28 15:10:20 | INFO     | src.api.main:predict_movement:212 - ✅ THYAO tahmin tamamlandı: UP
+2025-07-28 15:11:49 | INFO     | src.api.main:predict_movement:168 - 📊 AKBNK verisi toplanıyor...
+2025-07-28 15:11:49 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:113 - AKBNK.IS geçmiş veri toplanıyor (2025-07-21 - 2025-07-28)
+2025-07-28 15:11:49 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:127 - AKBNK.IS için 5 satır geçmiş veri toplandı
+2025-07-28 15:11:49 | INFO     | src.api.main:predict_movement:212 - ✅ AKBNK tahmin tamamlandı: UP
+2025-07-28 15:11:51 | INFO     | src.api.main:predict_movement:168 - 📊 AKBNK verisi toplanıyor...
+2025-07-28 15:11:51 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:113 - AKBNK.IS geçmiş veri toplanıyor (2025-07-21 - 2025-07-28)
+2025-07-28 15:11:51 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:127 - AKBNK.IS için 5 satır geçmiş veri toplandı
+2025-07-28 15:11:51 | INFO     | src.api.main:predict_movement:212 - ✅ AKBNK tahmin tamamlandı: UP
+2025-07-28 15:11:53 | INFO     | src.api.main:predict_movement:168 - 📊 GARAN verisi toplanıyor...
+2025-07-28 15:11:53 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:113 - GARAN.IS geçmiş veri toplanıyor (2025-07-21 - 2025-07-28)
+2025-07-28 15:11:53 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:127 - GARAN.IS için 5 satır geçmiş veri toplandı
+2025-07-28 15:11:53 | INFO     | src.api.main:predict_movement:212 - ✅ GARAN tahmin tamamlandı: UP
+2025-07-28 15:11:55 | INFO     | src.api.main:predict_movement:168 - 📊 THYAO verisi toplanıyor...
+2025-07-28 15:11:55 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:113 - THYAO.IS geçmiş veri toplanıyor (2025-07-21 - 2025-07-28)
+2025-07-28 15:11:55 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:127 - THYAO.IS için 5 satır geçmiş veri toplandı
+2025-07-28 15:11:55 | INFO     | src.api.main:predict_movement:212 - ✅ THYAO tahmin tamamlandı: UP
+2025-07-28 15:11:55 | INFO     | src.api.main:predict_movement:168 - 📊 AKBNK verisi toplanıyor...
+2025-07-28 15:11:55 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:113 - AKBNK.IS geçmiş veri toplanıyor (2025-07-21 - 2025-07-28)
+2025-07-28 15:11:55 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:127 - AKBNK.IS için 5 satır geçmiş veri toplandı
+2025-07-28 15:11:55 | INFO     | src.api.main:predict_movement:212 - ✅ AKBNK tahmin tamamlandı: UP
+2025-07-28 15:12:01 | INFO     | src.api.main:predict_movement:168 - 📊 AKBNK verisi toplanıyor...
+2025-07-28 15:12:01 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:113 - AKBNK.IS geçmiş veri toplanıyor (2025-07-21 - 2025-07-28)
+2025-07-28 15:12:01 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:127 - AKBNK.IS için 5 satır geçmiş veri toplandı
+2025-07-28 15:12:01 | INFO     | src.api.main:predict_movement:212 - ✅ AKBNK tahmin tamamlandı: UP
+2025-07-28 15:12:35 | INFO     | src.api.main:predict_movement:168 - 📊 AKBNK verisi toplanıyor...
+2025-07-28 15:12:35 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:113 - AKBNK.IS geçmiş veri toplanıyor (2025-07-21 - 2025-07-28)
+2025-07-28 15:12:35 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:127 - AKBNK.IS için 5 satır geçmiş veri toplandı
+2025-07-28 15:12:35 | INFO     | src.api.main:predict_movement:212 - ✅ AKBNK tahmin tamamlandı: UP
+2025-07-28 15:12:37 | INFO     | src.api.main:predict_movement:168 - 📊 AKBNK verisi toplanıyor...
+2025-07-28 15:12:37 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:113 - AKBNK.IS geçmiş veri toplanıyor (2025-07-21 - 2025-07-28)
+2025-07-28 15:12:37 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:127 - AKBNK.IS için 5 satır geçmiş veri toplandı
+2025-07-28 15:12:37 | INFO     | src.api.main:predict_movement:212 - ✅ AKBNK tahmin tamamlandı: UP
