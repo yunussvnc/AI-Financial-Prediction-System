@@ -1380,3 +1380,71 @@
 2025-07-28 17:30:03 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:113 - THYAO.IS geçmiş veri toplanıyor (2025-07-21 - 2025-07-28)
 2025-07-28 17:30:03 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:127 - THYAO.IS için 5 satır geçmiş veri toplandı
 2025-07-28 17:30:03 | INFO     | src.api.main:predict_movement:212 - ✅ THYAO tahmin tamamlandı: UP
+2025-07-28 17:40:03 | INFO     | src.api.main:predict_movement:168 - 📊 AKBNK verisi toplanıyor...
+2025-07-28 17:40:03 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:113 - AKBNK.IS geçmiş veri toplanıyor (2025-07-21 - 2025-07-28)
+2025-07-28 17:40:03 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:127 - AKBNK.IS için 5 satır geçmiş veri toplandı
+2025-07-28 17:40:03 | INFO     | src.api.main:predict_movement:212 - ✅ AKBNK tahmin tamamlandı: UP
+2025-07-28 17:40:05 | INFO     | src.api.main:predict_movement:168 - 📊 AKBNK verisi toplanıyor...
+2025-07-28 17:40:05 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:113 - AKBNK.IS geçmiş veri toplanıyor (2025-07-21 - 2025-07-28)
+2025-07-28 17:40:05 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:127 - AKBNK.IS için 5 satır geçmiş veri toplandı
+2025-07-28 17:40:05 | INFO     | src.api.main:predict_movement:212 - ✅ AKBNK tahmin tamamlandı: UP
+2025-07-28 17:40:07 | INFO     | src.api.main:predict_movement:168 - 📊 GARAN verisi toplanıyor...
+2025-07-28 17:40:07 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:113 - GARAN.IS geçmiş veri toplanıyor (2025-07-21 - 2025-07-28)
+2025-07-28 17:40:07 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:127 - GARAN.IS için 5 satır geçmiş veri toplandı
+2025-07-28 17:40:07 | INFO     | src.api.main:predict_movement:212 - ✅ GARAN tahmin tamamlandı: UP
+2025-07-28 17:40:09 | INFO     | src.api.main:predict_movement:168 - 📊 THYAO verisi toplanıyor...
+2025-07-28 17:40:09 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:113 - THYAO.IS geçmiş veri toplanıyor (2025-07-21 - 2025-07-28)
+2025-07-28 17:40:09 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:127 - THYAO.IS için 5 satır geçmiş veri toplandı
+2025-07-28 17:40:09 | INFO     | src.api.main:predict_movement:212 - ✅ THYAO tahmin tamamlandı: UP
+2025-07-28 17:40:32 | INFO     | src.api.main:predict_movement:168 - 📊 GARAN verisi toplanıyor...
+2025-07-28 17:40:32 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:113 - GARAN.IS geçmiş veri toplanıyor (2025-07-21 - 2025-07-28)
+2025-07-28 17:40:32 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:127 - GARAN.IS için 5 satır geçmiş veri toplandı
+2025-07-28 17:40:32 | INFO     | src.api.main:predict_movement:212 - ✅ GARAN tahmin tamamlandı: UP
+2025-07-28 17:40:34 | INFO     | src.api.main:predict_movement:168 - 📊 AKBNK verisi toplanıyor...
+2025-07-28 17:40:34 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:113 - AKBNK.IS geçmiş veri toplanıyor (2025-07-21 - 2025-07-28)
+2025-07-28 17:40:34 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:127 - AKBNK.IS için 5 satır geçmiş veri toplandı
+2025-07-28 17:40:34 | INFO     | src.api.main:predict_movement:212 - ✅ AKBNK tahmin tamamlandı: UP
+2025-07-28 17:40:37 | INFO     | src.api.main:predict_movement:168 - 📊 GARAN verisi toplanıyor...
+2025-07-28 17:40:37 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:113 - GARAN.IS geçmiş veri toplanıyor (2025-07-21 - 2025-07-28)
+2025-07-28 17:40:37 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:127 - GARAN.IS için 5 satır geçmiş veri toplandı
+2025-07-28 17:40:37 | INFO     | src.api.main:predict_movement:212 - ✅ GARAN tahmin tamamlandı: UP
+2025-07-28 17:40:38 | INFO     | src.api.main:predict_movement:168 - 📊 AKBNK verisi toplanıyor...
+2025-07-28 17:40:38 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:113 - AKBNK.IS geçmiş veri toplanıyor (2025-07-21 - 2025-07-28)
+2025-07-28 17:40:38 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:127 - AKBNK.IS için 5 satır geçmiş veri toplandı
+2025-07-28 17:40:38 | INFO     | src.api.main:predict_movement:212 - ✅ AKBNK tahmin tamamlandı: UP
+2025-07-28 17:40:39 | INFO     | src.api.main:predict_movement:168 - 📊 THYAO verisi toplanıyor...
+2025-07-28 17:40:39 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:113 - THYAO.IS geçmiş veri toplanıyor (2025-07-21 - 2025-07-28)
+2025-07-28 17:40:39 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:127 - THYAO.IS için 5 satır geçmiş veri toplandı
+2025-07-28 17:40:39 | INFO     | src.api.main:predict_movement:212 - ✅ THYAO tahmin tamamlandı: UP
+2025-07-28 17:40:40 | INFO     | src.api.main:predict_movement:168 - 📊 AKBNK verisi toplanıyor...
+2025-07-28 17:40:40 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:113 - AKBNK.IS geçmiş veri toplanıyor (2025-07-21 - 2025-07-28)
+2025-07-28 17:40:40 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:127 - AKBNK.IS için 5 satır geçmiş veri toplandı
+2025-07-28 17:40:40 | INFO     | src.api.main:predict_movement:212 - ✅ AKBNK tahmin tamamlandı: UP
+2025-07-28 17:40:42 | INFO     | src.api.main:predict_movement:168 - 📊 GARAN verisi toplanıyor...
+2025-07-28 17:40:42 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:113 - GARAN.IS geçmiş veri toplanıyor (2025-07-21 - 2025-07-28)
+2025-07-28 17:40:42 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:127 - GARAN.IS için 5 satır geçmiş veri toplandı
+2025-07-28 17:40:42 | INFO     | src.api.main:predict_movement:212 - ✅ GARAN tahmin tamamlandı: UP
+2025-07-28 17:40:43 | INFO     | src.api.main:predict_movement:168 - 📊 GARAN verisi toplanıyor...
+2025-07-28 17:40:43 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:113 - GARAN.IS geçmiş veri toplanıyor (2025-07-21 - 2025-07-28)
+2025-07-28 17:40:43 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:127 - GARAN.IS için 5 satır geçmiş veri toplandı
+2025-07-28 17:40:43 | INFO     | src.api.main:predict_movement:212 - ✅ GARAN tahmin tamamlandı: UP
+2025-07-28 17:40:44 | INFO     | src.api.main:predict_movement:168 - 📊 THYAO verisi toplanıyor...
+2025-07-28 17:40:44 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:113 - THYAO.IS geçmiş veri toplanıyor (2025-07-21 - 2025-07-28)
+2025-07-28 17:40:44 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:127 - THYAO.IS için 5 satır geçmiş veri toplandı
+2025-07-28 17:40:44 | INFO     | src.api.main:predict_movement:212 - ✅ THYAO tahmin tamamlandı: UP
+2025-07-28 17:40:45 | INFO     | src.api.main:predict_movement:168 - 📊 AKBNK verisi toplanıyor...
+2025-07-28 17:40:45 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:113 - AKBNK.IS geçmiş veri toplanıyor (2025-07-21 - 2025-07-28)
+2025-07-28 17:40:45 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:127 - AKBNK.IS için 5 satır geçmiş veri toplandı
+2025-07-28 17:40:45 | INFO     | src.api.main:predict_movement:212 - ✅ AKBNK tahmin tamamlandı: UP
+2025-07-28 17:40:47 | INFO     | src.api.main:predict_movement:168 - 📊 GARAN verisi toplanıyor...
+2025-07-28 17:40:47 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:113 - GARAN.IS geçmiş veri toplanıyor (2025-07-21 - 2025-07-28)
+2025-07-28 17:40:47 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:127 - GARAN.IS için 5 satır geçmiş veri toplandı
+2025-07-28 17:40:47 | INFO     | src.api.main:predict_movement:212 - ✅ GARAN tahmin tamamlandı: UP
+2025-07-28 17:40:49 | INFO     | src.api.main:predict_movement:168 - 📊 THYAO verisi toplanıyor...
+2025-07-28 17:40:49 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:113 - THYAO.IS geçmiş veri toplanıyor (2025-07-21 - 2025-07-28)
+2025-07-28 17:40:49 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:127 - THYAO.IS için 5 satır geçmiş veri toplandı
+2025-07-28 17:40:49 | INFO     | src.api.main:predict_movement:212 - ✅ THYAO tahmin tamamlandı: UP
+2025-07-28 17:40:52 | INFO     | src.api.main:predict_movement:168 - 📊 GARAN verisi toplanıyor...
+2025-07-28 17:40:52 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:113 - GARAN.IS geçmiş veri toplanıyor (2025-07-21 - 2025-07-28)
+2025-07-28 17:40:52 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:127 - GARAN.IS için 5 satır geçmiş veri toplandı
+2025-07-28 17:40:52 | INFO     | src.api.main:predict_movement:212 - ✅ GARAN tahmin tamamlandı: UP
