@@ -18,6 +18,15 @@ pandas-ta>=0.3.14b0
 scikit-learn>=1.3.0
 xgboost>=2.0.0
 
+# Advanced features
+python-binance>=1.0.17
+google-generativeai>=0.3.0
+schedule>=1.2.0
+psutil>=5.9.0
+websocket-client>=1.6.0
+tensorflow>=2.13.0
+smtplib-ssl>=1.0.0
+
 # Advanced ML and optimization
 optuna>=3.4.0
 shap>=0.44.0

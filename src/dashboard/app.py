@@ -51,11 +51,38 @@ try:
 except ImportError as e:
     GEMINI_ENABLED = False
     GEMINI_MODEL = None
-    print(f"❌ Gemini AI yüklenemedi: {e}")
-except Exception as e:
-    GEMINI_ENABLED = False
-    GEMINI_MODEL = None
-    print(f"❌ Gemini AI yapılandırma hatası: {e}")
+    print(f"⚠️ Gemini AI yüklenemedi: {e}")
+
+# Gelişmiş özellikler import
+try:
+    from src.advanced_features.websocket_data_collector import AdvancedDataCollector, TechnicalAnalysisEngine
+    from src.advanced_features.ai_signal_generator import AISignalGenerator
+    from src.advanced_features.automation_scheduler import AdvancedScheduler, TradingAutomation
+    from src.advanced_features.notification_system import AdvancedNotificationSystem
+    ADVANCED_FEATURES_ENABLED = True
+    print("✅ Gelişmiş özellikler yüklendi")
+except ImportError as e:
+    ADVANCED_FEATURES_ENABLED = False
+    print(f"⚠️ Gelişmiş özellikler yüklenemedi: {e}")
+
+# Finnhub API import
+try:
+    from src.data.collectors.finnhub_collector import FinnhubAPI, FinnhubDataProcessor
+    FINNHUB_ENABLED = True
+    print("✅ Finnhub API yüklendi")
+except ImportError as e:
+    FINNHUB_ENABLED = False
+    print(f"⚠️ Finnhub API yüklenemedi: {e}")
+
+# Gemini AI import etmeye çalış (düzeltilmiş)
+try:
+    import google.generativeai as genai
+    GEMINI_ENABLED = True
+    # Gemini API key'ini buraya ekleyin
+    GEMINI_API_KEY = "AIzaSyCXhkIsP9CChEnzsdlcemvl64vphtZHRrE"  # Gerçek API key
+    genai.configure(api_key=GEMINI_API_KEY)
+    GEMINI_MODEL = genai.GenerativeModel('gemini-pro')
+    print("✅ Gemini AI başarıyla yüklendi ve yapılandırıldı")
 
 # Kripto Trading Bot entegrasyonu
 try:
@@ -959,10 +986,38 @@ Güven: %{confidence*100:.1f} | Beklenen Kâr: %{profit_pct:.2f}
             st.markdown("### 🎛️ Kontrol Paneli")
             
             # Sayfa seçimi
-            page = st.selectbox(
-                "Sayfa:",
-                ["Ana Sayfa", "Tekil Tahmin", "Toplu Tahmin", "Yüksek Potansiyelli Hisseler", "Kripto Para Analizi", "Anlık Kripto Sinyalleri", "Model Bilgileri", "Veri Analizi"]
-            )
+            page_options = [
+                "Ana Sayfa", 
+                "Tekil Tahmin", 
+                "Toplu Tahmin", 
+                "Yüksek Potansiyelli Hisseler", 
+                "Kripto Para Analizi", 
+                "Anlık Kripto Sinyalleri", 
+                "Model Bilgileri", 
+                "Veri Analizi"
+            ]
+            
+            # Gelişmiş özellikler varsa ekle
+            if ADVANCED_FEATURES_ENABLED:
+                page_options.extend([
+                    "🚀 Gelişmiş WebSocket",
+                    "🤖 AI Sinyal Üretimi", 
+                    "⏰ Otomasyon & Zamanlama",
+                    "🔔 Bildirim Sistemi",
+                    "📊 Sistem Durumu"
+                ])
+            
+            # Finnhub API özelliklerini ekle
+            if FINNHUB_ENABLED:
+                page_options.extend([
+                    "📰 Finnhub Haberler",
+                    "💼 Şirket Profilleri", 
+                    "💹 Gerçek Zamanlı Borsa",
+                    "🏛️ Insider İşlemler",
+                    "📈 Finnhub Analizler"
+                ])
+            
+            page = st.selectbox("Sayfa:", page_options)
             
             # Piyasa türü seçimi
             market_type = st.radio(
@@ -1050,6 +1105,26 @@ Güven: %{confidence*100:.1f} | Beklenen Kâr: %{profit_pct:.2f}
             self.show_model_info_page()
         elif page == "Veri Analizi":
             self.show_data_analysis_page(selected_symbol)
+        elif page == "🚀 Gelişmiş WebSocket" and ADVANCED_FEATURES_ENABLED:
+            self.show_websocket_page()
+        elif page == "🤖 AI Sinyal Üretimi" and ADVANCED_FEATURES_ENABLED:
+            self.show_ai_signals_page()
+        elif page == "⏰ Otomasyon & Zamanlama" and ADVANCED_FEATURES_ENABLED:
+            self.show_automation_page()
+        elif page == "🔔 Bildirim Sistemi" and ADVANCED_FEATURES_ENABLED:
+            self.show_notifications_page()
+        elif page == "📊 Sistem Durumu" and ADVANCED_FEATURES_ENABLED:
+            self.show_system_status_page()
+        elif page == "📰 Finnhub Haberler" and FINNHUB_ENABLED:
+            self.show_finnhub_news_page()
+        elif page == "💼 Şirket Profilleri" and FINNHUB_ENABLED:
+            self.show_finnhub_company_page()
+        elif page == "💹 Gerçek Zamanlı Borsa" and FINNHUB_ENABLED:
+            self.show_finnhub_realtime_page()
+        elif page == "🏛️ Insider İşlemler" and FINNHUB_ENABLED:
+            self.show_finnhub_insider_page()
+        elif page == "📈 Finnhub Analizler" and FINNHUB_ENABLED:
+            self.show_finnhub_analysis_page()
     
     def show_home_page(self):
         """Modern ana sayfa"""
@@ -2663,6 +2738,9 @@ Güven: %{confidence*100:.1f} | Beklenen Kâr: %{profit_pct:.2f}
             • Sadece kaybetmeyi göze alabileceğiniz para ile yatırım yapın
             • Piyasa koşulları hızla değişebilir
             """)
+        except Exception as e:
+            st.error(f"❌ Simülasyon analizi hatası: {e}")
+            st.info("Teknik analiz servisi geçici olarak kullanılamıyor.")
             
     def generate_stock_ai_commentary(self, symbol: str, interval: str):
         """Hisse senedi için dinamik Gemini AI yorumu üret"""
@@ -3450,6 +3528,1163 @@ Güven: %{confidence*100:.1f} | Beklenen Kâr: %{profit_pct:.2f}
             
         except Exception as e:
             st.error(f"❌ Standart kripto analizi hatası: {e}")
+    
+    def show_websocket_page(self):
+        """WebSocket veri toplama sayfası"""
+        st.markdown("## 🚀 Gelişmiş WebSocket Veri Toplama")
+        
+        if not ADVANCED_FEATURES_ENABLED:
+            st.error("❌ Gelişmiş özellikler yüklenmedi")
+            return
+        
+        try:
+            col1, col2 = st.columns([2, 1])
+            
+            with col1:
+                st.markdown("### 📡 Real-Time Veri Akışı")
+                
+                # WebSocket bağlantı durumu
+                if 'websocket_collector' not in st.session_state:
+                    st.session_state.websocket_collector = AdvancedDataCollector()
+                
+                collector = st.session_state.websocket_collector
+                
+                # Bağlantı kontrolü
+                if st.button("🔗 Binance WebSocket Başlat"):
+                    with st.spinner("WebSocket bağlantısı kuruluyor..."):
+                        symbols = ['BTCUSDT', 'ETHUSDT', 'ADAUSDT']
+                        
+                        def data_callback(data):
+                            # Gelen verileri session state'e kaydet
+                            if 'websocket_data' not in st.session_state:
+                                st.session_state.websocket_data = []
+                            st.session_state.websocket_data.append(data)
+                            # Son 100 veri noktasını tut
+                            if len(st.session_state.websocket_data) > 100:
+                                st.session_state.websocket_data = st.session_state.websocket_data[-100:]
+                        
+                        collector.add_binance_websocket(symbols, data_callback)
+                        collector.start_real_time_collection()
+                        
+                        st.success("✅ WebSocket bağlantısı başlatıldı!")
+                
+                # Gelen verileri göster
+                if 'websocket_data' in st.session_state and st.session_state.websocket_data:
+                    st.markdown("### 📊 Canlı Veriler")
+                    
+                    # Son 10 veriyi göster
+                    latest_data = st.session_state.websocket_data[-10:]
+                    
+                    for i, data in enumerate(reversed(latest_data)):
+                        if isinstance(data, dict) and 's' in data:  # Ticker data
+                            symbol = data.get('s', 'Unknown')
+                            price = float(data.get('c', 0))
+                            change = float(data.get('P', 0))
+                            
+                            change_color = "🟢" if change >= 0 else "🔴"
+                            
+                            st.markdown(f"""
+                            <div style="background: rgba(255,255,255,0.1); padding: 1rem; border-radius: 10px; margin: 0.5rem 0;">
+                                <strong>{symbol}</strong> {change_color} 
+                                ${price:.6f} ({change:+.2f}%)
+                                <small>⏰ {datetime.now().strftime('%H:%M:%S')}</small>
+                            </div>
+                            """, unsafe_allow_html=True)
+                            
+                if st.button("⏹️ WebSocket Durdur"):
+                    if 'websocket_collector' in st.session_state:
+                        st.session_state.websocket_collector.stop_real_time_collection()
+                        st.info("WebSocket bağlantısı durduruldu")
+            
+            with col2:
+                st.markdown("### ⚙️ Gelişmiş Ayarlar")
+                
+                # Teknik analiz motor test
+                if st.button("🔧 Teknik Analiz Test"):
+                    engine = TechnicalAnalysisEngine()
+                    
+                    # Test verisi
+                    test_data = pd.Series([100, 102, 105, 103, 107, 110, 108, 112])
+                    rsi = engine.advanced_rsi(test_data)
+                    
+                    st.write(f"📊 Gelişmiş RSI: {rsi.iloc[-1]:.2f}")
+                
+                # Volume Profile test
+                if st.button("📊 Volume Profile Test"):
+                    engine = TechnicalAnalysisEngine()
+                    
+                    price = pd.Series([100, 102, 105, 103, 107])
+                    volume = pd.Series([1000, 1500, 2000, 1200, 1800])
+                    
+                    vp = engine.volume_profile(price, volume)
+                    st.write("📈 Volume Profile:")
+                    for price_range, vol in vp.items():
+                        st.write(f"${price_range[0]:.2f}-${price_range[1]:.2f}: {vol}")
+        
+        except Exception as e:
+            st.error(f"❌ WebSocket sayfa hatası: {e}")
+    
+    def show_ai_signals_page(self):
+        """AI sinyal üretimi sayfası"""
+        st.markdown("## 🤖 AI Sinyal Üretme Sistemi")
+        
+        if not ADVANCED_FEATURES_ENABLED:
+            st.error("❌ Gelişmiş özellikler yüklenmedi")
+            return
+        
+        try:
+            col1, col2 = st.columns([2, 1])
+            
+            with col1:
+                st.markdown("### 🧠 Machine Learning Sinyalleri")
+                
+                # AI Signal Generator başlat
+                if 'ai_generator' not in st.session_state:
+                    st.session_state.ai_generator = AISignalGenerator()
+                
+                ai_gen = st.session_state.ai_generator
+                
+                # Model eğitimi
+                symbol = st.selectbox("Model için sembol seç:", ['BTCUSDT', 'ETHUSDT', 'ADAUSDT'])
+                
+                col_train1, col_train2 = st.columns(2)
+                
+                with col_train1:
+                    if st.button("🎯 XGBoost Model Eğit"):
+                        with st.spinner("XGBoost model eğitiliyor..."):
+                            # Test verisi oluştur (gerçekte Binance'den alınacak)
+                            dates = pd.date_range(start='2024-01-01', end='2024-12-31', freq='H')
+                            test_df = pd.DataFrame({
+                                'open': np.random.randn(len(dates)).cumsum() + 100,
+                                'high': np.random.randn(len(dates)).cumsum() + 102,
+                                'low': np.random.randn(len(dates)).cumsum() + 98,
+                                'close': np.random.randn(len(dates)).cumsum() + 100,
+                                'volume': np.random.randint(1000, 10000, len(dates))
+                            }, index=dates)
+                            
+                            success = ai_gen.train_xgboost_model(test_df, symbol)
+                            
+                            if success:
+                                st.success(f"✅ {symbol} XGBoost model başarıyla eğitildi!")
+                            else:
+                                st.error("❌ Model eğitimi başarısız")
+                
+                with col_train2:
+                    if st.button("🧠 LSTM Model Eğit"):
+                        with st.spinner("LSTM model eğitiliyor..."):
+                            # Test verisi oluştur
+                            dates = pd.date_range(start='2024-01-01', end='2024-12-31', freq='H')
+                            test_df = pd.DataFrame({
+                                'open': np.random.randn(len(dates)).cumsum() + 100,
+                                'high': np.random.randn(len(dates)).cumsum() + 102,
+                                'low': np.random.randn(len(dates)).cumsum() + 98,
+                                'close': np.random.randn(len(dates)).cumsum() + 100,
+                                'volume': np.random.randint(1000, 10000, len(dates))
+                            }, index=dates)
+                            
+                            success = ai_gen.train_lstm_model(test_df, symbol)
+                            
+                            if success:
+                                st.success(f"✅ {symbol} LSTM model başarıyla eğitildi!")
+                            else:
+                                st.error("❌ LSTM model eğitimi başarısız")
+                
+                # AI Tahmin
+                st.markdown("### 🎯 AI Tahmin Sonuçları")
+                
+                if st.button("🔮 AI Sinyal Üret"):
+                    with st.spinner("AI sinyali üretiliyor..."):
+                        # Test verisi ile tahmin
+                        dates = pd.date_range(start='2024-12-01', end='2024-12-31', freq='H')
+                        pred_df = pd.DataFrame({
+                            'open': np.random.randn(len(dates)).cumsum() + 100,
+                            'high': np.random.randn(len(dates)).cumsum() + 102,
+                            'low': np.random.randn(len(dates)).cumsum() + 98,
+                            'close': np.random.randn(len(dates)).cumsum() + 100,
+                            'volume': np.random.randint(1000, 10000, len(dates))
+                        }, index=dates)
+                        
+                        signal = ai_gen.predict_signal(pred_df, symbol)
+                        
+                        # Sinyal kartı
+                        if signal['action'] == 'ALIM':
+                            signal_color = "🟢"
+                            bg_color = "rgba(40, 167, 69, 0.1)"
+                        elif signal['action'] == 'SATIM':
+                            signal_color = "🔴"
+                            bg_color = "rgba(220, 53, 69, 0.1)"
+                        else:
+                            signal_color = "🟡"
+                            bg_color = "rgba(255, 193, 7, 0.1)"
+                        
+                        st.markdown(f"""
+                        <div style="background: {bg_color}; padding: 2rem; border-radius: 15px; margin: 1rem 0;">
+                            <h3>{signal_color} AI SİNYAL: {signal['action']}</h3>
+                            <p><strong>Sembol:</strong> {signal['symbol']}</p>
+                            <p><strong>Güven Seviyesi:</strong> %{signal['confidence']}</p>
+                            <p><strong>Model Tipi:</strong> {signal['model_type']}</p>
+                            <p><strong>Analiz:</strong> {signal['analysis']}</p>
+                        </div>
+                        """, unsafe_allow_html=True)
+            
+            with col2:
+                st.markdown("### 📊 Model Performansı")
+                
+                # Feature importance göster
+                if hasattr(ai_gen, 'feature_importance') and ai_gen.feature_importance:
+                    st.markdown("**Özellik Önem Sıralaması:**")
+                    for symbol_key, importance in ai_gen.feature_importance.items():
+                        st.write(f"📈 {symbol_key}")
+                        top_features = sorted(importance.items(), key=lambda x: x[1], reverse=True)[:5]
+                        for feature, score in top_features:
+                            st.write(f"  • {feature}: {score:.3f}")
+                
+                # Model listesi
+                st.markdown("### 🗂️ Mevcut Modeller")
+                model_files = []
+                models_dir = "models"
+                if os.path.exists(models_dir):
+                    for file in os.listdir(models_dir):
+                        if file.endswith('.pkl') or os.path.isdir(os.path.join(models_dir, file)):
+                            model_files.append(file)
+                
+                if model_files:
+                    for model_file in model_files:
+                        model_type = "XGBoost" if "xgboost" in model_file else "LSTM"
+                        symbol = model_file.split('_')[0]
+                        st.write(f"🤖 {symbol} - {model_type}")
+                else:
+                    st.info("Henüz eğitilmiş model yok")
+        
+        except Exception as e:
+            st.error(f"❌ AI sinyal sayfası hatası: {e}")
+    
+    def show_automation_page(self):
+        """Otomasyon ve zamanlama sayfası"""
+        st.markdown("## ⏰ Otomasyon & Zamanlama Sistemi")
+        
+        if not ADVANCED_FEATURES_ENABLED:
+            st.error("❌ Gelişmiş özellikler yüklenmedi")
+            return
+        
+        try:
+            col1, col2 = st.columns([2, 1])
+            
+            with col1:
+                st.markdown("### 📅 Zamanlanmış Görevler")
+                
+                # Scheduler başlat
+                if 'scheduler' not in st.session_state:
+                    st.session_state.scheduler = AdvancedScheduler()
+                
+                scheduler = st.session_state.scheduler
+                
+                # Mevcut görevleri göster
+                st.markdown("**Aktif Görevler:**")
+                
+                for job_id, job_config in scheduler.jobs.items():
+                    enabled = job_config.get('enabled', True)
+                    schedule_type = job_config.get('schedule', 'Unknown')
+                    description = job_config.get('description', 'Açıklama yok')
+                    
+                    status_icon = "✅" if enabled else "⏸️"
+                    
+                    st.markdown(f"""
+                    <div style="background: rgba(255,255,255,0.1); padding: 1rem; border-radius: 10px; margin: 0.5rem 0;">
+                        <strong>{status_icon} {job_id}</strong><br>
+                        📋 {description}<br>
+                        ⏰ {schedule_type}
+                    </div>
+                    """, unsafe_allow_html=True)
+                
+                # Scheduler kontrolü
+                col_sched1, col_sched2, col_sched3 = st.columns(3)
+                
+                with col_sched1:
+                    if st.button("▶️ Scheduler Başlat"):
+                        scheduler.start_scheduler()
+                        st.success("✅ Scheduler başlatıldı!")
+                
+                with col_sched2:
+                    if st.button("⏸️ Scheduler Durdur"):
+                        scheduler.stop_scheduler()
+                        st.info("⏸️ Scheduler durduruldu")
+                
+                with col_sched3:
+                    if st.button("📊 Durum Bilgisi"):
+                        status = scheduler.get_job_status()
+                        st.json(status)
+                
+                # Trading Automation
+                st.markdown("### 🤖 Trading Otomasyonu")
+                
+                if 'trading_automation' not in st.session_state:
+                    # Crypto bot'u automation'a bağla
+                    crypto_bot = None
+                    if CRYPTO_BOT_ENABLED:
+                        try:
+                            crypto_bot = CryptoTradingBot(BINANCE_API_KEY, BINANCE_API_SECRET)
+                        except:
+                            pass
+                    
+                    # AI generator'ı bağla
+                    ai_generator = None
+                    if 'ai_generator' in st.session_state:
+                        ai_generator = st.session_state.ai_generator
+                    
+                    st.session_state.trading_automation = TradingAutomation(crypto_bot, ai_generator)
+                
+                automation = st.session_state.trading_automation
+                
+                # Automation kontrolü
+                col_auto1, col_auto2 = st.columns(2)
+                
+                with col_auto1:
+                    trading_enabled = st.checkbox("🔄 Otomatik Trading", value=automation.trading_enabled)
+                    automation.enable_trading(trading_enabled)
+                
+                with col_auto2:
+                    if st.button("📊 Günlük Analiz Çalıştır"):
+                        with st.spinner("Günlük piyasa analizi yapılıyor..."):
+                            result = automation.daily_market_analysis()
+                            st.info(f"📈 Sonuç: {result}")
+            
+            with col2:
+                st.markdown("### 📈 Görev Geçmişi")
+                
+                # Son çalıştırılan görevler
+                if hasattr(scheduler, 'job_history') and scheduler.job_history:
+                    st.markdown("**Son Çalıştırılan Görevler:**")
+                    
+                    for job_record in scheduler.job_history[-5:]:  # Son 5 görev
+                        status_icon = "✅" if job_record['status'] == 'success' else "❌"
+                        job_id = job_record['job_id']
+                        start_time = job_record.get('start_time', '')
+                        duration = job_record.get('duration', 0)
+                        
+                        st.write(f"{status_icon} {job_id}")
+                        st.write(f"⏰ {start_time[:19]}")
+                        if duration:
+                            st.write(f"⌛ {duration:.2f}s")
+                        st.write("---")
+                else:
+                    st.info("Henüz çalıştırılan görev yok")
+                
+                # Yeni görev ekleme
+                st.markdown("### ➕ Yeni Görev Ekle")
+                
+                with st.form("new_job_form"):
+                    job_name = st.text_input("Görev Adı:")
+                    job_schedule = st.selectbox("Zamanlama:", 
+                                              ["daily_at", "every_minutes", "every_hours", "weekly_on"])
+                    
+                    if job_schedule == "daily_at":
+                        job_time = st.time_input("Saat:")
+                    elif job_schedule in ["every_minutes", "every_hours"]:
+                        job_interval = st.number_input("Aralık:", min_value=1, value=15)
+                    elif job_schedule == "weekly_on":
+                        job_day = st.selectbox("Gün:", 
+                                             ["monday", "tuesday", "wednesday", "thursday", 
+                                              "friday", "saturday", "sunday"])
+                        job_time = st.time_input("Saat:")
+                    
+                    if st.form_submit_button("📅 Görev Ekle"):
+                        st.info("Görev ekleme özelliği geliştiriliyor...")
+        
+        except Exception as e:
+            st.error(f"❌ Otomasyon sayfası hatası: {e}")
+    
+    def show_notifications_page(self):
+        """Bildirim sistemi sayfası"""
+        st.markdown("## 🔔 Bildirim Sistemi")
+        
+        if not ADVANCED_FEATURES_ENABLED:
+            st.error("❌ Gelişmiş özellikler yüklenmedi")
+            return
+        
+        try:
+            col1, col2 = st.columns([2, 1])
+            
+            with col1:
+                st.markdown("### 📱 Bildirim Kanalları")
+                
+                # Notification system başlat
+                if 'notification_system' not in st.session_state:
+                    st.session_state.notification_system = AdvancedNotificationSystem()
+                
+                notif_system = st.session_state.notification_system
+                
+                # Kanal durumları
+                channels = ['telegram', 'email', 'discord', 'slack']
+                
+                for channel in channels:
+                    channel_config = notif_system.config.get(channel, {})
+                    enabled = channel_config.get('enabled', False)
+                    
+                    status_icon = "✅" if enabled else "❌"
+                    channel_name = channel.capitalize()
+                    
+                    st.markdown(f"**{status_icon} {channel_name}**")
+                    
+                    if enabled:
+                        st.success(f"{channel_name} bildirimleri aktif")
+                    else:
+                        st.warning(f"{channel_name} bildirimleri pasif - Konfigürasyon gerekli")
+                
+                # Test bildirimi gönder
+                st.markdown("### 🧪 Test Bildirimleri")
+                
+                test_type = st.selectbox("Test türü:", 
+                                       ["Trading Sinyali", "Risk Uyarısı", "Portföy Güncelleme", "Piyasa Özeti"])
+                
+                if st.button("📤 Test Bildirimi Gönder"):
+                    with st.spinner("Test bildirimi gönderiliyor..."):
+                        if test_type == "Trading Sinyali":
+                            test_signal = {
+                                'symbol': 'BTCUSDT',
+                                'action': 'ALIM',
+                                'confidence': 85,
+                                'current_price': 45000,
+                                'model_type': 'Test AI Model',
+                                'analysis': 'Bu bir test bildirimidir. Gerçek trading sinyali değildir.'
+                            }
+                            notif_system.send_trading_signal_alert(test_signal, "HIGH")
+                            
+                        elif test_type == "Risk Uyarısı":
+                            test_risk = {
+                                'type': 'Volatilite',
+                                'level': 'YÜKSEK',
+                                'symbol': 'PORTFOLIO',
+                                'description': 'Test risk uyarısı - Aşırı volatilite tespit edildi',
+                                'suggested_action': 'Pozisyon boyutlarını gözden geçirin'
+                            }
+                            notif_system.send_risk_alert(test_risk, "HIGH")
+                            
+                        elif test_type == "Portföy Güncelleme":
+                            test_portfolio = {
+                                'total_value': 50000,
+                                'daily_pnl': 1250,
+                                'daily_pnl_pct': 2.5,
+                                'top_positions': [
+                                    {'symbol': 'BTC', 'value': 25000, 'pnl_pct': 3.2},
+                                    {'symbol': 'ETH', 'value': 15000, 'pnl_pct': 1.8},
+                                    {'symbol': 'ADA', 'value': 10000, 'pnl_pct': -0.5}
+                                ]
+                            }
+                            notif_system.send_portfolio_update(test_portfolio, "LOW")
+                            
+                        elif test_type == "Piyasa Özeti":
+                            test_market = {
+                                'btc_price': 45000,
+                                'btc_change': 2.5,
+                                'eth_price': 3000,
+                                'eth_change': 1.8,
+                                'total_market_cap': 2000000000000,
+                                'top_gainers': [
+                                    {'symbol': 'SOL', 'change_pct': 8.5},
+                                    {'symbol': 'ADA', 'change_pct': 6.2}
+                                ],
+                                'top_losers': [
+                                    {'symbol': 'DOGE', 'change_pct': -3.1},
+                                    {'symbol': 'SHIB', 'change_pct': -2.8}
+                                ]
+                            }
+                            notif_system.send_market_summary(test_market, "LOW")
+                        
+                        st.success("✅ Test bildirimi gönderildi!")
+            
+            with col2:
+                st.markdown("### 📊 Bildirim İstatistikleri")
+                
+                # İstatistikleri göster
+                stats = notif_system.get_notification_stats()
+                
+                if stats:
+                    st.metric("Toplam Bildirim", stats.get('total_notifications', 0))
+                    st.metric("Başarı Oranı", f"%{stats.get('success_rate', 0)}")
+                    
+                    # Kanal başarı oranları
+                    st.markdown("**Kanal Performansı:**")
+                    channel_stats = stats.get('channel_stats', {})
+                    
+                    for channel, stat in channel_stats.items():
+                        total = stat.get('total', 0)
+                        success = stat.get('success', 0)
+                        success_rate = (success / total * 100) if total > 0 else 0
+                        
+                        st.write(f"📱 {channel.capitalize()}: %{success_rate:.1f}")
+                    
+                    # Öncelik dağılımı
+                    st.markdown("**Öncelik Dağılımı:**")
+                    priority_dist = stats.get('priority_distribution', {})
+                    
+                    for priority, count in priority_dist.items():
+                        st.write(f"🔔 {priority}: {count}")
+                    
+                    # Son bildirim
+                    last_notif = stats.get('last_notification')
+                    if last_notif:
+                        st.write(f"🕐 Son bildirim: {last_notif[:19]}")
+                else:
+                    st.info("Henüz bildirim istatistiği yok")
+                
+                # Bildirim geçmişi
+                st.markdown("### 📋 Son Bildirimler")
+                
+                if hasattr(notif_system, 'notification_history') and notif_system.notification_history:
+                    for notif in notif_system.notification_history[-5:]:  # Son 5 bildirim
+                        title = notif.get('title', 'Bilinmiyor')
+                        timestamp = notif.get('timestamp', '')
+                        priority = notif.get('priority', 'MEDIUM')
+                        success_count = notif.get('success_count', 0)
+                        
+                        priority_color = {
+                            'LOW': '🟢',
+                            'MEDIUM': '🟡', 
+                            'HIGH': '🟠',
+                            'CRITICAL': '🔴'
+                        }.get(priority, '⚪')
+                        
+                        st.write(f"{priority_color} {title}")
+                        st.write(f"⏰ {timestamp[:19]}")
+                        st.write(f"📤 {success_count} kanal")
+                        st.write("---")
+                else:
+                    st.info("Henüz bildirim geçmişi yok")
+        
+        except Exception as e:
+            st.error(f"❌ Bildirim sayfası hatası: {e}")
+    
+    def show_system_status_page(self):
+        """Sistem durumu sayfası"""
+        st.markdown("## 📊 Sistem Durumu")
+        
+        try:
+            # Sistem bilgileri
+            col1, col2, col3 = st.columns(3)
+            
+            with col1:
+                st.markdown("### 🖥️ Sistem Bilgileri")
+                
+                # Python version
+                import sys
+                st.write(f"🐍 Python: {sys.version.split()[0]}")
+                
+                # Streamlit version
+                import streamlit as st_version
+                st.write(f"🌊 Streamlit: {st_version.__version__}")
+                
+                # Pandas version
+                st.write(f"🐼 Pandas: {pd.__version__}")
+                
+                # NumPy version
+                st.write(f"🔢 NumPy: {np.__version__}")
+            
+            with col2:
+                st.markdown("### 🔧 Modül Durumları")
+                
+                # Modül durumları
+                modules = {
+                    "Crypto Bot": CRYPTO_BOT_ENABLED,
+                    "Gemini AI": GEMINI_ENABLED,
+                    "Gelişmiş Özellikler": ADVANCED_FEATURES_ENABLED
+                }
+                
+                for module, status in modules.items():
+                    status_icon = "✅" if status else "❌"
+                    status_text = "Aktif" if status else "Pasif"
+                    st.write(f"{status_icon} {module}: {status_text}")
+            
+            with col3:
+                st.markdown("### 📈 Performans")
+                
+                # Memory usage (basit approximation)
+                import psutil
+                process = psutil.Process()
+                memory_mb = process.memory_info().rss / 1024 / 1024
+                
+                st.metric("Bellek Kullanımı", f"{memory_mb:.1f} MB")
+                
+                # CPU usage
+                cpu_percent = psutil.cpu_percent(interval=1)
+                st.metric("CPU Kullanımı", f"%{cpu_percent:.1f}")
+            
+            # API durumları
+            st.markdown("### 🌐 API Durumları")
+            
+            api_col1, api_col2 = st.columns(2)
+            
+            with api_col1:
+                # Binance API test
+                if CRYPTO_BOT_ENABLED and BINANCE_API_KEY:
+                    try:
+                        crypto_bot = CryptoTradingBot(BINANCE_API_KEY, BINANCE_API_SECRET)
+                        # Basit ping test
+                        test_data = crypto_bot.get_crypto_data('BTCUSDT', '1h', 1)
+                        binance_status = "✅ Aktif" if test_data is not None else "❌ Hatalı"
+                    except:
+                        binance_status = "❌ Hatalı"
+                else:
+                    binance_status = "⚪ Yapılandırılmamış"
+                
+                st.write(f"🟡 Binance API: {binance_status}")
+            
+            with api_col2:
+                # Gemini AI test
+                if GEMINI_ENABLED and GEMINI_MODEL:
+                    try:
+                        # Basit test
+                        test_response = GEMINI_MODEL.generate_content("Test")
+                        gemini_status = "✅ Aktif" if test_response else "❌ Hatalı"
+                    except:
+                        gemini_status = "❌ Hatalı"
+                else:
+                    gemini_status = "⚪ Yapılandırılmamış"
+                
+                st.write(f"🤖 Gemini AI: {gemini_status}")
+            
+            # Session state bilgileri
+            st.markdown("### 💾 Session State")
+            
+            session_keys = list(st.session_state.keys())
+            st.write(f"📝 Toplam session keys: {len(session_keys)}")
+            
+            if session_keys:
+                st.write("🔑 Session keys:")
+                for key in session_keys[:10]:  # İlk 10 key
+                    st.write(f"  • {key}")
+                
+                if len(session_keys) > 10:
+                    st.write(f"  ... ve {len(session_keys) - 10} key daha")
+            
+            # Sistem logları (varsa)
+            st.markdown("### 📋 Sistem Logları")
+            
+            log_files = []
+            if os.path.exists("logs"):
+                log_files = [f for f in os.listdir("logs") if f.endswith('.log')]
+            
+            if log_files:
+                selected_log = st.selectbox("Log dosyası seç:", log_files)
+                
+                if st.button("📖 Log Göster"):
+                    try:
+                        with open(f"logs/{selected_log}", 'r', encoding='utf-8') as f:
+                            log_content = f.read()
+                            # Son 1000 karakteri göster
+                            st.text_area("Log içeriği:", log_content[-1000:], height=200)
+                    except Exception as e:
+                        st.error(f"Log okuma hatası: {e}")
+            else:
+                st.info("Log dosyası bulunamadı")
+            
+            # Test butonları
+            st.markdown("### 🧪 Sistem Testleri")
+            
+            test_col1, test_col2, test_col3 = st.columns(3)
+            
+            with test_col1:
+                if st.button("🔧 Modül Testleri"):
+                    with st.spinner("Modüller test ediliyor..."):
+                        test_results = {}
+                        
+                        # Pandas test
+                        try:
+                            test_df = pd.DataFrame({'A': [1, 2, 3]})
+                            test_results['Pandas'] = "✅ OK"
+                        except:
+                            test_results['Pandas'] = "❌ Error"
+                        
+                        # NumPy test
+                        try:
+                            test_array = np.array([1, 2, 3])
+                            test_results['NumPy'] = "✅ OK"
+                        except:
+                            test_results['NumPy'] = "❌ Error"
+                        
+                        # Plotly test
+                        try:
+                            fig = go.Figure()
+                            test_results['Plotly'] = "✅ OK"
+                        except:
+                            test_results['Plotly'] = "❌ Error"
+                        
+                        for module, result in test_results.items():
+                            st.write(f"{module}: {result}")
+            
+            with test_col2:
+                if st.button("🌐 Bağlantı Testleri"):
+                    with st.spinner("Bağlantılar test ediliyor..."):
+                        connection_results = {}
+                        
+                        # İnternet bağlantısı
+                        try:
+                            response = requests.get("https://httpbin.org/status/200", timeout=5)
+                            connection_results['İnternet'] = "✅ OK" if response.status_code == 200 else "❌ Error"
+                        except:
+                            connection_results['İnternet'] = "❌ Error"
+                        
+                        # Binance API
+                        if CRYPTO_BOT_ENABLED:
+                            try:
+                                response = requests.get("https://api.binance.com/api/v3/ping", timeout=5)
+                                connection_results['Binance'] = "✅ OK" if response.status_code == 200 else "❌ Error"
+                            except:
+                                connection_results['Binance'] = "❌ Error"
+                        
+                        for connection, result in connection_results.items():
+                            st.write(f"{connection}: {result}")
+            
+            with test_col3:
+                if st.button("🔄 Cache Temizle"):
+                    # Session state temizle
+                    keys_to_clear = [k for k in st.session_state.keys() if k.startswith(('crypto_', 'analysis_', 'prediction_'))]
+                    for key in keys_to_clear:
+                        del st.session_state[key]
+                    
+                    st.success(f"✅ {len(keys_to_clear)} cache temizlendi")
+
+    def show_finnhub_news_page(self):
+        """Finnhub Haberler sayfası"""
+        st.markdown("## 📰 Finnhub Market Haberleri")
+        
+        if not FINNHUB_ENABLED:
+            st.error("❌ Finnhub API etkin değil!")
+            return
+        
+        try:
+            # Finnhub API key girişi
+            api_key = st.text_input("🔑 Finnhub API Key:", type="password")
+            
+            if api_key:
+                # Finnhub API bağlantısı
+                finnhub_api = FinnhubAPI(api_key)
+                
+                # Kategori seçimi
+                category = st.selectbox("📂 Haber Kategorisi:", 
+                    ["general", "forex", "crypto", "merger"])
+                
+                col1, col2 = st.columns(2)
+                
+                with col1:
+                    if st.button("📰 Son Haberleri Getir"):
+                        with st.spinner("Haberler yükleniyor..."):
+                            news = finnhub_api.get_market_news(category=category)
+                            
+                            if news:
+                                for article in news[:10]:
+                                    with st.expander(f"📄 {article.get('headline', 'Başlık yok')}"):
+                                        st.write(f"**📅 Tarih:** {datetime.fromtimestamp(article.get('datetime', 0)).strftime('%Y-%m-%d %H:%M')}")
+                                        st.write(f"**📖 Özet:** {article.get('summary', 'Özet mevcut değil')}")
+                                        st.write(f"**🔗 Kaynak:** {article.get('source', 'Bilinmiyor')}")
+                                        if article.get('url'):
+                                            st.markdown(f"[🌐 Haberi Oku]({article['url']})")
+                            else:
+                                st.warning("⚠️ Haber bulunamadı")
+                
+                with col2:
+                    # Company news için şirket seçimi
+                    symbol = st.text_input("🏢 Şirket Sembolü (örn: AAPL):")
+                    
+                    if symbol and st.button("🏢 Şirket Haberlerini Getir"):
+                        with st.spinner(f"{symbol} haberleri yükleniyor..."):
+                            from_date = (datetime.now() - timedelta(days=7)).strftime('%Y-%m-%d')
+                            to_date = datetime.now().strftime('%Y-%m-%d')
+                            
+                            company_news = finnhub_api.get_company_news(symbol, from_date, to_date)
+                            
+                            if company_news:
+                                for article in company_news[:5]:
+                                    with st.expander(f"🏢 {article.get('headline', 'Başlık yok')}"):
+                                        st.write(f"**📅 Tarih:** {datetime.fromtimestamp(article.get('datetime', 0)).strftime('%Y-%m-%d %H:%M')}")
+                                        st.write(f"**📖 Özet:** {article.get('summary', 'Özet mevcut değil')}")
+                                        if article.get('url'):
+                                            st.markdown(f"[🌐 Haberi Oku]({article['url']})")
+                            else:
+                                st.warning(f"⚠️ {symbol} için haber bulunamadı")
+            else:
+                st.info("🔑 Lütfen Finnhub API key'inizi girin")
+                
+        except Exception as e:
+            st.error(f"❌ Hata: {str(e)}")
+
+    def show_finnhub_company_page(self):
+        """Finnhub Şirket Profilleri sayfası"""
+        st.markdown("## 💼 Şirket Profilleri")
+        
+        if not FINNHUB_ENABLED:
+            st.error("❌ Finnhub API etkin değil!")
+            return
+        
+        try:
+            # API key girişi
+            api_key = st.text_input("🔑 Finnhub API Key:", type="password", key="company_api")
+            
+            if api_key:
+                finnhub_api = FinnhubAPI(api_key)
+                
+                # Şirket sembolu girişi
+                symbol = st.text_input("🏢 Şirket Sembolü (örn: AAPL, MSFT):")
+                
+                if symbol and st.button("📊 Şirket Bilgilerini Getir"):
+                    with st.spinner(f"{symbol} bilgileri yükleniyor..."):
+                        
+                        # Şirket profili
+                        profile = finnhub_api.get_company_profile(symbol)
+                        
+                        if profile:
+                            col1, col2 = st.columns(2)
+                            
+                            with col1:
+                                st.subheader("🏢 Temel Bilgiler")
+                                st.write(f"**Şirket Adı:** {profile.get('name', 'Bilinmiyor')}")
+                                st.write(f"**Ülke:** {profile.get('country', 'Bilinmiyor')}")
+                                st.write(f"**Para Birimi:** {profile.get('currency', 'Bilinmiyor')}")
+                                st.write(f"**Borsa:** {profile.get('exchange', 'Bilinmiyor')}")
+                                st.write(f"**Sektör:** {profile.get('finnhubIndustry', 'Bilinmiyor')}")
+                                
+                                if profile.get('logo'):
+                                    st.image(profile['logo'], width=200)
+                            
+                            with col2:
+                                st.subheader("📈 Finansal Bilgiler")
+                                st.write(f"**Market Cap:** ${profile.get('marketCapitalization', 0):,.0f}M")
+                                st.write(f"**Hisse Sayısı:** {profile.get('shareOutstanding', 0):,.0f}")
+                                st.write(f"**IPO Tarihi:** {profile.get('ipo', 'Bilinmiyor')}")
+                                st.write(f"**Web Sitesi:** {profile.get('weburl', 'Bilinmiyor')}")
+                        
+                        # Temel finansal metrikler
+                        metrics = finnhub_api.get_basic_financials(symbol)
+                        
+                        if metrics and 'metric' in metrics:
+                            st.subheader("📊 Temel Metrikler")
+                            
+                            metric_cols = st.columns(4)
+                            metric_data = metrics['metric']
+                            
+                            with metric_cols[0]:
+                                st.metric("P/E Ratio", f"{metric_data.get('peBasicExclExtraTTM', 'N/A')}")
+                                st.metric("EPS", f"${metric_data.get('epsBasicExclExtraAnnual', 'N/A')}")
+                            
+                            with metric_cols[1]:
+                                st.metric("Revenue TTM", f"${metric_data.get('revenueTTM', 0)/1000000:.0f}M")
+                                st.metric("Gross Margin", f"{metric_data.get('grossMarginTTM', 0)*100:.1f}%")
+                            
+                            with metric_cols[2]:
+                                st.metric("ROE", f"{metric_data.get('roeTTM', 0)*100:.1f}%")
+                                st.metric("ROA", f"{metric_data.get('roaTTM', 0)*100:.1f}%")
+                            
+                            with metric_cols[3]:
+                                st.metric("Debt/Equity", f"{metric_data.get('totalDebt/totalEquityAnnual', 'N/A')}")
+                                st.metric("Current Ratio", f"{metric_data.get('currentRatioAnnual', 'N/A')}")
+                        
+                        else:
+                            st.warning(f"⚠️ {symbol} için şirket bilgisi bulunamadı")
+            else:
+                st.info("🔑 Lütfen Finnhub API key'inizi girin")
+                
+        except Exception as e:
+            st.error(f"❌ Hata: {str(e)}")
+
+    def show_finnhub_realtime_page(self):
+        """Finnhub Gerçek Zamanlı Borsa sayfası"""
+        st.markdown("## 💹 Gerçek Zamanlı Borsa Verileri")
+        
+        if not FINNHUB_ENABLED:
+            st.error("❌ Finnhub API etkin değil!")
+            return
+        
+        try:
+            # API key girişi
+            api_key = st.text_input("🔑 Finnhub API Key:", type="password", key="realtime_api")
+            
+            if api_key:
+                finnhub_api = FinnhubAPI(api_key)
+                
+                # Takip edilecek semboller
+                symbols_input = st.text_input("📊 Takip edilecek semboller (virgülle ayırın):", 
+                    value="AAPL,MSFT,GOOGL,TSLA")
+                
+                symbols = [s.strip().upper() for s in symbols_input.split(',') if s.strip()]
+                
+                # Otomatik güncelleme
+                auto_update = st.checkbox("🔄 Otomatik Güncelleme (30s)", value=True)
+                
+                if symbols:
+                    # Placeholder for real-time data
+                    placeholder = st.empty()
+                    
+                    while True:
+                        with placeholder.container():
+                            quote_data = []
+                            
+                            for symbol in symbols:
+                                quote = finnhub_api.get_quote(symbol)
+                                if quote:
+                                    quote_data.append({
+                                        'Sembol': symbol,
+                                        'Fiyat': f"${quote.get('c', 0):.2f}",
+                                        'Değişim': f"{quote.get('d', 0):.2f}",
+                                        'Değişim %': f"{quote.get('dp', 0):.2f}%",
+                                        'Günlük En Yüksek': f"${quote.get('h', 0):.2f}",
+                                        'Günlük En Düşük': f"${quote.get('l', 0):.2f}",
+                                        'Açılış': f"${quote.get('o', 0):.2f}",
+                                        'Önceki Kapanış': f"${quote.get('pc', 0):.2f}"
+                                    })
+                            
+                            if quote_data:
+                                df = pd.DataFrame(quote_data)
+                                st.dataframe(df, use_container_width=True)
+                                
+                                st.caption(f"🕐 Son güncelleme: {datetime.now().strftime('%H:%M:%S')}")
+                            
+                        if not auto_update:
+                            break
+                        
+                        time.sleep(30)
+                        st.rerun()
+            else:
+                st.info("🔑 Lütfen Finnhub API key'inizi girin")
+                
+        except Exception as e:
+            st.error(f"❌ Hata: {str(e)}")
+
+    def show_finnhub_insider_page(self):
+        """Finnhub Insider İşlemler sayfası"""
+        st.markdown("## 🏛️ Insider İşlemleri")
+        
+        if not FINNHUB_ENABLED:
+            st.error("❌ Finnhub API etkin değil!")
+            return
+        
+        try:
+            # API key girişi
+            api_key = st.text_input("🔑 Finnhub API Key:", type="password", key="insider_api")
+            
+            if api_key:
+                finnhub_api = FinnhubAPI(api_key)
+                
+                # Şirket sembolu
+                symbol = st.text_input("🏢 Şirket Sembolü:", value="AAPL")
+                
+                # Tarih aralığı
+                col1, col2 = st.columns(2)
+                with col1:
+                    from_date = st.date_input("📅 Başlangıç Tarihi:", 
+                        value=datetime.now() - timedelta(days=90))
+                with col2:
+                    to_date = st.date_input("📅 Bitiş Tarihi:", 
+                        value=datetime.now())
+                
+                if symbol and st.button("🔍 Insider İşlemlerini Getir"):
+                    with st.spinner(f"{symbol} insider işlemleri yükleniyor..."):
+                        
+                        from_str = from_date.strftime('%Y-%m-%d')
+                        to_str = to_date.strftime('%Y-%m-%d')
+                        
+                        insider_data = finnhub_api.get_insider_transactions(symbol, from_str, to_str)
+                        
+                        if insider_data and 'data' in insider_data:
+                            transactions = insider_data['data']
+                            
+                            if transactions:
+                                # İşlem verilerini DataFrame'e çevir
+                                df_data = []
+                                for transaction in transactions:
+                                    df_data.append({
+                                        'Tarih': transaction.get('transactionDate', ''),
+                                        'İsim': transaction.get('name', ''),
+                                        'Hisse Sayısı': f"{transaction.get('share', 0):,}",
+                                        'Fiyat': f"${transaction.get('transactionPrice', 0):.2f}",
+                                        'Toplam Değer': f"${transaction.get('share', 0) * transaction.get('transactionPrice', 0):,.0f}",
+                                        'İşlem Kodu': transaction.get('transactionCode', ''),
+                                        'Pozisyon': transaction.get('name', '').split()[-1] if transaction.get('name') else ''
+                                    })
+                                
+                                df = pd.DataFrame(df_data)
+                                st.dataframe(df, use_container_width=True)
+                                
+                                # Özet istatistikler
+                                st.subheader("📊 İşlem Özeti")
+                                
+                                # Alım/Satım analizi
+                                buy_transactions = [t for t in transactions if t.get('transactionCode') in ['P', 'A']]
+                                sell_transactions = [t for t in transactions if t.get('transactionCode') in ['S']]
+                                
+                                col1, col2, col3 = st.columns(3)
+                                
+                                with col1:
+                                    st.metric("Toplam İşlem", len(transactions))
+                                
+                                with col2:
+                                    st.metric("Alım İşlemleri", len(buy_transactions))
+                                
+                                with col3:
+                                    st.metric("Satım İşlemleri", len(sell_transactions))
+                                
+                            else:
+                                st.warning(f"⚠️ {symbol} için belirtilen tarihlerde insider işlem bulunamadı")
+                        else:
+                            st.warning(f"⚠️ {symbol} için insider işlem verisi alınamadı")
+            else:
+                st.info("🔑 Lütfen Finnhub API key'inizi girin")
+                
+        except Exception as e:
+            st.error(f"❌ Hata: {str(e)}")
+
+    def show_finnhub_analysis_page(self):
+        """Finnhub Analizler sayfası"""
+        st.markdown("## 📈 Finnhub Finansal Analizler")
+        
+        if not FINNHUB_ENABLED:
+            st.error("❌ Finnhub API etkin değil!")
+            return
+        
+        try:
+            # API key girişi
+            api_key = st.text_input("🔑 Finnhub API Key:", type="password", key="analysis_api")
+            
+            if api_key:
+                finnhub_api = FinnhubAPI(api_key)
+                
+                # Şirket sembolu
+                symbol = st.text_input("🏢 Şirket Sembolü:", value="AAPL")
+                
+                if symbol:
+                    tab1, tab2, tab3 = st.tabs(["📊 Analist Önerileri", "💰 Hedef Fiyatlar", "📈 Finansal Analiz"])
+                    
+                    with tab1:
+                        if st.button("📊 Analist Önerilerini Getir"):
+                            with st.spinner("Analist önerileri yükleniyor..."):
+                                recommendations = finnhub_api.get_recommendation_trends(symbol)
+                                
+                                if recommendations:
+                                    # En son öneriler
+                                    latest = recommendations[0] if recommendations else {}
+                                    
+                                    col1, col2, col3, col4, col5 = st.columns(5)
+                                    
+                                    with col1:
+                                        st.metric("🟢 Güçlü Alım", latest.get('strongBuy', 0))
+                                    with col2:
+                                        st.metric("🔵 Alım", latest.get('buy', 0))
+                                    with col3:
+                                        st.metric("🟡 Bekle", latest.get('hold', 0))
+                                    with col4:
+                                        st.metric("🟠 Sat", latest.get('sell', 0))
+                                    with col5:
+                                        st.metric("🔴 Güçlü Sat", latest.get('strongSell', 0))
+                                    
+                                    # Trend grafiği
+                                    if len(recommendations) > 1:
+                                        df_rec = pd.DataFrame(recommendations)
+                                        df_rec['period'] = pd.to_datetime(df_rec['period'])
+                                        
+                                        fig = go.Figure()
+                                        
+                                        fig.add_trace(go.Scatter(
+                                            x=df_rec['period'],
+                                            y=df_rec['strongBuy'],
+                                            name='Güçlü Alım',
+                                            line=dict(color='darkgreen')
+                                        ))
+                                        
+                                        fig.add_trace(go.Scatter(
+                                            x=df_rec['period'],
+                                            y=df_rec['buy'],
+                                            name='Alım',
+                                            line=dict(color='green')
+                                        ))
+                                        
+                                        fig.add_trace(go.Scatter(
+                                            x=df_rec['period'],
+                                            y=df_rec['hold'],
+                                            name='Bekle',
+                                            line=dict(color='orange')
+                                        ))
+                                        
+                                        fig.update_layout(
+                                            title="Analist Önerileri Trendi",
+                                            xaxis_title="Tarih",
+                                            yaxis_title="Analist Sayısı",
+                                            height=400
+                                        )
+                                        
+                                        st.plotly_chart(fig, use_container_width=True)
+                    
+                    with tab2:
+                        if st.button("💰 Hedef Fiyat Analizi"):
+                            with st.spinner("Hedef fiyat verileri yükleniyor..."):
+                                # Güncel fiyat
+                                quote = finnhub_api.get_quote(symbol)
+                                current_price = quote.get('c', 0) if quote else 0
+                                
+                                # Hedef fiyat verisi (simüle edilmiş)
+                                target_high = current_price * 1.2
+                                target_low = current_price * 0.8
+                                target_mean = current_price * 1.05
+                                
+                                col1, col2, col3, col4 = st.columns(4)
+                                
+                                with col1:
+                                    st.metric("💲 Mevcut Fiyat", f"${current_price:.2f}")
+                                with col2:
+                                    st.metric("🎯 Ortalama Hedef", f"${target_mean:.2f}",
+                                        delta=f"{((target_mean/current_price)-1)*100:.1f}%")
+                                with col3:
+                                    st.metric("⬆️ En Yüksek Hedef", f"${target_high:.2f}",
+                                        delta=f"{((target_high/current_price)-1)*100:.1f}%")
+                                with col4:
+                                    st.metric("⬇️ En Düşük Hedef", f"${target_low:.2f}",
+                                        delta=f"{((target_low/current_price)-1)*100:.1f}%")
+                    
+                    with tab3:
+                        if st.button("📈 Kapsamlı Finansal Analiz"):
+                            with st.spinner("Finansal veriler analiz ediliyor..."):
+                                
+                                # Temel finansal veriler
+                                metrics = finnhub_api.get_basic_financials(symbol)
+                                
+                                if metrics and 'metric' in metrics:
+                                    metric_data = metrics['metric']
+                                    
+                                    # Karlılık analizi
+                                    st.subheader("💰 Karlılık Analizi")
+                                    profit_cols = st.columns(3)
+                                    
+                                    with profit_cols[0]:
+                                        st.metric("Gross Margin TTM", 
+                                            f"{metric_data.get('grossMarginTTM', 0)*100:.1f}%")
+                                    with profit_cols[1]:
+                                        st.metric("Operating Margin TTM", 
+                                            f"{metric_data.get('operatingMarginTTM', 0)*100:.1f}%")
+                                    with profit_cols[2]:
+                                        st.metric("Net Margin TTM", 
+                                            f"{metric_data.get('netProfitMarginTTM', 0)*100:.1f}%")
+                                    
+                                    # Verimlilik analizi
+                                    st.subheader("⚡ Verimlilik Analizi")
+                                    efficiency_cols = st.columns(3)
+                                    
+                                    with efficiency_cols[0]:
+                                        st.metric("ROE TTM", 
+                                            f"{metric_data.get('roeTTM', 0)*100:.1f}%")
+                                    with efficiency_cols[1]:
+                                        st.metric("ROA TTM", 
+                                            f"{metric_data.get('roaTTM', 0)*100:.1f}%")
+                                    with efficiency_cols[2]:
+                                        st.metric("ROIC TTM", 
+                                            f"{metric_data.get('roicTTM', 0)*100:.1f}%")
+                                else:
+                                    st.warning("⚠️ Finansal metrik verileri bulunamadı")
+            else:
+                st.info("🔑 Lütfen Finnhub API key'inizi girin")
+                
+        except Exception as e:
+            st.error(f"❌ Hata: {str(e)}")
+        
+        except Exception as e:
+            st.error(f"❌ Sistem durumu hatası: {e}")
 
 
 
