@@ -7,8 +7,8 @@ API anahtarlarınızı buraya girin
 # NOT: Bu dosyayı GitHub'a yüklemeyin! .gitignore'a ekleyin
 # API anahtarlarınızı aldıktan sonra aşağıdaki satırları güncelleyin:
 
-BINANCE_API_KEY = "your_api_key_here"      # Buraya API Key'inizi yazın
-BINANCE_API_SECRET = "your_api_secret_here"  # Buraya API Secret'ınızı yazın
+BINANCE_API_KEY = "vMGE681EJmdH1vsjKYfnr78LJDtpEBMoHW8SdGR5hSuFjkbTklxYb30ZNJl3XAA"
+BINANCE_API_SECRET = "c3JP9A9piRDDSmTDI4nMaUn4oQI7btXXP4CdCaUcmQPKZ394gKwbJIvu1G0XSXdA"
 
 # ÖRNEK:
 # BINANCE_API_KEY = "AbCdEfGhIjKlMnOpQrStUvWxYz1234567890"
