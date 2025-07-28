@@ -1,0 +1,85 @@
+version: '3.8'
+
+services:
+  # PostgreSQL veritabanı
+  postgres:
+    image: postgres:15
+    container_name: market_prediction_db
+    environment:
+      POSTGRES_DB: market_prediction
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - market_prediction_network
+
+  # Redis önbellek
+  redis:
+    image: redis:7-alpine
+    container_name: market_prediction_redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - market_prediction_network
+
+  # API servisi
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: market_prediction_api
+    environment:
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - DB_NAME=market_prediction
+      - DB_USER=postgres
+      - DB_PASSWORD=password
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - API_HOST=0.0.0.0
+      - API_PORT=8000
+      - DEBUG=False
+    ports:
+      - "8000:8000"
+    depends_on:
+      - postgres
+      - redis
+    volumes:
+      - ./data:/app/data
+    networks:
+      - market_prediction_network
+    command: uvicorn src.api.main:app --host 0.0.0.0 --port 8000 --reload
+
+  # Dashboard servisi
+  dashboard:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: market_prediction_dashboard
+    environment:
+      - API_HOST=api
+      - API_PORT=8000
+      - DASHBOARD_HOST=0.0.0.0
+      - DASHBOARD_PORT=8501
+    ports:
+      - "8501:8501"
+    depends_on:
+      - api
+    volumes:
+      - ./data:/app/data
+    networks:
+      - market_prediction_network
+    command: streamlit run src/dashboard/app.py --server.host 0.0.0.0 --server.port 8501
+
+volumes:
+  postgres_data:
+  redis_data:
+
+networks:
+  market_prediction_network:
+    driver: bridge 

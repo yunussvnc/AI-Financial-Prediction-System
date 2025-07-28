@@ -1,0 +1,1020 @@
+2025-07-28 10:33:58 | INFO     | __main__:<module>:52 - Piyasa Tahmin Sistemi başlatılıyor...
+2025-07-28 10:33:58 | INFO     | __main__:<module>:53 - Desteklenen hisse senetleri: 52
+2025-07-28 10:33:58 | INFO     | __main__:<module>:54 - Tahmin aralıkları: ['5min', '15min', '30min']
+2025-07-28 10:33:58 | INFO     | __main__:<module>:55 - API sunucusu başlatılıyor: http://0.0.0.0:8000
+2025-07-28 10:34:16 | INFO     | src.data.collectors.yahoo_finance_collector:_setup_session:25 - Yahoo Finance session kuruldu
+2025-07-28 10:34:16 | INFO     | src.api.main:startup_event:117 - 🚀 Piyasa Tahmin Sistemi API başlatılıyor...
+2025-07-28 10:34:16 | ERROR    | src.models.classical.xgboost_model:load_models:456 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/AKBNK_5min_xgboost_model.pkl'
+2025-07-28 10:34:16 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: AKBNK_5min
+2025-07-28 10:34:16 | ERROR    | src.models.classical.xgboost_model:load_models:456 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/AKBNK_15min_xgboost_model.pkl'
+2025-07-28 10:34:16 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: AKBNK_15min
+2025-07-28 10:34:16 | ERROR    | src.models.classical.xgboost_model:load_models:456 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/AKBNK_30min_xgboost_model.pkl'
+2025-07-28 10:34:16 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: AKBNK_30min
+2025-07-28 10:34:16 | ERROR    | src.models.classical.xgboost_model:load_models:456 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/GARAN_5min_xgboost_model.pkl'
+2025-07-28 10:34:16 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: GARAN_5min
+2025-07-28 10:34:16 | ERROR    | src.models.classical.xgboost_model:load_models:456 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/GARAN_15min_xgboost_model.pkl'
+2025-07-28 10:34:16 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: GARAN_15min
+2025-07-28 10:34:16 | ERROR    | src.models.classical.xgboost_model:load_models:456 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/GARAN_30min_xgboost_model.pkl'
+2025-07-28 10:34:16 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: GARAN_30min
+2025-07-28 10:34:16 | ERROR    | src.models.classical.xgboost_model:load_models:456 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/ISCTR_5min_xgboost_model.pkl'
+2025-07-28 10:34:16 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: ISCTR_5min
+2025-07-28 10:34:16 | ERROR    | src.models.classical.xgboost_model:load_models:456 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/ISCTR_15min_xgboost_model.pkl'
+2025-07-28 10:34:16 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: ISCTR_15min
+2025-07-28 10:34:16 | ERROR    | src.models.classical.xgboost_model:load_models:456 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/ISCTR_30min_xgboost_model.pkl'
+2025-07-28 10:34:16 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: ISCTR_30min
+2025-07-28 10:34:16 | ERROR    | src.models.classical.xgboost_model:load_models:456 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/THYAO_5min_xgboost_model.pkl'
+2025-07-28 10:34:16 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: THYAO_5min
+2025-07-28 10:34:16 | ERROR    | src.models.classical.xgboost_model:load_models:456 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/THYAO_15min_xgboost_model.pkl'
+2025-07-28 10:34:16 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: THYAO_15min
+2025-07-28 10:34:16 | ERROR    | src.models.classical.xgboost_model:load_models:456 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/THYAO_30min_xgboost_model.pkl'
+2025-07-28 10:34:16 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: THYAO_30min
+2025-07-28 10:34:16 | ERROR    | src.models.classical.xgboost_model:load_models:456 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/ASELS_5min_xgboost_model.pkl'
+2025-07-28 10:34:16 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: ASELS_5min
+2025-07-28 10:34:16 | ERROR    | src.models.classical.xgboost_model:load_models:456 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/ASELS_15min_xgboost_model.pkl'
+2025-07-28 10:34:16 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: ASELS_15min
+2025-07-28 10:34:16 | ERROR    | src.models.classical.xgboost_model:load_models:456 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/ASELS_30min_xgboost_model.pkl'
+2025-07-28 10:34:16 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: ASELS_30min
+2025-07-28 10:34:16 | ERROR    | src.models.classical.xgboost_model:load_models:456 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/KCHOL_5min_xgboost_model.pkl'
+2025-07-28 10:34:16 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: KCHOL_5min
+2025-07-28 10:34:16 | ERROR    | src.models.classical.xgboost_model:load_models:456 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/KCHOL_15min_xgboost_model.pkl'
+2025-07-28 10:34:16 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: KCHOL_15min
+2025-07-28 10:34:16 | ERROR    | src.models.classical.xgboost_model:load_models:456 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/KCHOL_30min_xgboost_model.pkl'
+2025-07-28 10:34:16 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: KCHOL_30min
+2025-07-28 10:34:16 | ERROR    | src.models.classical.xgboost_model:load_models:456 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/SAHOL_5min_xgboost_model.pkl'
+2025-07-28 10:34:16 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: SAHOL_5min
+2025-07-28 10:34:16 | ERROR    | src.models.classical.xgboost_model:load_models:456 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/SAHOL_15min_xgboost_model.pkl'
+2025-07-28 10:34:16 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: SAHOL_15min
+2025-07-28 10:34:16 | ERROR    | src.models.classical.xgboost_model:load_models:456 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/SAHOL_30min_xgboost_model.pkl'
+2025-07-28 10:34:16 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: SAHOL_30min
+2025-07-28 10:34:16 | ERROR    | src.models.classical.xgboost_model:load_models:456 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/EREGL_5min_xgboost_model.pkl'
+2025-07-28 10:34:16 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: EREGL_5min
+2025-07-28 10:34:16 | ERROR    | src.models.classical.xgboost_model:load_models:456 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/EREGL_15min_xgboost_model.pkl'
+2025-07-28 10:34:16 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: EREGL_15min
+2025-07-28 10:34:16 | ERROR    | src.models.classical.xgboost_model:load_models:456 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/EREGL_30min_xgboost_model.pkl'
+2025-07-28 10:34:16 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: EREGL_30min
+2025-07-28 10:34:16 | ERROR    | src.models.classical.xgboost_model:load_models:456 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/TUPRS_5min_xgboost_model.pkl'
+2025-07-28 10:34:16 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: TUPRS_5min
+2025-07-28 10:34:16 | ERROR    | src.models.classical.xgboost_model:load_models:456 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/TUPRS_15min_xgboost_model.pkl'
+2025-07-28 10:34:16 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: TUPRS_15min
+2025-07-28 10:34:16 | ERROR    | src.models.classical.xgboost_model:load_models:456 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/TUPRS_30min_xgboost_model.pkl'
+2025-07-28 10:34:16 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: TUPRS_30min
+2025-07-28 10:34:16 | ERROR    | src.models.classical.xgboost_model:load_models:456 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/SISE_5min_xgboost_model.pkl'
+2025-07-28 10:34:16 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: SISE_5min
+2025-07-28 10:34:16 | ERROR    | src.models.classical.xgboost_model:load_models:456 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/SISE_15min_xgboost_model.pkl'
+2025-07-28 10:34:16 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: SISE_15min
+2025-07-28 10:34:16 | ERROR    | src.models.classical.xgboost_model:load_models:456 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/SISE_30min_xgboost_model.pkl'
+2025-07-28 10:34:16 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: SISE_30min
+2025-07-28 10:34:16 | INFO     | src.api.main:load_all_models:140 - 📊 Toplam 30 model durumu kontrol edildi
+2025-07-28 10:34:16 | INFO     | src.api.main:startup_event:122 - ✅ API başlatıldı
+2025-07-28 10:38:23 | INFO     | src.api.main:train_model_background:412 - Background training started for AKBNK 5min
+2025-07-28 10:38:23 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:113 - AKBNK.IS geçmiş veri toplanıyor (2025-07-05 - 2025-07-13)
+2025-07-28 10:38:25 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:127 - AKBNK.IS için 2380 satır geçmiş veri toplandı
+2025-07-28 10:38:26 | DEBUG    | src.features.technical_indicators.indicators:_calculate_moving_averages:109 - Gelişmiş hareketli ortalamalar hesaplandı
+2025-07-28 10:38:26 | DEBUG    | src.features.technical_indicators.indicators:_calculate_momentum_indicators:182 - Gelişmiş momentum göstergeleri hesaplandı
+2025-07-28 10:38:26 | DEBUG    | src.features.technical_indicators.indicators:_calculate_volatility_indicators:238 - Gelişmiş volatilite göstergeleri hesaplandı
+2025-07-28 10:38:26 | DEBUG    | src.features.technical_indicators.indicators:_calculate_volume_indicators:300 - Gelişmiş hacim göstergeleri hesaplandı
+2025-07-28 10:38:26 | ERROR    | src.features.technical_indicators.indicators:_calculate_trend_indicators:376 - Trend gösterge hesaplama hatası: Cannot set a DataFrame with multiple columns to the single column adx_14
+2025-07-28 10:38:26 | DEBUG    | src.features.technical_indicators.indicators:_calculate_price_changes:452 - Gelişmiş fiyat değişimleri hesaplandı
+2025-07-28 10:38:26 | DEBUG    | src.features.technical_indicators.indicators:_calculate_fibonacci_levels:490 - Fibonacci seviyeleri hesaplandı
+2025-07-28 10:38:27 | DEBUG    | src.features.technical_indicators.indicators:_calculate_support_resistance:515 - Destek/Direnç seviyeleri hesaplandı
+2025-07-28 10:38:28 | DEBUG    | src.features.technical_indicators.indicators:_calculate_elliott_wave_indicators:552 - Elliott Wave göstergeleri hesaplandı
+2025-07-28 10:38:29 | DEBUG    | src.features.technical_indicators.indicators:_calculate_advanced_momentum:619 - Gelişmiş momentum göstergeleri hesaplandı
+2025-07-28 10:38:30 | DEBUG    | src.features.technical_indicators.indicators:_calculate_market_structure:669 - Piyasa yapısı göstergeleri hesaplandı
+2025-07-28 10:38:30 | DEBUG    | src.features.technical_indicators.indicators:_calculate_volatility_analysis:757 - Gelişmiş volatilite analizi hesaplandı
+2025-07-28 10:38:30 | DEBUG    | src.features.technical_indicators.indicators:_calculate_volume_analysis:779 - Gelişmiş hacim analizi hesaplandı
+2025-07-28 10:38:30 | DEBUG    | src.features.technical_indicators.indicators:_calculate_price_patterns:821 - Fiyat desenleri hesaplandı
+2025-07-28 10:38:30 | INFO     | src.features.technical_indicators.indicators:calculate_all_indicators:61 - Gelişmiş teknik göstergeler hesaplandı. Toplam 127 sütun
+2025-07-28 10:38:30 | INFO     | src.models.classical.xgboost_model:prepare_features:105 - Özellik hazırlama tamamlandı. 69 özellik, 1755 örnek
+2025-07-28 10:38:30 | ERROR    | src.models.classical.xgboost_model:train_xgboost_model:177 - XGBoost eğitim hatası: could not convert string to float: 'MACD_12_26_9'
+2025-07-28 10:38:30 | ERROR    | src.models.classical.xgboost_model:train_ensemble_model:284 - Ensemble eğitim hatası: could not convert string to float: 'MACD_12_26_9'
+2025-07-28 10:38:30 | ERROR    | src.models.classical.xgboost_model:train_deep_learning_model:349 - Derin öğrenme eğitim hatası: could not convert string to float: 'MACD_12_26_9'
+2025-07-28 10:38:30 | INFO     | src.api.main:train_model_background:444 - ✅ AKBNK 5min model eğitimi tamamlandı
+2025-07-28 10:38:30 | INFO     | src.api.main:train_model:401 - 🚀 AKBNK 5min model eğitimi başlatıldı
+2025-07-28 10:38:34 | INFO     | src.api.main:train_model_background:412 - Background training started for AKBNK 15min
+2025-07-28 10:38:34 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:113 - AKBNK.IS geçmiş veri toplanıyor (2025-07-05 - 2025-07-13)
+2025-07-28 10:38:34 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:127 - AKBNK.IS için 2380 satır geçmiş veri toplandı
+2025-07-28 10:38:35 | DEBUG    | src.features.technical_indicators.indicators:_calculate_moving_averages:109 - Gelişmiş hareketli ortalamalar hesaplandı
+2025-07-28 10:38:35 | DEBUG    | src.features.technical_indicators.indicators:_calculate_momentum_indicators:182 - Gelişmiş momentum göstergeleri hesaplandı
+2025-07-28 10:38:35 | DEBUG    | src.features.technical_indicators.indicators:_calculate_volatility_indicators:238 - Gelişmiş volatilite göstergeleri hesaplandı
+2025-07-28 10:38:35 | DEBUG    | src.features.technical_indicators.indicators:_calculate_volume_indicators:300 - Gelişmiş hacim göstergeleri hesaplandı
+2025-07-28 10:38:35 | ERROR    | src.features.technical_indicators.indicators:_calculate_trend_indicators:376 - Trend gösterge hesaplama hatası: Cannot set a DataFrame with multiple columns to the single column adx_14
+2025-07-28 10:38:35 | DEBUG    | src.features.technical_indicators.indicators:_calculate_price_changes:452 - Gelişmiş fiyat değişimleri hesaplandı
+2025-07-28 10:38:35 | DEBUG    | src.features.technical_indicators.indicators:_calculate_fibonacci_levels:490 - Fibonacci seviyeleri hesaplandı
+2025-07-28 10:38:36 | DEBUG    | src.features.technical_indicators.indicators:_calculate_support_resistance:515 - Destek/Direnç seviyeleri hesaplandı
+2025-07-28 10:38:37 | DEBUG    | src.features.technical_indicators.indicators:_calculate_elliott_wave_indicators:552 - Elliott Wave göstergeleri hesaplandı
+2025-07-28 10:38:38 | DEBUG    | src.features.technical_indicators.indicators:_calculate_advanced_momentum:619 - Gelişmiş momentum göstergeleri hesaplandı
+2025-07-28 10:38:39 | DEBUG    | src.features.technical_indicators.indicators:_calculate_market_structure:669 - Piyasa yapısı göstergeleri hesaplandı
+2025-07-28 10:38:39 | DEBUG    | src.features.technical_indicators.indicators:_calculate_volatility_analysis:757 - Gelişmiş volatilite analizi hesaplandı
+2025-07-28 10:38:39 | DEBUG    | src.features.technical_indicators.indicators:_calculate_volume_analysis:779 - Gelişmiş hacim analizi hesaplandı
+2025-07-28 10:38:39 | DEBUG    | src.features.technical_indicators.indicators:_calculate_price_patterns:821 - Fiyat desenleri hesaplandı
+2025-07-28 10:38:39 | INFO     | src.features.technical_indicators.indicators:calculate_all_indicators:61 - Gelişmiş teknik göstergeler hesaplandı. Toplam 127 sütun
+2025-07-28 10:38:39 | INFO     | src.models.classical.xgboost_model:prepare_features:105 - Özellik hazırlama tamamlandı. 69 özellik, 1755 örnek
+2025-07-28 10:38:39 | ERROR    | src.models.classical.xgboost_model:train_xgboost_model:177 - XGBoost eğitim hatası: could not convert string to float: 'MACD_12_26_9'
+2025-07-28 10:38:39 | ERROR    | src.models.classical.xgboost_model:train_ensemble_model:284 - Ensemble eğitim hatası: could not convert string to float: 'MACD_12_26_9'
+2025-07-28 10:38:39 | ERROR    | src.models.classical.xgboost_model:train_deep_learning_model:349 - Derin öğrenme eğitim hatası: could not convert string to float: 'MACD_12_26_9'
+2025-07-28 10:38:39 | INFO     | src.api.main:train_model_background:444 - ✅ AKBNK 15min model eğitimi tamamlandı
+2025-07-28 10:38:39 | INFO     | src.api.main:train_model:401 - 🚀 AKBNK 15min model eğitimi başlatıldı
+2025-07-28 10:38:43 | INFO     | src.api.main:train_model_background:412 - Background training started for AKBNK 30min
+2025-07-28 10:38:43 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:113 - AKBNK.IS geçmiş veri toplanıyor (2025-07-05 - 2025-07-13)
+2025-07-28 10:38:43 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:127 - AKBNK.IS için 2380 satır geçmiş veri toplandı
+2025-07-28 10:38:44 | DEBUG    | src.features.technical_indicators.indicators:_calculate_moving_averages:109 - Gelişmiş hareketli ortalamalar hesaplandı
+2025-07-28 10:38:44 | DEBUG    | src.features.technical_indicators.indicators:_calculate_momentum_indicators:182 - Gelişmiş momentum göstergeleri hesaplandı
+2025-07-28 10:38:44 | DEBUG    | src.features.technical_indicators.indicators:_calculate_volatility_indicators:238 - Gelişmiş volatilite göstergeleri hesaplandı
+2025-07-28 10:38:44 | DEBUG    | src.features.technical_indicators.indicators:_calculate_volume_indicators:300 - Gelişmiş hacim göstergeleri hesaplandı
+2025-07-28 10:38:44 | ERROR    | src.features.technical_indicators.indicators:_calculate_trend_indicators:376 - Trend gösterge hesaplama hatası: Cannot set a DataFrame with multiple columns to the single column adx_14
+2025-07-28 10:38:44 | DEBUG    | src.features.technical_indicators.indicators:_calculate_price_changes:452 - Gelişmiş fiyat değişimleri hesaplandı
+2025-07-28 10:38:44 | DEBUG    | src.features.technical_indicators.indicators:_calculate_fibonacci_levels:490 - Fibonacci seviyeleri hesaplandı
+2025-07-28 10:38:45 | DEBUG    | src.features.technical_indicators.indicators:_calculate_support_resistance:515 - Destek/Direnç seviyeleri hesaplandı
+2025-07-28 10:38:47 | DEBUG    | src.features.technical_indicators.indicators:_calculate_elliott_wave_indicators:552 - Elliott Wave göstergeleri hesaplandı
+2025-07-28 10:38:47 | DEBUG    | src.features.technical_indicators.indicators:_calculate_advanced_momentum:619 - Gelişmiş momentum göstergeleri hesaplandı
+2025-07-28 10:38:48 | DEBUG    | src.features.technical_indicators.indicators:_calculate_market_structure:669 - Piyasa yapısı göstergeleri hesaplandı
+2025-07-28 10:38:48 | DEBUG    | src.features.technical_indicators.indicators:_calculate_volatility_analysis:757 - Gelişmiş volatilite analizi hesaplandı
+2025-07-28 10:38:48 | DEBUG    | src.features.technical_indicators.indicators:_calculate_volume_analysis:779 - Gelişmiş hacim analizi hesaplandı
+2025-07-28 10:38:49 | DEBUG    | src.features.technical_indicators.indicators:_calculate_price_patterns:821 - Fiyat desenleri hesaplandı
+2025-07-28 10:38:49 | INFO     | src.features.technical_indicators.indicators:calculate_all_indicators:61 - Gelişmiş teknik göstergeler hesaplandı. Toplam 127 sütun
+2025-07-28 10:38:49 | INFO     | src.models.classical.xgboost_model:prepare_features:105 - Özellik hazırlama tamamlandı. 69 özellik, 1755 örnek
+2025-07-28 10:38:49 | ERROR    | src.models.classical.xgboost_model:train_xgboost_model:177 - XGBoost eğitim hatası: could not convert string to float: 'MACD_12_26_9'
+2025-07-28 10:38:49 | ERROR    | src.models.classical.xgboost_model:train_ensemble_model:284 - Ensemble eğitim hatası: could not convert string to float: 'MACD_12_26_9'
+2025-07-28 10:38:49 | ERROR    | src.models.classical.xgboost_model:train_deep_learning_model:349 - Derin öğrenme eğitim hatası: could not convert string to float: 'MACD_12_26_9'
+2025-07-28 10:38:49 | INFO     | src.api.main:train_model_background:444 - ✅ AKBNK 30min model eğitimi tamamlandı
+2025-07-28 10:38:49 | INFO     | src.api.main:train_model:401 - 🚀 AKBNK 30min model eğitimi başlatıldı
+2025-07-28 10:38:53 | INFO     | src.api.main:train_model_background:412 - Background training started for GARAN 5min
+2025-07-28 10:38:53 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:113 - GARAN.IS geçmiş veri toplanıyor (2025-07-05 - 2025-07-13)
+2025-07-28 10:38:54 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:127 - GARAN.IS için 2381 satır geçmiş veri toplandı
+2025-07-28 10:38:54 | DEBUG    | src.features.technical_indicators.indicators:_calculate_moving_averages:109 - Gelişmiş hareketli ortalamalar hesaplandı
+2025-07-28 10:38:54 | DEBUG    | src.features.technical_indicators.indicators:_calculate_momentum_indicators:182 - Gelişmiş momentum göstergeleri hesaplandı
+2025-07-28 10:38:54 | DEBUG    | src.features.technical_indicators.indicators:_calculate_volatility_indicators:238 - Gelişmiş volatilite göstergeleri hesaplandı
+2025-07-28 10:38:54 | DEBUG    | src.features.technical_indicators.indicators:_calculate_volume_indicators:300 - Gelişmiş hacim göstergeleri hesaplandı
+2025-07-28 10:38:54 | ERROR    | src.features.technical_indicators.indicators:_calculate_trend_indicators:376 - Trend gösterge hesaplama hatası: Cannot set a DataFrame with multiple columns to the single column adx_14
+2025-07-28 10:38:54 | DEBUG    | src.features.technical_indicators.indicators:_calculate_price_changes:452 - Gelişmiş fiyat değişimleri hesaplandı
+2025-07-28 10:38:54 | DEBUG    | src.features.technical_indicators.indicators:_calculate_fibonacci_levels:490 - Fibonacci seviyeleri hesaplandı
+2025-07-28 10:38:56 | DEBUG    | src.features.technical_indicators.indicators:_calculate_support_resistance:515 - Destek/Direnç seviyeleri hesaplandı
+2025-07-28 10:38:57 | DEBUG    | src.features.technical_indicators.indicators:_calculate_elliott_wave_indicators:552 - Elliott Wave göstergeleri hesaplandı
+2025-07-28 10:38:57 | DEBUG    | src.features.technical_indicators.indicators:_calculate_advanced_momentum:619 - Gelişmiş momentum göstergeleri hesaplandı
+2025-07-28 10:38:58 | DEBUG    | src.features.technical_indicators.indicators:_calculate_market_structure:669 - Piyasa yapısı göstergeleri hesaplandı
+2025-07-28 10:38:58 | DEBUG    | src.features.technical_indicators.indicators:_calculate_volatility_analysis:757 - Gelişmiş volatilite analizi hesaplandı
+2025-07-28 10:38:58 | DEBUG    | src.features.technical_indicators.indicators:_calculate_volume_analysis:779 - Gelişmiş hacim analizi hesaplandı
+2025-07-28 10:38:58 | DEBUG    | src.features.technical_indicators.indicators:_calculate_price_patterns:821 - Fiyat desenleri hesaplandı
+2025-07-28 10:38:58 | INFO     | src.features.technical_indicators.indicators:calculate_all_indicators:61 - Gelişmiş teknik göstergeler hesaplandı. Toplam 127 sütun
+2025-07-28 10:38:58 | INFO     | src.models.classical.xgboost_model:prepare_features:105 - Özellik hazırlama tamamlandı. 69 özellik, 1816 örnek
+2025-07-28 10:38:58 | ERROR    | src.models.classical.xgboost_model:train_xgboost_model:177 - XGBoost eğitim hatası: could not convert string to float: 'MACD_12_26_9'
+2025-07-28 10:38:58 | ERROR    | src.models.classical.xgboost_model:train_ensemble_model:284 - Ensemble eğitim hatası: could not convert string to float: 'MACD_12_26_9'
+2025-07-28 10:38:58 | ERROR    | src.models.classical.xgboost_model:train_deep_learning_model:349 - Derin öğrenme eğitim hatası: could not convert string to float: 'MACD_12_26_9'
+2025-07-28 10:38:58 | INFO     | src.api.main:train_model_background:444 - ✅ GARAN 5min model eğitimi tamamlandı
+2025-07-28 10:38:58 | INFO     | src.api.main:train_model:401 - 🚀 GARAN 5min model eğitimi başlatıldı
+2025-07-28 10:39:02 | INFO     | src.api.main:train_model_background:412 - Background training started for GARAN 15min
+2025-07-28 10:39:02 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:113 - GARAN.IS geçmiş veri toplanıyor (2025-07-05 - 2025-07-13)
+2025-07-28 10:39:02 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:127 - GARAN.IS için 2381 satır geçmiş veri toplandı
+2025-07-28 10:39:03 | DEBUG    | src.features.technical_indicators.indicators:_calculate_moving_averages:109 - Gelişmiş hareketli ortalamalar hesaplandı
+2025-07-28 10:39:03 | DEBUG    | src.features.technical_indicators.indicators:_calculate_momentum_indicators:182 - Gelişmiş momentum göstergeleri hesaplandı
+2025-07-28 10:39:03 | DEBUG    | src.features.technical_indicators.indicators:_calculate_volatility_indicators:238 - Gelişmiş volatilite göstergeleri hesaplandı
+2025-07-28 10:39:03 | DEBUG    | src.features.technical_indicators.indicators:_calculate_volume_indicators:300 - Gelişmiş hacim göstergeleri hesaplandı
+2025-07-28 10:39:03 | ERROR    | src.features.technical_indicators.indicators:_calculate_trend_indicators:376 - Trend gösterge hesaplama hatası: Cannot set a DataFrame with multiple columns to the single column adx_14
+2025-07-28 10:39:03 | DEBUG    | src.features.technical_indicators.indicators:_calculate_price_changes:452 - Gelişmiş fiyat değişimleri hesaplandı
+2025-07-28 10:39:03 | DEBUG    | src.features.technical_indicators.indicators:_calculate_fibonacci_levels:490 - Fibonacci seviyeleri hesaplandı
+2025-07-28 10:39:04 | DEBUG    | src.features.technical_indicators.indicators:_calculate_support_resistance:515 - Destek/Direnç seviyeleri hesaplandı
+2025-07-28 10:39:05 | DEBUG    | src.features.technical_indicators.indicators:_calculate_elliott_wave_indicators:552 - Elliott Wave göstergeleri hesaplandı
+2025-07-28 10:39:05 | DEBUG    | src.features.technical_indicators.indicators:_calculate_advanced_momentum:619 - Gelişmiş momentum göstergeleri hesaplandı
+2025-07-28 10:39:07 | DEBUG    | src.features.technical_indicators.indicators:_calculate_market_structure:669 - Piyasa yapısı göstergeleri hesaplandı
+2025-07-28 10:39:07 | DEBUG    | src.features.technical_indicators.indicators:_calculate_volatility_analysis:757 - Gelişmiş volatilite analizi hesaplandı
+2025-07-28 10:39:07 | DEBUG    | src.features.technical_indicators.indicators:_calculate_volume_analysis:779 - Gelişmiş hacim analizi hesaplandı
+2025-07-28 10:39:07 | DEBUG    | src.features.technical_indicators.indicators:_calculate_price_patterns:821 - Fiyat desenleri hesaplandı
+2025-07-28 10:39:07 | INFO     | src.features.technical_indicators.indicators:calculate_all_indicators:61 - Gelişmiş teknik göstergeler hesaplandı. Toplam 127 sütun
+2025-07-28 10:39:07 | INFO     | src.models.classical.xgboost_model:prepare_features:105 - Özellik hazırlama tamamlandı. 69 özellik, 1816 örnek
+2025-07-28 10:39:07 | ERROR    | src.models.classical.xgboost_model:train_xgboost_model:177 - XGBoost eğitim hatası: could not convert string to float: 'MACD_12_26_9'
+2025-07-28 10:39:07 | ERROR    | src.models.classical.xgboost_model:train_ensemble_model:284 - Ensemble eğitim hatası: could not convert string to float: 'MACD_12_26_9'
+2025-07-28 10:39:07 | ERROR    | src.models.classical.xgboost_model:train_deep_learning_model:349 - Derin öğrenme eğitim hatası: could not convert string to float: 'MACD_12_26_9'
+2025-07-28 10:39:07 | INFO     | src.api.main:train_model_background:444 - ✅ GARAN 15min model eğitimi tamamlandı
+2025-07-28 10:39:07 | INFO     | src.api.main:train_model:401 - 🚀 GARAN 15min model eğitimi başlatıldı
+2025-07-28 10:39:11 | INFO     | src.api.main:train_model_background:412 - Background training started for GARAN 30min
+2025-07-28 10:39:11 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:113 - GARAN.IS geçmiş veri toplanıyor (2025-07-05 - 2025-07-13)
+2025-07-28 10:39:11 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:127 - GARAN.IS için 2381 satır geçmiş veri toplandı
+2025-07-28 10:39:12 | DEBUG    | src.features.technical_indicators.indicators:_calculate_moving_averages:109 - Gelişmiş hareketli ortalamalar hesaplandı
+2025-07-28 10:39:12 | DEBUG    | src.features.technical_indicators.indicators:_calculate_momentum_indicators:182 - Gelişmiş momentum göstergeleri hesaplandı
+2025-07-28 10:39:12 | DEBUG    | src.features.technical_indicators.indicators:_calculate_volatility_indicators:238 - Gelişmiş volatilite göstergeleri hesaplandı
+2025-07-28 10:39:12 | DEBUG    | src.features.technical_indicators.indicators:_calculate_volume_indicators:300 - Gelişmiş hacim göstergeleri hesaplandı
+2025-07-28 10:39:12 | ERROR    | src.features.technical_indicators.indicators:_calculate_trend_indicators:376 - Trend gösterge hesaplama hatası: Cannot set a DataFrame with multiple columns to the single column adx_14
+2025-07-28 10:39:12 | DEBUG    | src.features.technical_indicators.indicators:_calculate_price_changes:452 - Gelişmiş fiyat değişimleri hesaplandı
+2025-07-28 10:39:12 | DEBUG    | src.features.technical_indicators.indicators:_calculate_fibonacci_levels:490 - Fibonacci seviyeleri hesaplandı
+2025-07-28 10:39:13 | DEBUG    | src.features.technical_indicators.indicators:_calculate_support_resistance:515 - Destek/Direnç seviyeleri hesaplandı
+2025-07-28 10:39:14 | DEBUG    | src.features.technical_indicators.indicators:_calculate_elliott_wave_indicators:552 - Elliott Wave göstergeleri hesaplandı
+2025-07-28 10:39:14 | DEBUG    | src.features.technical_indicators.indicators:_calculate_advanced_momentum:619 - Gelişmiş momentum göstergeleri hesaplandı
+2025-07-28 10:39:15 | DEBUG    | src.features.technical_indicators.indicators:_calculate_market_structure:669 - Piyasa yapısı göstergeleri hesaplandı
+2025-07-28 10:39:15 | DEBUG    | src.features.technical_indicators.indicators:_calculate_volatility_analysis:757 - Gelişmiş volatilite analizi hesaplandı
+2025-07-28 10:39:15 | DEBUG    | src.features.technical_indicators.indicators:_calculate_volume_analysis:779 - Gelişmiş hacim analizi hesaplandı
+2025-07-28 10:39:15 | DEBUG    | src.features.technical_indicators.indicators:_calculate_price_patterns:821 - Fiyat desenleri hesaplandı
+2025-07-28 10:39:15 | INFO     | src.features.technical_indicators.indicators:calculate_all_indicators:61 - Gelişmiş teknik göstergeler hesaplandı. Toplam 127 sütun
+2025-07-28 10:39:15 | INFO     | src.models.classical.xgboost_model:prepare_features:105 - Özellik hazırlama tamamlandı. 69 özellik, 1816 örnek
+2025-07-28 10:39:16 | ERROR    | src.models.classical.xgboost_model:train_xgboost_model:177 - XGBoost eğitim hatası: could not convert string to float: 'MACD_12_26_9'
+2025-07-28 10:39:16 | ERROR    | src.models.classical.xgboost_model:train_ensemble_model:284 - Ensemble eğitim hatası: could not convert string to float: 'MACD_12_26_9'
+2025-07-28 10:39:16 | ERROR    | src.models.classical.xgboost_model:train_deep_learning_model:349 - Derin öğrenme eğitim hatası: could not convert string to float: 'MACD_12_26_9'
+2025-07-28 10:39:16 | INFO     | src.api.main:train_model_background:444 - ✅ GARAN 30min model eğitimi tamamlandı
+2025-07-28 10:39:16 | INFO     | src.api.main:train_model:401 - 🚀 GARAN 30min model eğitimi başlatıldı
+2025-07-28 10:39:20 | INFO     | src.api.main:train_model_background:412 - Background training started for ISCTR 5min
+2025-07-28 10:39:20 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:113 - ISCTR.IS geçmiş veri toplanıyor (2025-07-05 - 2025-07-13)
+2025-07-28 10:39:24 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:127 - ISCTR.IS için 2381 satır geçmiş veri toplandı
+2025-07-28 10:39:25 | DEBUG    | src.features.technical_indicators.indicators:_calculate_moving_averages:109 - Gelişmiş hareketli ortalamalar hesaplandı
+2025-07-28 10:39:25 | DEBUG    | src.features.technical_indicators.indicators:_calculate_momentum_indicators:182 - Gelişmiş momentum göstergeleri hesaplandı
+2025-07-28 10:39:25 | DEBUG    | src.features.technical_indicators.indicators:_calculate_volatility_indicators:238 - Gelişmiş volatilite göstergeleri hesaplandı
+2025-07-28 10:39:25 | DEBUG    | src.features.technical_indicators.indicators:_calculate_volume_indicators:300 - Gelişmiş hacim göstergeleri hesaplandı
+2025-07-28 10:39:25 | ERROR    | src.features.technical_indicators.indicators:_calculate_trend_indicators:376 - Trend gösterge hesaplama hatası: Cannot set a DataFrame with multiple columns to the single column adx_14
+2025-07-28 10:39:25 | DEBUG    | src.features.technical_indicators.indicators:_calculate_price_changes:452 - Gelişmiş fiyat değişimleri hesaplandı
+2025-07-28 10:39:25 | DEBUG    | src.features.technical_indicators.indicators:_calculate_fibonacci_levels:490 - Fibonacci seviyeleri hesaplandı
+2025-07-28 10:39:26 | DEBUG    | src.features.technical_indicators.indicators:_calculate_support_resistance:515 - Destek/Direnç seviyeleri hesaplandı
+2025-07-28 10:39:28 | DEBUG    | src.features.technical_indicators.indicators:_calculate_elliott_wave_indicators:552 - Elliott Wave göstergeleri hesaplandı
+2025-07-28 10:39:28 | DEBUG    | src.features.technical_indicators.indicators:_calculate_advanced_momentum:619 - Gelişmiş momentum göstergeleri hesaplandı
+2025-07-28 10:39:29 | DEBUG    | src.features.technical_indicators.indicators:_calculate_market_structure:669 - Piyasa yapısı göstergeleri hesaplandı
+2025-07-28 10:39:29 | DEBUG    | src.features.technical_indicators.indicators:_calculate_volatility_analysis:757 - Gelişmiş volatilite analizi hesaplandı
+2025-07-28 10:39:29 | DEBUG    | src.features.technical_indicators.indicators:_calculate_volume_analysis:779 - Gelişmiş hacim analizi hesaplandı
+2025-07-28 10:39:29 | DEBUG    | src.features.technical_indicators.indicators:_calculate_price_patterns:821 - Fiyat desenleri hesaplandı
+2025-07-28 10:39:29 | INFO     | src.features.technical_indicators.indicators:calculate_all_indicators:61 - Gelişmiş teknik göstergeler hesaplandı. Toplam 127 sütun
+2025-07-28 10:39:29 | INFO     | src.models.classical.xgboost_model:prepare_features:105 - Özellik hazırlama tamamlandı. 69 özellik, 1985 örnek
+2025-07-28 10:39:29 | ERROR    | src.models.classical.xgboost_model:train_xgboost_model:177 - XGBoost eğitim hatası: could not convert string to float: 'MACD_12_26_9'
+2025-07-28 10:39:29 | ERROR    | src.models.classical.xgboost_model:train_ensemble_model:284 - Ensemble eğitim hatası: could not convert string to float: 'MACD_12_26_9'
+2025-07-28 10:39:29 | ERROR    | src.models.classical.xgboost_model:train_deep_learning_model:349 - Derin öğrenme eğitim hatası: could not convert string to float: 'MACD_12_26_9'
+2025-07-28 10:39:29 | INFO     | src.api.main:train_model_background:444 - ✅ ISCTR 5min model eğitimi tamamlandı
+2025-07-28 10:39:29 | INFO     | src.api.main:train_model:401 - 🚀 ISCTR 5min model eğitimi başlatıldı
+2025-07-28 10:39:33 | INFO     | src.api.main:train_model_background:412 - Background training started for ISCTR 15min
+2025-07-28 10:39:33 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:113 - ISCTR.IS geçmiş veri toplanıyor (2025-07-05 - 2025-07-13)
+2025-07-28 10:39:33 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:127 - ISCTR.IS için 2381 satır geçmiş veri toplandı
+2025-07-28 10:39:34 | DEBUG    | src.features.technical_indicators.indicators:_calculate_moving_averages:109 - Gelişmiş hareketli ortalamalar hesaplandı
+2025-07-28 10:39:34 | DEBUG    | src.features.technical_indicators.indicators:_calculate_momentum_indicators:182 - Gelişmiş momentum göstergeleri hesaplandı
+2025-07-28 10:39:34 | DEBUG    | src.features.technical_indicators.indicators:_calculate_volatility_indicators:238 - Gelişmiş volatilite göstergeleri hesaplandı
+2025-07-28 10:39:34 | DEBUG    | src.features.technical_indicators.indicators:_calculate_volume_indicators:300 - Gelişmiş hacim göstergeleri hesaplandı
+2025-07-28 10:39:34 | ERROR    | src.features.technical_indicators.indicators:_calculate_trend_indicators:376 - Trend gösterge hesaplama hatası: Cannot set a DataFrame with multiple columns to the single column adx_14
+2025-07-28 10:39:34 | DEBUG    | src.features.technical_indicators.indicators:_calculate_price_changes:452 - Gelişmiş fiyat değişimleri hesaplandı
+2025-07-28 10:39:34 | DEBUG    | src.features.technical_indicators.indicators:_calculate_fibonacci_levels:490 - Fibonacci seviyeleri hesaplandı
+2025-07-28 10:39:35 | DEBUG    | src.features.technical_indicators.indicators:_calculate_support_resistance:515 - Destek/Direnç seviyeleri hesaplandı
+2025-07-28 10:39:37 | DEBUG    | src.features.technical_indicators.indicators:_calculate_elliott_wave_indicators:552 - Elliott Wave göstergeleri hesaplandı
+2025-07-28 10:39:37 | DEBUG    | src.features.technical_indicators.indicators:_calculate_advanced_momentum:619 - Gelişmiş momentum göstergeleri hesaplandı
+2025-07-28 10:39:38 | DEBUG    | src.features.technical_indicators.indicators:_calculate_market_structure:669 - Piyasa yapısı göstergeleri hesaplandı
+2025-07-28 10:39:38 | DEBUG    | src.features.technical_indicators.indicators:_calculate_volatility_analysis:757 - Gelişmiş volatilite analizi hesaplandı
+2025-07-28 10:39:38 | DEBUG    | src.features.technical_indicators.indicators:_calculate_volume_analysis:779 - Gelişmiş hacim analizi hesaplandı
+2025-07-28 10:39:38 | DEBUG    | src.features.technical_indicators.indicators:_calculate_price_patterns:821 - Fiyat desenleri hesaplandı
+2025-07-28 10:39:38 | INFO     | src.features.technical_indicators.indicators:calculate_all_indicators:61 - Gelişmiş teknik göstergeler hesaplandı. Toplam 127 sütun
+2025-07-28 10:39:38 | INFO     | src.models.classical.xgboost_model:prepare_features:105 - Özellik hazırlama tamamlandı. 69 özellik, 1985 örnek
+2025-07-28 10:39:38 | ERROR    | src.models.classical.xgboost_model:train_xgboost_model:177 - XGBoost eğitim hatası: could not convert string to float: 'MACD_12_26_9'
+2025-07-28 10:39:38 | ERROR    | src.models.classical.xgboost_model:train_ensemble_model:284 - Ensemble eğitim hatası: could not convert string to float: 'MACD_12_26_9'
+2025-07-28 10:39:38 | ERROR    | src.models.classical.xgboost_model:train_deep_learning_model:349 - Derin öğrenme eğitim hatası: could not convert string to float: 'MACD_12_26_9'
+2025-07-28 10:39:38 | INFO     | src.api.main:train_model_background:444 - ✅ ISCTR 15min model eğitimi tamamlandı
+2025-07-28 10:39:38 | INFO     | src.api.main:train_model:401 - 🚀 ISCTR 15min model eğitimi başlatıldı
+2025-07-28 10:39:42 | INFO     | src.api.main:train_model_background:412 - Background training started for ISCTR 30min
+2025-07-28 10:39:42 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:113 - ISCTR.IS geçmiş veri toplanıyor (2025-07-05 - 2025-07-13)
+2025-07-28 10:39:42 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:127 - ISCTR.IS için 2381 satır geçmiş veri toplandı
+2025-07-28 10:39:43 | DEBUG    | src.features.technical_indicators.indicators:_calculate_moving_averages:109 - Gelişmiş hareketli ortalamalar hesaplandı
+2025-07-28 10:39:43 | DEBUG    | src.features.technical_indicators.indicators:_calculate_momentum_indicators:182 - Gelişmiş momentum göstergeleri hesaplandı
+2025-07-28 10:39:43 | DEBUG    | src.features.technical_indicators.indicators:_calculate_volatility_indicators:238 - Gelişmiş volatilite göstergeleri hesaplandı
+2025-07-28 10:39:43 | DEBUG    | src.features.technical_indicators.indicators:_calculate_volume_indicators:300 - Gelişmiş hacim göstergeleri hesaplandı
+2025-07-28 10:39:43 | ERROR    | src.features.technical_indicators.indicators:_calculate_trend_indicators:376 - Trend gösterge hesaplama hatası: Cannot set a DataFrame with multiple columns to the single column adx_14
+2025-07-28 10:39:43 | DEBUG    | src.features.technical_indicators.indicators:_calculate_price_changes:452 - Gelişmiş fiyat değişimleri hesaplandı
+2025-07-28 10:39:43 | DEBUG    | src.features.technical_indicators.indicators:_calculate_fibonacci_levels:490 - Fibonacci seviyeleri hesaplandı
+2025-07-28 10:39:44 | DEBUG    | src.features.technical_indicators.indicators:_calculate_support_resistance:515 - Destek/Direnç seviyeleri hesaplandı
+2025-07-28 10:39:45 | DEBUG    | src.features.technical_indicators.indicators:_calculate_elliott_wave_indicators:552 - Elliott Wave göstergeleri hesaplandı
+2025-07-28 10:39:45 | DEBUG    | src.features.technical_indicators.indicators:_calculate_advanced_momentum:619 - Gelişmiş momentum göstergeleri hesaplandı
+2025-07-28 10:39:46 | DEBUG    | src.features.technical_indicators.indicators:_calculate_market_structure:669 - Piyasa yapısı göstergeleri hesaplandı
+2025-07-28 10:39:46 | DEBUG    | src.features.technical_indicators.indicators:_calculate_volatility_analysis:757 - Gelişmiş volatilite analizi hesaplandı
+2025-07-28 10:39:47 | DEBUG    | src.features.technical_indicators.indicators:_calculate_volume_analysis:779 - Gelişmiş hacim analizi hesaplandı
+2025-07-28 10:39:47 | DEBUG    | src.features.technical_indicators.indicators:_calculate_price_patterns:821 - Fiyat desenleri hesaplandı
+2025-07-28 10:39:47 | INFO     | src.features.technical_indicators.indicators:calculate_all_indicators:61 - Gelişmiş teknik göstergeler hesaplandı. Toplam 127 sütun
+2025-07-28 10:39:47 | INFO     | src.models.classical.xgboost_model:prepare_features:105 - Özellik hazırlama tamamlandı. 69 özellik, 1985 örnek
+2025-07-28 10:39:47 | ERROR    | src.models.classical.xgboost_model:train_xgboost_model:177 - XGBoost eğitim hatası: could not convert string to float: 'MACD_12_26_9'
+2025-07-28 10:39:47 | ERROR    | src.models.classical.xgboost_model:train_ensemble_model:284 - Ensemble eğitim hatası: could not convert string to float: 'MACD_12_26_9'
+2025-07-28 10:39:47 | ERROR    | src.models.classical.xgboost_model:train_deep_learning_model:349 - Derin öğrenme eğitim hatası: could not convert string to float: 'MACD_12_26_9'
+2025-07-28 10:39:47 | INFO     | src.api.main:train_model_background:444 - ✅ ISCTR 30min model eğitimi tamamlandı
+2025-07-28 10:39:47 | INFO     | src.api.main:train_model:401 - 🚀 ISCTR 30min model eğitimi başlatıldı
+2025-07-28 10:39:51 | INFO     | src.api.main:train_model_background:412 - Background training started for THYAO 5min
+2025-07-28 10:39:51 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:113 - THYAO.IS geçmiş veri toplanıyor (2025-07-05 - 2025-07-13)
+2025-07-28 10:39:52 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:127 - THYAO.IS için 2381 satır geçmiş veri toplandı
+2025-07-28 10:39:53 | DEBUG    | src.features.technical_indicators.indicators:_calculate_moving_averages:109 - Gelişmiş hareketli ortalamalar hesaplandı
+2025-07-28 10:39:53 | DEBUG    | src.features.technical_indicators.indicators:_calculate_momentum_indicators:182 - Gelişmiş momentum göstergeleri hesaplandı
+2025-07-28 10:39:53 | DEBUG    | src.features.technical_indicators.indicators:_calculate_volatility_indicators:238 - Gelişmiş volatilite göstergeleri hesaplandı
+2025-07-28 10:39:53 | DEBUG    | src.features.technical_indicators.indicators:_calculate_volume_indicators:300 - Gelişmiş hacim göstergeleri hesaplandı
+2025-07-28 10:39:53 | ERROR    | src.features.technical_indicators.indicators:_calculate_trend_indicators:376 - Trend gösterge hesaplama hatası: Cannot set a DataFrame with multiple columns to the single column adx_14
+2025-07-28 10:39:53 | DEBUG    | src.features.technical_indicators.indicators:_calculate_price_changes:452 - Gelişmiş fiyat değişimleri hesaplandı
+2025-07-28 10:39:53 | DEBUG    | src.features.technical_indicators.indicators:_calculate_fibonacci_levels:490 - Fibonacci seviyeleri hesaplandı
+2025-07-28 10:39:54 | DEBUG    | src.features.technical_indicators.indicators:_calculate_support_resistance:515 - Destek/Direnç seviyeleri hesaplandı
+2025-07-28 10:39:55 | DEBUG    | src.features.technical_indicators.indicators:_calculate_elliott_wave_indicators:552 - Elliott Wave göstergeleri hesaplandı
+2025-07-28 10:39:55 | DEBUG    | src.features.technical_indicators.indicators:_calculate_advanced_momentum:619 - Gelişmiş momentum göstergeleri hesaplandı
+2025-07-28 10:39:56 | DEBUG    | src.features.technical_indicators.indicators:_calculate_market_structure:669 - Piyasa yapısı göstergeleri hesaplandı
+2025-07-28 10:39:56 | DEBUG    | src.features.technical_indicators.indicators:_calculate_volatility_analysis:757 - Gelişmiş volatilite analizi hesaplandı
+2025-07-28 10:39:56 | DEBUG    | src.features.technical_indicators.indicators:_calculate_volume_analysis:779 - Gelişmiş hacim analizi hesaplandı
+2025-07-28 10:39:56 | DEBUG    | src.features.technical_indicators.indicators:_calculate_price_patterns:821 - Fiyat desenleri hesaplandı
+2025-07-28 10:39:56 | INFO     | src.features.technical_indicators.indicators:calculate_all_indicators:61 - Gelişmiş teknik göstergeler hesaplandı. Toplam 127 sütun
+2025-07-28 10:39:57 | INFO     | src.models.classical.xgboost_model:prepare_features:105 - Özellik hazırlama tamamlandı. 69 özellik, 2019 örnek
+2025-07-28 10:39:57 | ERROR    | src.models.classical.xgboost_model:train_xgboost_model:177 - XGBoost eğitim hatası: could not convert string to float: 'MACD_12_26_9'
+2025-07-28 10:39:57 | ERROR    | src.models.classical.xgboost_model:train_ensemble_model:284 - Ensemble eğitim hatası: could not convert string to float: 'MACD_12_26_9'
+2025-07-28 10:39:57 | ERROR    | src.models.classical.xgboost_model:train_deep_learning_model:349 - Derin öğrenme eğitim hatası: could not convert string to float: 'MACD_12_26_9'
+2025-07-28 10:39:57 | INFO     | src.api.main:train_model_background:444 - ✅ THYAO 5min model eğitimi tamamlandı
+2025-07-28 10:39:57 | INFO     | src.api.main:train_model:401 - 🚀 THYAO 5min model eğitimi başlatıldı
+2025-07-28 10:40:01 | INFO     | src.api.main:train_model_background:412 - Background training started for THYAO 15min
+2025-07-28 10:40:01 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:113 - THYAO.IS geçmiş veri toplanıyor (2025-07-05 - 2025-07-13)
+2025-07-28 10:40:01 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:127 - THYAO.IS için 2381 satır geçmiş veri toplandı
+2025-07-28 10:40:01 | DEBUG    | src.features.technical_indicators.indicators:_calculate_moving_averages:109 - Gelişmiş hareketli ortalamalar hesaplandı
+2025-07-28 10:40:01 | DEBUG    | src.features.technical_indicators.indicators:_calculate_momentum_indicators:182 - Gelişmiş momentum göstergeleri hesaplandı
+2025-07-28 10:40:01 | DEBUG    | src.features.technical_indicators.indicators:_calculate_volatility_indicators:238 - Gelişmiş volatilite göstergeleri hesaplandı
+2025-07-28 10:40:01 | DEBUG    | src.features.technical_indicators.indicators:_calculate_volume_indicators:300 - Gelişmiş hacim göstergeleri hesaplandı
+2025-07-28 10:40:01 | ERROR    | src.features.technical_indicators.indicators:_calculate_trend_indicators:376 - Trend gösterge hesaplama hatası: Cannot set a DataFrame with multiple columns to the single column adx_14
+2025-07-28 10:40:01 | DEBUG    | src.features.technical_indicators.indicators:_calculate_price_changes:452 - Gelişmiş fiyat değişimleri hesaplandı
+2025-07-28 10:40:01 | DEBUG    | src.features.technical_indicators.indicators:_calculate_fibonacci_levels:490 - Fibonacci seviyeleri hesaplandı
+2025-07-28 10:40:02 | DEBUG    | src.features.technical_indicators.indicators:_calculate_support_resistance:515 - Destek/Direnç seviyeleri hesaplandı
+2025-07-28 10:40:04 | DEBUG    | src.features.technical_indicators.indicators:_calculate_elliott_wave_indicators:552 - Elliott Wave göstergeleri hesaplandı
+2025-07-28 10:40:04 | DEBUG    | src.features.technical_indicators.indicators:_calculate_advanced_momentum:619 - Gelişmiş momentum göstergeleri hesaplandı
+2025-07-28 10:40:05 | DEBUG    | src.features.technical_indicators.indicators:_calculate_market_structure:669 - Piyasa yapısı göstergeleri hesaplandı
+2025-07-28 10:40:05 | DEBUG    | src.features.technical_indicators.indicators:_calculate_volatility_analysis:757 - Gelişmiş volatilite analizi hesaplandı
+2025-07-28 10:40:05 | DEBUG    | src.features.technical_indicators.indicators:_calculate_volume_analysis:779 - Gelişmiş hacim analizi hesaplandı
+2025-07-28 10:40:05 | DEBUG    | src.features.technical_indicators.indicators:_calculate_price_patterns:821 - Fiyat desenleri hesaplandı
+2025-07-28 10:40:05 | INFO     | src.features.technical_indicators.indicators:calculate_all_indicators:61 - Gelişmiş teknik göstergeler hesaplandı. Toplam 127 sütun
+2025-07-28 10:40:05 | INFO     | src.models.classical.xgboost_model:prepare_features:105 - Özellik hazırlama tamamlandı. 69 özellik, 2019 örnek
+2025-07-28 10:40:05 | ERROR    | src.models.classical.xgboost_model:train_xgboost_model:177 - XGBoost eğitim hatası: could not convert string to float: 'MACD_12_26_9'
+2025-07-28 10:40:05 | ERROR    | src.models.classical.xgboost_model:train_ensemble_model:284 - Ensemble eğitim hatası: could not convert string to float: 'MACD_12_26_9'
+2025-07-28 10:40:05 | ERROR    | src.models.classical.xgboost_model:train_deep_learning_model:349 - Derin öğrenme eğitim hatası: could not convert string to float: 'MACD_12_26_9'
+2025-07-28 10:40:05 | INFO     | src.api.main:train_model_background:444 - ✅ THYAO 15min model eğitimi tamamlandı
+2025-07-28 10:40:05 | INFO     | src.api.main:train_model:401 - 🚀 THYAO 15min model eğitimi başlatıldı
+2025-07-28 10:40:09 | INFO     | src.api.main:train_model_background:412 - Background training started for THYAO 30min
+2025-07-28 10:40:09 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:113 - THYAO.IS geçmiş veri toplanıyor (2025-07-05 - 2025-07-13)
+2025-07-28 10:40:09 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:127 - THYAO.IS için 2381 satır geçmiş veri toplandı
+2025-07-28 10:40:10 | DEBUG    | src.features.technical_indicators.indicators:_calculate_moving_averages:109 - Gelişmiş hareketli ortalamalar hesaplandı
+2025-07-28 10:40:10 | DEBUG    | src.features.technical_indicators.indicators:_calculate_momentum_indicators:182 - Gelişmiş momentum göstergeleri hesaplandı
+2025-07-28 10:40:10 | DEBUG    | src.features.technical_indicators.indicators:_calculate_volatility_indicators:238 - Gelişmiş volatilite göstergeleri hesaplandı
+2025-07-28 10:40:10 | DEBUG    | src.features.technical_indicators.indicators:_calculate_volume_indicators:300 - Gelişmiş hacim göstergeleri hesaplandı
+2025-07-28 10:40:10 | ERROR    | src.features.technical_indicators.indicators:_calculate_trend_indicators:376 - Trend gösterge hesaplama hatası: Cannot set a DataFrame with multiple columns to the single column adx_14
+2025-07-28 10:40:10 | DEBUG    | src.features.technical_indicators.indicators:_calculate_price_changes:452 - Gelişmiş fiyat değişimleri hesaplandı
+2025-07-28 10:40:10 | DEBUG    | src.features.technical_indicators.indicators:_calculate_fibonacci_levels:490 - Fibonacci seviyeleri hesaplandı
+2025-07-28 10:40:11 | DEBUG    | src.features.technical_indicators.indicators:_calculate_support_resistance:515 - Destek/Direnç seviyeleri hesaplandı
+2025-07-28 10:40:12 | DEBUG    | src.features.technical_indicators.indicators:_calculate_elliott_wave_indicators:552 - Elliott Wave göstergeleri hesaplandı
+2025-07-28 10:40:13 | DEBUG    | src.features.technical_indicators.indicators:_calculate_advanced_momentum:619 - Gelişmiş momentum göstergeleri hesaplandı
+2025-07-28 10:40:14 | DEBUG    | src.features.technical_indicators.indicators:_calculate_market_structure:669 - Piyasa yapısı göstergeleri hesaplandı
+2025-07-28 10:40:14 | DEBUG    | src.features.technical_indicators.indicators:_calculate_volatility_analysis:757 - Gelişmiş volatilite analizi hesaplandı
+2025-07-28 10:40:14 | DEBUG    | src.features.technical_indicators.indicators:_calculate_volume_analysis:779 - Gelişmiş hacim analizi hesaplandı
+2025-07-28 10:40:14 | DEBUG    | src.features.technical_indicators.indicators:_calculate_price_patterns:821 - Fiyat desenleri hesaplandı
+2025-07-28 10:40:14 | INFO     | src.features.technical_indicators.indicators:calculate_all_indicators:61 - Gelişmiş teknik göstergeler hesaplandı. Toplam 127 sütun
+2025-07-28 10:40:14 | INFO     | src.models.classical.xgboost_model:prepare_features:105 - Özellik hazırlama tamamlandı. 69 özellik, 2019 örnek
+2025-07-28 10:40:14 | ERROR    | src.models.classical.xgboost_model:train_xgboost_model:177 - XGBoost eğitim hatası: could not convert string to float: 'MACD_12_26_9'
+2025-07-28 10:40:14 | ERROR    | src.models.classical.xgboost_model:train_ensemble_model:284 - Ensemble eğitim hatası: could not convert string to float: 'MACD_12_26_9'
+2025-07-28 10:40:14 | ERROR    | src.models.classical.xgboost_model:train_deep_learning_model:349 - Derin öğrenme eğitim hatası: could not convert string to float: 'MACD_12_26_9'
+2025-07-28 10:40:14 | INFO     | src.api.main:train_model_background:444 - ✅ THYAO 30min model eğitimi tamamlandı
+2025-07-28 10:40:14 | INFO     | src.api.main:train_model:401 - 🚀 THYAO 30min model eğitimi başlatıldı
+2025-07-28 10:40:18 | INFO     | src.api.main:train_model_background:412 - Background training started for ASELS 5min
+2025-07-28 10:40:18 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:113 - ASELS.IS geçmiş veri toplanıyor (2025-07-05 - 2025-07-13)
+2025-07-28 10:40:19 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:127 - ASELS.IS için 2380 satır geçmiş veri toplandı
+2025-07-28 10:40:20 | DEBUG    | src.features.technical_indicators.indicators:_calculate_moving_averages:109 - Gelişmiş hareketli ortalamalar hesaplandı
+2025-07-28 10:40:20 | DEBUG    | src.features.technical_indicators.indicators:_calculate_momentum_indicators:182 - Gelişmiş momentum göstergeleri hesaplandı
+2025-07-28 10:40:20 | DEBUG    | src.features.technical_indicators.indicators:_calculate_volatility_indicators:238 - Gelişmiş volatilite göstergeleri hesaplandı
+2025-07-28 10:40:20 | DEBUG    | src.features.technical_indicators.indicators:_calculate_volume_indicators:300 - Gelişmiş hacim göstergeleri hesaplandı
+2025-07-28 10:40:20 | ERROR    | src.features.technical_indicators.indicators:_calculate_trend_indicators:376 - Trend gösterge hesaplama hatası: Cannot set a DataFrame with multiple columns to the single column adx_14
+2025-07-28 10:40:20 | DEBUG    | src.features.technical_indicators.indicators:_calculate_price_changes:452 - Gelişmiş fiyat değişimleri hesaplandı
+2025-07-28 10:40:20 | DEBUG    | src.features.technical_indicators.indicators:_calculate_fibonacci_levels:490 - Fibonacci seviyeleri hesaplandı
+2025-07-28 10:40:21 | DEBUG    | src.features.technical_indicators.indicators:_calculate_support_resistance:515 - Destek/Direnç seviyeleri hesaplandı
+2025-07-28 10:40:22 | DEBUG    | src.features.technical_indicators.indicators:_calculate_elliott_wave_indicators:552 - Elliott Wave göstergeleri hesaplandı
+2025-07-28 10:40:22 | DEBUG    | src.features.technical_indicators.indicators:_calculate_advanced_momentum:619 - Gelişmiş momentum göstergeleri hesaplandı
+2025-07-28 10:40:24 | DEBUG    | src.features.technical_indicators.indicators:_calculate_market_structure:669 - Piyasa yapısı göstergeleri hesaplandı
+2025-07-28 10:40:24 | DEBUG    | src.features.technical_indicators.indicators:_calculate_volatility_analysis:757 - Gelişmiş volatilite analizi hesaplandı
+2025-07-28 10:40:24 | DEBUG    | src.features.technical_indicators.indicators:_calculate_volume_analysis:779 - Gelişmiş hacim analizi hesaplandı
+2025-07-28 10:40:24 | DEBUG    | src.features.technical_indicators.indicators:_calculate_price_patterns:821 - Fiyat desenleri hesaplandı
+2025-07-28 10:40:24 | INFO     | src.features.technical_indicators.indicators:calculate_all_indicators:61 - Gelişmiş teknik göstergeler hesaplandı. Toplam 127 sütun
+2025-07-28 10:40:24 | INFO     | src.models.classical.xgboost_model:prepare_features:105 - Özellik hazırlama tamamlandı. 69 özellik, 2026 örnek
+2025-07-28 10:40:24 | ERROR    | src.models.classical.xgboost_model:train_xgboost_model:177 - XGBoost eğitim hatası: could not convert string to float: 'MACD_12_26_9'
+2025-07-28 10:40:24 | ERROR    | src.models.classical.xgboost_model:train_ensemble_model:284 - Ensemble eğitim hatası: could not convert string to float: 'MACD_12_26_9'
+2025-07-28 10:40:24 | ERROR    | src.models.classical.xgboost_model:train_deep_learning_model:349 - Derin öğrenme eğitim hatası: could not convert string to float: 'MACD_12_26_9'
+2025-07-28 10:40:24 | INFO     | src.api.main:train_model_background:444 - ✅ ASELS 5min model eğitimi tamamlandı
+2025-07-28 10:40:24 | INFO     | src.api.main:train_model:401 - 🚀 ASELS 5min model eğitimi başlatıldı
+2025-07-28 10:40:28 | INFO     | src.api.main:train_model_background:412 - Background training started for ASELS 15min
+2025-07-28 10:40:28 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:113 - ASELS.IS geçmiş veri toplanıyor (2025-07-05 - 2025-07-13)
+2025-07-28 10:40:28 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:127 - ASELS.IS için 2380 satır geçmiş veri toplandı
+2025-07-28 10:40:29 | DEBUG    | src.features.technical_indicators.indicators:_calculate_moving_averages:109 - Gelişmiş hareketli ortalamalar hesaplandı
+2025-07-28 10:40:29 | DEBUG    | src.features.technical_indicators.indicators:_calculate_momentum_indicators:182 - Gelişmiş momentum göstergeleri hesaplandı
+2025-07-28 10:40:29 | DEBUG    | src.features.technical_indicators.indicators:_calculate_volatility_indicators:238 - Gelişmiş volatilite göstergeleri hesaplandı
+2025-07-28 10:40:29 | DEBUG    | src.features.technical_indicators.indicators:_calculate_volume_indicators:300 - Gelişmiş hacim göstergeleri hesaplandı
+2025-07-28 10:40:29 | ERROR    | src.features.technical_indicators.indicators:_calculate_trend_indicators:376 - Trend gösterge hesaplama hatası: Cannot set a DataFrame with multiple columns to the single column adx_14
+2025-07-28 10:40:29 | DEBUG    | src.features.technical_indicators.indicators:_calculate_price_changes:452 - Gelişmiş fiyat değişimleri hesaplandı
+2025-07-28 10:40:29 | DEBUG    | src.features.technical_indicators.indicators:_calculate_fibonacci_levels:490 - Fibonacci seviyeleri hesaplandı
+2025-07-28 10:40:30 | DEBUG    | src.features.technical_indicators.indicators:_calculate_support_resistance:515 - Destek/Direnç seviyeleri hesaplandı
+2025-07-28 10:40:31 | DEBUG    | src.features.technical_indicators.indicators:_calculate_elliott_wave_indicators:552 - Elliott Wave göstergeleri hesaplandı
+2025-07-28 10:40:31 | DEBUG    | src.features.technical_indicators.indicators:_calculate_advanced_momentum:619 - Gelişmiş momentum göstergeleri hesaplandı
+2025-07-28 10:40:33 | DEBUG    | src.features.technical_indicators.indicators:_calculate_market_structure:669 - Piyasa yapısı göstergeleri hesaplandı
+2025-07-28 10:40:33 | DEBUG    | src.features.technical_indicators.indicators:_calculate_volatility_analysis:757 - Gelişmiş volatilite analizi hesaplandı
+2025-07-28 10:40:33 | DEBUG    | src.features.technical_indicators.indicators:_calculate_volume_analysis:779 - Gelişmiş hacim analizi hesaplandı
+2025-07-28 10:40:33 | DEBUG    | src.features.technical_indicators.indicators:_calculate_price_patterns:821 - Fiyat desenleri hesaplandı
+2025-07-28 10:40:33 | INFO     | src.features.technical_indicators.indicators:calculate_all_indicators:61 - Gelişmiş teknik göstergeler hesaplandı. Toplam 127 sütun
+2025-07-28 10:40:33 | INFO     | src.models.classical.xgboost_model:prepare_features:105 - Özellik hazırlama tamamlandı. 69 özellik, 2026 örnek
+2025-07-28 10:40:33 | ERROR    | src.models.classical.xgboost_model:train_xgboost_model:177 - XGBoost eğitim hatası: could not convert string to float: 'MACD_12_26_9'
+2025-07-28 10:40:33 | ERROR    | src.models.classical.xgboost_model:train_ensemble_model:284 - Ensemble eğitim hatası: could not convert string to float: 'MACD_12_26_9'
+2025-07-28 10:40:33 | ERROR    | src.models.classical.xgboost_model:train_deep_learning_model:349 - Derin öğrenme eğitim hatası: could not convert string to float: 'MACD_12_26_9'
+2025-07-28 10:40:33 | INFO     | src.api.main:train_model_background:444 - ✅ ASELS 15min model eğitimi tamamlandı
+2025-07-28 10:40:33 | INFO     | src.api.main:train_model:401 - 🚀 ASELS 15min model eğitimi başlatıldı
+2025-07-28 10:40:37 | INFO     | src.api.main:train_model_background:412 - Background training started for ASELS 30min
+2025-07-28 10:40:37 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:113 - ASELS.IS geçmiş veri toplanıyor (2025-07-05 - 2025-07-13)
+2025-07-28 10:40:37 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:127 - ASELS.IS için 2380 satır geçmiş veri toplandı
+2025-07-28 10:40:38 | DEBUG    | src.features.technical_indicators.indicators:_calculate_moving_averages:109 - Gelişmiş hareketli ortalamalar hesaplandı
+2025-07-28 10:40:38 | DEBUG    | src.features.technical_indicators.indicators:_calculate_momentum_indicators:182 - Gelişmiş momentum göstergeleri hesaplandı
+2025-07-28 10:40:38 | DEBUG    | src.features.technical_indicators.indicators:_calculate_volatility_indicators:238 - Gelişmiş volatilite göstergeleri hesaplandı
+2025-07-28 10:40:38 | DEBUG    | src.features.technical_indicators.indicators:_calculate_volume_indicators:300 - Gelişmiş hacim göstergeleri hesaplandı
+2025-07-28 10:40:38 | ERROR    | src.features.technical_indicators.indicators:_calculate_trend_indicators:376 - Trend gösterge hesaplama hatası: Cannot set a DataFrame with multiple columns to the single column adx_14
+2025-07-28 10:40:38 | DEBUG    | src.features.technical_indicators.indicators:_calculate_price_changes:452 - Gelişmiş fiyat değişimleri hesaplandı
+2025-07-28 10:40:38 | DEBUG    | src.features.technical_indicators.indicators:_calculate_fibonacci_levels:490 - Fibonacci seviyeleri hesaplandı
+2025-07-28 10:40:39 | DEBUG    | src.features.technical_indicators.indicators:_calculate_support_resistance:515 - Destek/Direnç seviyeleri hesaplandı
+2025-07-28 10:40:40 | DEBUG    | src.features.technical_indicators.indicators:_calculate_elliott_wave_indicators:552 - Elliott Wave göstergeleri hesaplandı
+2025-07-28 10:40:40 | DEBUG    | src.features.technical_indicators.indicators:_calculate_advanced_momentum:619 - Gelişmiş momentum göstergeleri hesaplandı
+2025-07-28 10:40:42 | DEBUG    | src.features.technical_indicators.indicators:_calculate_market_structure:669 - Piyasa yapısı göstergeleri hesaplandı
+2025-07-28 10:40:42 | DEBUG    | src.features.technical_indicators.indicators:_calculate_volatility_analysis:757 - Gelişmiş volatilite analizi hesaplandı
+2025-07-28 10:40:42 | DEBUG    | src.features.technical_indicators.indicators:_calculate_volume_analysis:779 - Gelişmiş hacim analizi hesaplandı
+2025-07-28 10:40:42 | DEBUG    | src.features.technical_indicators.indicators:_calculate_price_patterns:821 - Fiyat desenleri hesaplandı
+2025-07-28 10:40:42 | INFO     | src.features.technical_indicators.indicators:calculate_all_indicators:61 - Gelişmiş teknik göstergeler hesaplandı. Toplam 127 sütun
+2025-07-28 10:40:42 | INFO     | src.models.classical.xgboost_model:prepare_features:105 - Özellik hazırlama tamamlandı. 69 özellik, 2026 örnek
+2025-07-28 10:40:42 | ERROR    | src.models.classical.xgboost_model:train_xgboost_model:177 - XGBoost eğitim hatası: could not convert string to float: 'MACD_12_26_9'
+2025-07-28 10:40:42 | ERROR    | src.models.classical.xgboost_model:train_ensemble_model:284 - Ensemble eğitim hatası: could not convert string to float: 'MACD_12_26_9'
+2025-07-28 10:40:42 | ERROR    | src.models.classical.xgboost_model:train_deep_learning_model:349 - Derin öğrenme eğitim hatası: could not convert string to float: 'MACD_12_26_9'
+2025-07-28 10:40:42 | INFO     | src.api.main:train_model_background:444 - ✅ ASELS 30min model eğitimi tamamlandı
+2025-07-28 10:40:42 | INFO     | src.api.main:train_model:401 - 🚀 ASELS 30min model eğitimi başlatıldı
+2025-07-28 10:40:46 | INFO     | src.api.main:train_model_background:412 - Background training started for KCHOL 5min
+2025-07-28 10:40:46 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:113 - KCHOL.IS geçmiş veri toplanıyor (2025-07-05 - 2025-07-13)
+2025-07-28 10:40:50 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:127 - KCHOL.IS için 2381 satır geçmiş veri toplandı
+2025-07-28 10:40:51 | DEBUG    | src.features.technical_indicators.indicators:_calculate_moving_averages:109 - Gelişmiş hareketli ortalamalar hesaplandı
+2025-07-28 10:40:51 | DEBUG    | src.features.technical_indicators.indicators:_calculate_momentum_indicators:182 - Gelişmiş momentum göstergeleri hesaplandı
+2025-07-28 10:40:51 | DEBUG    | src.features.technical_indicators.indicators:_calculate_volatility_indicators:238 - Gelişmiş volatilite göstergeleri hesaplandı
+2025-07-28 10:40:51 | DEBUG    | src.features.technical_indicators.indicators:_calculate_volume_indicators:300 - Gelişmiş hacim göstergeleri hesaplandı
+2025-07-28 10:40:51 | ERROR    | src.features.technical_indicators.indicators:_calculate_trend_indicators:376 - Trend gösterge hesaplama hatası: Cannot set a DataFrame with multiple columns to the single column adx_14
+2025-07-28 10:40:51 | DEBUG    | src.features.technical_indicators.indicators:_calculate_price_changes:452 - Gelişmiş fiyat değişimleri hesaplandı
+2025-07-28 10:40:51 | DEBUG    | src.features.technical_indicators.indicators:_calculate_fibonacci_levels:490 - Fibonacci seviyeleri hesaplandı
+2025-07-28 10:40:52 | DEBUG    | src.features.technical_indicators.indicators:_calculate_support_resistance:515 - Destek/Direnç seviyeleri hesaplandı
+2025-07-28 10:40:53 | DEBUG    | src.features.technical_indicators.indicators:_calculate_elliott_wave_indicators:552 - Elliott Wave göstergeleri hesaplandı
+2025-07-28 10:40:53 | DEBUG    | src.features.technical_indicators.indicators:_calculate_advanced_momentum:619 - Gelişmiş momentum göstergeleri hesaplandı
+2025-07-28 10:40:54 | DEBUG    | src.features.technical_indicators.indicators:_calculate_market_structure:669 - Piyasa yapısı göstergeleri hesaplandı
+2025-07-28 10:40:54 | DEBUG    | src.features.technical_indicators.indicators:_calculate_volatility_analysis:757 - Gelişmiş volatilite analizi hesaplandı
+2025-07-28 10:40:54 | DEBUG    | src.features.technical_indicators.indicators:_calculate_volume_analysis:779 - Gelişmiş hacim analizi hesaplandı
+2025-07-28 10:40:55 | DEBUG    | src.features.technical_indicators.indicators:_calculate_price_patterns:821 - Fiyat desenleri hesaplandı
+2025-07-28 10:40:55 | INFO     | src.features.technical_indicators.indicators:calculate_all_indicators:61 - Gelişmiş teknik göstergeler hesaplandı. Toplam 127 sütun
+2025-07-28 10:40:55 | INFO     | src.models.classical.xgboost_model:prepare_features:105 - Özellik hazırlama tamamlandı. 69 özellik, 2021 örnek
+2025-07-28 10:40:55 | ERROR    | src.models.classical.xgboost_model:train_xgboost_model:177 - XGBoost eğitim hatası: could not convert string to float: 'MACD_12_26_9'
+2025-07-28 10:40:55 | ERROR    | src.models.classical.xgboost_model:train_ensemble_model:284 - Ensemble eğitim hatası: could not convert string to float: 'MACD_12_26_9'
+2025-07-28 10:40:55 | ERROR    | src.models.classical.xgboost_model:train_deep_learning_model:349 - Derin öğrenme eğitim hatası: could not convert string to float: 'MACD_12_26_9'
+2025-07-28 10:40:55 | INFO     | src.api.main:train_model_background:444 - ✅ KCHOL 5min model eğitimi tamamlandı
+2025-07-28 10:40:55 | INFO     | src.api.main:train_model:401 - 🚀 KCHOL 5min model eğitimi başlatıldı
+2025-07-28 10:40:59 | INFO     | src.api.main:train_model_background:412 - Background training started for KCHOL 15min
+2025-07-28 10:40:59 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:113 - KCHOL.IS geçmiş veri toplanıyor (2025-07-05 - 2025-07-13)
+2025-07-28 10:40:59 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:127 - KCHOL.IS için 2381 satır geçmiş veri toplandı
+2025-07-28 10:40:59 | DEBUG    | src.features.technical_indicators.indicators:_calculate_moving_averages:109 - Gelişmiş hareketli ortalamalar hesaplandı
+2025-07-28 10:40:59 | DEBUG    | src.features.technical_indicators.indicators:_calculate_momentum_indicators:182 - Gelişmiş momentum göstergeleri hesaplandı
+2025-07-28 10:40:59 | DEBUG    | src.features.technical_indicators.indicators:_calculate_volatility_indicators:238 - Gelişmiş volatilite göstergeleri hesaplandı
+2025-07-28 10:40:59 | DEBUG    | src.features.technical_indicators.indicators:_calculate_volume_indicators:300 - Gelişmiş hacim göstergeleri hesaplandı
+2025-07-28 10:40:59 | ERROR    | src.features.technical_indicators.indicators:_calculate_trend_indicators:376 - Trend gösterge hesaplama hatası: Cannot set a DataFrame with multiple columns to the single column adx_14
+2025-07-28 10:40:59 | DEBUG    | src.features.technical_indicators.indicators:_calculate_price_changes:452 - Gelişmiş fiyat değişimleri hesaplandı
+2025-07-28 10:40:59 | DEBUG    | src.features.technical_indicators.indicators:_calculate_fibonacci_levels:490 - Fibonacci seviyeleri hesaplandı
+2025-07-28 10:41:01 | DEBUG    | src.features.technical_indicators.indicators:_calculate_support_resistance:515 - Destek/Direnç seviyeleri hesaplandı
+2025-07-28 10:41:02 | DEBUG    | src.features.technical_indicators.indicators:_calculate_elliott_wave_indicators:552 - Elliott Wave göstergeleri hesaplandı
+2025-07-28 10:41:02 | DEBUG    | src.features.technical_indicators.indicators:_calculate_advanced_momentum:619 - Gelişmiş momentum göstergeleri hesaplandı
+2025-07-28 10:41:03 | DEBUG    | src.features.technical_indicators.indicators:_calculate_market_structure:669 - Piyasa yapısı göstergeleri hesaplandı
+2025-07-28 10:41:03 | DEBUG    | src.features.technical_indicators.indicators:_calculate_volatility_analysis:757 - Gelişmiş volatilite analizi hesaplandı
+2025-07-28 10:41:03 | DEBUG    | src.features.technical_indicators.indicators:_calculate_volume_analysis:779 - Gelişmiş hacim analizi hesaplandı
+2025-07-28 10:41:03 | DEBUG    | src.features.technical_indicators.indicators:_calculate_price_patterns:821 - Fiyat desenleri hesaplandı
+2025-07-28 10:41:03 | INFO     | src.features.technical_indicators.indicators:calculate_all_indicators:61 - Gelişmiş teknik göstergeler hesaplandı. Toplam 127 sütun
+2025-07-28 10:41:03 | INFO     | src.models.classical.xgboost_model:prepare_features:105 - Özellik hazırlama tamamlandı. 69 özellik, 2021 örnek
+2025-07-28 10:41:03 | ERROR    | src.models.classical.xgboost_model:train_xgboost_model:177 - XGBoost eğitim hatası: could not convert string to float: 'MACD_12_26_9'
+2025-07-28 10:41:03 | ERROR    | src.models.classical.xgboost_model:train_ensemble_model:284 - Ensemble eğitim hatası: could not convert string to float: 'MACD_12_26_9'
+2025-07-28 10:41:03 | ERROR    | src.models.classical.xgboost_model:train_deep_learning_model:349 - Derin öğrenme eğitim hatası: could not convert string to float: 'MACD_12_26_9'
+2025-07-28 10:41:03 | INFO     | src.api.main:train_model_background:444 - ✅ KCHOL 15min model eğitimi tamamlandı
+2025-07-28 10:41:03 | INFO     | src.api.main:train_model:401 - 🚀 KCHOL 15min model eğitimi başlatıldı
+2025-07-28 10:41:07 | INFO     | src.api.main:train_model_background:412 - Background training started for KCHOL 30min
+2025-07-28 10:41:07 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:113 - KCHOL.IS geçmiş veri toplanıyor (2025-07-05 - 2025-07-13)
+2025-07-28 10:41:07 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:127 - KCHOL.IS için 2381 satır geçmiş veri toplandı
+2025-07-28 10:41:08 | DEBUG    | src.features.technical_indicators.indicators:_calculate_moving_averages:109 - Gelişmiş hareketli ortalamalar hesaplandı
+2025-07-28 10:41:08 | DEBUG    | src.features.technical_indicators.indicators:_calculate_momentum_indicators:182 - Gelişmiş momentum göstergeleri hesaplandı
+2025-07-28 10:41:08 | DEBUG    | src.features.technical_indicators.indicators:_calculate_volatility_indicators:238 - Gelişmiş volatilite göstergeleri hesaplandı
+2025-07-28 10:41:08 | DEBUG    | src.features.technical_indicators.indicators:_calculate_volume_indicators:300 - Gelişmiş hacim göstergeleri hesaplandı
+2025-07-28 10:41:08 | ERROR    | src.features.technical_indicators.indicators:_calculate_trend_indicators:376 - Trend gösterge hesaplama hatası: Cannot set a DataFrame with multiple columns to the single column adx_14
+2025-07-28 10:41:08 | DEBUG    | src.features.technical_indicators.indicators:_calculate_price_changes:452 - Gelişmiş fiyat değişimleri hesaplandı
+2025-07-28 10:41:08 | DEBUG    | src.features.technical_indicators.indicators:_calculate_fibonacci_levels:490 - Fibonacci seviyeleri hesaplandı
+2025-07-28 10:41:09 | DEBUG    | src.features.technical_indicators.indicators:_calculate_support_resistance:515 - Destek/Direnç seviyeleri hesaplandı
+2025-07-28 10:41:11 | DEBUG    | src.features.technical_indicators.indicators:_calculate_elliott_wave_indicators:552 - Elliott Wave göstergeleri hesaplandı
+2025-07-28 10:41:11 | DEBUG    | src.features.technical_indicators.indicators:_calculate_advanced_momentum:619 - Gelişmiş momentum göstergeleri hesaplandı
+2025-07-28 10:41:12 | DEBUG    | src.features.technical_indicators.indicators:_calculate_market_structure:669 - Piyasa yapısı göstergeleri hesaplandı
+2025-07-28 10:41:12 | DEBUG    | src.features.technical_indicators.indicators:_calculate_volatility_analysis:757 - Gelişmiş volatilite analizi hesaplandı
+2025-07-28 10:41:12 | DEBUG    | src.features.technical_indicators.indicators:_calculate_volume_analysis:779 - Gelişmiş hacim analizi hesaplandı
+2025-07-28 10:41:12 | DEBUG    | src.features.technical_indicators.indicators:_calculate_price_patterns:821 - Fiyat desenleri hesaplandı
+2025-07-28 10:41:12 | INFO     | src.features.technical_indicators.indicators:calculate_all_indicators:61 - Gelişmiş teknik göstergeler hesaplandı. Toplam 127 sütun
+2025-07-28 10:41:12 | INFO     | src.models.classical.xgboost_model:prepare_features:105 - Özellik hazırlama tamamlandı. 69 özellik, 2021 örnek
+2025-07-28 10:41:12 | ERROR    | src.models.classical.xgboost_model:train_xgboost_model:177 - XGBoost eğitim hatası: could not convert string to float: 'MACD_12_26_9'
+2025-07-28 10:41:12 | ERROR    | src.models.classical.xgboost_model:train_ensemble_model:284 - Ensemble eğitim hatası: could not convert string to float: 'MACD_12_26_9'
+2025-07-28 10:41:12 | ERROR    | src.models.classical.xgboost_model:train_deep_learning_model:349 - Derin öğrenme eğitim hatası: could not convert string to float: 'MACD_12_26_9'
+2025-07-28 10:41:12 | INFO     | src.api.main:train_model_background:444 - ✅ KCHOL 30min model eğitimi tamamlandı
+2025-07-28 10:41:12 | INFO     | src.api.main:train_model:401 - 🚀 KCHOL 30min model eğitimi başlatıldı
+2025-07-28 10:41:16 | INFO     | src.api.main:train_model_background:412 - Background training started for SAHOL 5min
+2025-07-28 10:41:16 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:113 - SAHOL.IS geçmiş veri toplanıyor (2025-07-05 - 2025-07-13)
+2025-07-28 10:41:17 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:127 - SAHOL.IS için 2380 satır geçmiş veri toplandı
+2025-07-28 10:41:18 | DEBUG    | src.features.technical_indicators.indicators:_calculate_moving_averages:109 - Gelişmiş hareketli ortalamalar hesaplandı
+2025-07-28 10:41:18 | DEBUG    | src.features.technical_indicators.indicators:_calculate_momentum_indicators:182 - Gelişmiş momentum göstergeleri hesaplandı
+2025-07-28 10:41:18 | DEBUG    | src.features.technical_indicators.indicators:_calculate_volatility_indicators:238 - Gelişmiş volatilite göstergeleri hesaplandı
+2025-07-28 10:41:18 | DEBUG    | src.features.technical_indicators.indicators:_calculate_volume_indicators:300 - Gelişmiş hacim göstergeleri hesaplandı
+2025-07-28 10:41:18 | ERROR    | src.features.technical_indicators.indicators:_calculate_trend_indicators:376 - Trend gösterge hesaplama hatası: Cannot set a DataFrame with multiple columns to the single column adx_14
+2025-07-28 10:41:18 | DEBUG    | src.features.technical_indicators.indicators:_calculate_price_changes:452 - Gelişmiş fiyat değişimleri hesaplandı
+2025-07-28 10:41:18 | DEBUG    | src.features.technical_indicators.indicators:_calculate_fibonacci_levels:490 - Fibonacci seviyeleri hesaplandı
+2025-07-28 10:41:20 | DEBUG    | src.features.technical_indicators.indicators:_calculate_support_resistance:515 - Destek/Direnç seviyeleri hesaplandı
+2025-07-28 10:41:21 | DEBUG    | src.features.technical_indicators.indicators:_calculate_elliott_wave_indicators:552 - Elliott Wave göstergeleri hesaplandı
+2025-07-28 10:41:21 | DEBUG    | src.features.technical_indicators.indicators:_calculate_advanced_momentum:619 - Gelişmiş momentum göstergeleri hesaplandı
+2025-07-28 10:41:22 | DEBUG    | src.features.technical_indicators.indicators:_calculate_market_structure:669 - Piyasa yapısı göstergeleri hesaplandı
+2025-07-28 10:41:22 | DEBUG    | src.features.technical_indicators.indicators:_calculate_volatility_analysis:757 - Gelişmiş volatilite analizi hesaplandı
+2025-07-28 10:41:22 | DEBUG    | src.features.technical_indicators.indicators:_calculate_volume_analysis:779 - Gelişmiş hacim analizi hesaplandı
+2025-07-28 10:41:22 | DEBUG    | src.features.technical_indicators.indicators:_calculate_price_patterns:821 - Fiyat desenleri hesaplandı
+2025-07-28 10:41:22 | INFO     | src.features.technical_indicators.indicators:calculate_all_indicators:61 - Gelişmiş teknik göstergeler hesaplandı. Toplam 127 sütun
+2025-07-28 10:41:22 | INFO     | src.models.classical.xgboost_model:prepare_features:105 - Özellik hazırlama tamamlandı. 69 özellik, 1908 örnek
+2025-07-28 10:41:22 | ERROR    | src.models.classical.xgboost_model:train_xgboost_model:177 - XGBoost eğitim hatası: could not convert string to float: 'MACD_12_26_9'
+2025-07-28 10:41:23 | ERROR    | src.models.classical.xgboost_model:train_ensemble_model:284 - Ensemble eğitim hatası: could not convert string to float: 'MACD_12_26_9'
+2025-07-28 10:41:23 | ERROR    | src.models.classical.xgboost_model:train_deep_learning_model:349 - Derin öğrenme eğitim hatası: could not convert string to float: 'MACD_12_26_9'
+2025-07-28 10:41:23 | INFO     | src.api.main:train_model_background:444 - ✅ SAHOL 5min model eğitimi tamamlandı
+2025-07-28 10:41:23 | INFO     | src.api.main:train_model:401 - 🚀 SAHOL 5min model eğitimi başlatıldı
+2025-07-28 10:41:27 | INFO     | src.api.main:train_model_background:412 - Background training started for SAHOL 15min
+2025-07-28 10:41:27 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:113 - SAHOL.IS geçmiş veri toplanıyor (2025-07-05 - 2025-07-13)
+2025-07-28 10:41:27 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:127 - SAHOL.IS için 2380 satır geçmiş veri toplandı
+2025-07-28 10:41:27 | DEBUG    | src.features.technical_indicators.indicators:_calculate_moving_averages:109 - Gelişmiş hareketli ortalamalar hesaplandı
+2025-07-28 10:41:27 | DEBUG    | src.features.technical_indicators.indicators:_calculate_momentum_indicators:182 - Gelişmiş momentum göstergeleri hesaplandı
+2025-07-28 10:41:27 | DEBUG    | src.features.technical_indicators.indicators:_calculate_volatility_indicators:238 - Gelişmiş volatilite göstergeleri hesaplandı
+2025-07-28 10:41:27 | DEBUG    | src.features.technical_indicators.indicators:_calculate_volume_indicators:300 - Gelişmiş hacim göstergeleri hesaplandı
+2025-07-28 10:41:27 | ERROR    | src.features.technical_indicators.indicators:_calculate_trend_indicators:376 - Trend gösterge hesaplama hatası: Cannot set a DataFrame with multiple columns to the single column adx_14
+2025-07-28 10:41:27 | DEBUG    | src.features.technical_indicators.indicators:_calculate_price_changes:452 - Gelişmiş fiyat değişimleri hesaplandı
+2025-07-28 10:41:27 | DEBUG    | src.features.technical_indicators.indicators:_calculate_fibonacci_levels:490 - Fibonacci seviyeleri hesaplandı
+2025-07-28 10:41:29 | DEBUG    | src.features.technical_indicators.indicators:_calculate_support_resistance:515 - Destek/Direnç seviyeleri hesaplandı
+2025-07-28 10:41:30 | DEBUG    | src.features.technical_indicators.indicators:_calculate_elliott_wave_indicators:552 - Elliott Wave göstergeleri hesaplandı
+2025-07-28 10:41:30 | DEBUG    | src.features.technical_indicators.indicators:_calculate_advanced_momentum:619 - Gelişmiş momentum göstergeleri hesaplandı
+2025-07-28 10:41:31 | DEBUG    | src.features.technical_indicators.indicators:_calculate_market_structure:669 - Piyasa yapısı göstergeleri hesaplandı
+2025-07-28 10:41:31 | DEBUG    | src.features.technical_indicators.indicators:_calculate_volatility_analysis:757 - Gelişmiş volatilite analizi hesaplandı
+2025-07-28 10:41:31 | DEBUG    | src.features.technical_indicators.indicators:_calculate_volume_analysis:779 - Gelişmiş hacim analizi hesaplandı
+2025-07-28 10:41:31 | DEBUG    | src.features.technical_indicators.indicators:_calculate_price_patterns:821 - Fiyat desenleri hesaplandı
+2025-07-28 10:41:31 | INFO     | src.features.technical_indicators.indicators:calculate_all_indicators:61 - Gelişmiş teknik göstergeler hesaplandı. Toplam 127 sütun
+2025-07-28 10:41:31 | INFO     | src.models.classical.xgboost_model:prepare_features:105 - Özellik hazırlama tamamlandı. 69 özellik, 1908 örnek
+2025-07-28 10:41:31 | ERROR    | src.models.classical.xgboost_model:train_xgboost_model:177 - XGBoost eğitim hatası: could not convert string to float: 'MACD_12_26_9'
+2025-07-28 10:41:31 | ERROR    | src.models.classical.xgboost_model:train_ensemble_model:284 - Ensemble eğitim hatası: could not convert string to float: 'MACD_12_26_9'
+2025-07-28 10:41:32 | ERROR    | src.models.classical.xgboost_model:train_deep_learning_model:349 - Derin öğrenme eğitim hatası: could not convert string to float: 'MACD_12_26_9'
+2025-07-28 10:41:32 | INFO     | src.api.main:train_model_background:444 - ✅ SAHOL 15min model eğitimi tamamlandı
+2025-07-28 10:41:32 | INFO     | src.api.main:train_model:401 - 🚀 SAHOL 15min model eğitimi başlatıldı
+2025-07-28 10:45:30 | INFO     | __main__:<module>:52 - Piyasa Tahmin Sistemi başlatılıyor...
+2025-07-28 10:45:30 | INFO     | __main__:<module>:53 - Desteklenen hisse senetleri: 52
+2025-07-28 10:45:30 | INFO     | __main__:<module>:54 - Tahmin aralıkları: ['5min', '15min', '30min']
+2025-07-28 10:45:30 | INFO     | __main__:<module>:55 - API sunucusu başlatılıyor: http://0.0.0.0:8000
+2025-07-28 10:45:34 | INFO     | src.data.collectors.yahoo_finance_collector:_setup_session:25 - Yahoo Finance session kuruldu
+2025-07-28 10:45:34 | INFO     | src.api.main:startup_event:117 - 🚀 Piyasa Tahmin Sistemi API başlatılıyor...
+2025-07-28 10:45:34 | ERROR    | src.models.classical.xgboost_model:load_models:465 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/AKBNK_5min_xgboost_model.pkl'
+2025-07-28 10:45:34 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: AKBNK_5min
+2025-07-28 10:45:34 | ERROR    | src.models.classical.xgboost_model:load_models:465 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/AKBNK_15min_xgboost_model.pkl'
+2025-07-28 10:45:34 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: AKBNK_15min
+2025-07-28 10:45:34 | ERROR    | src.models.classical.xgboost_model:load_models:465 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/AKBNK_30min_xgboost_model.pkl'
+2025-07-28 10:45:34 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: AKBNK_30min
+2025-07-28 10:45:34 | ERROR    | src.models.classical.xgboost_model:load_models:465 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/GARAN_5min_xgboost_model.pkl'
+2025-07-28 10:45:34 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: GARAN_5min
+2025-07-28 10:45:34 | ERROR    | src.models.classical.xgboost_model:load_models:465 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/GARAN_15min_xgboost_model.pkl'
+2025-07-28 10:45:34 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: GARAN_15min
+2025-07-28 10:45:34 | ERROR    | src.models.classical.xgboost_model:load_models:465 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/GARAN_30min_xgboost_model.pkl'
+2025-07-28 10:45:34 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: GARAN_30min
+2025-07-28 10:45:34 | ERROR    | src.models.classical.xgboost_model:load_models:465 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/ISCTR_5min_xgboost_model.pkl'
+2025-07-28 10:45:34 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: ISCTR_5min
+2025-07-28 10:45:34 | ERROR    | src.models.classical.xgboost_model:load_models:465 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/ISCTR_15min_xgboost_model.pkl'
+2025-07-28 10:45:34 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: ISCTR_15min
+2025-07-28 10:45:34 | ERROR    | src.models.classical.xgboost_model:load_models:465 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/ISCTR_30min_xgboost_model.pkl'
+2025-07-28 10:45:34 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: ISCTR_30min
+2025-07-28 10:45:34 | ERROR    | src.models.classical.xgboost_model:load_models:465 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/THYAO_5min_xgboost_model.pkl'
+2025-07-28 10:45:34 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: THYAO_5min
+2025-07-28 10:45:34 | ERROR    | src.models.classical.xgboost_model:load_models:465 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/THYAO_15min_xgboost_model.pkl'
+2025-07-28 10:45:34 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: THYAO_15min
+2025-07-28 10:45:34 | ERROR    | src.models.classical.xgboost_model:load_models:465 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/THYAO_30min_xgboost_model.pkl'
+2025-07-28 10:45:34 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: THYAO_30min
+2025-07-28 10:45:34 | ERROR    | src.models.classical.xgboost_model:load_models:465 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/ASELS_5min_xgboost_model.pkl'
+2025-07-28 10:45:34 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: ASELS_5min
+2025-07-28 10:45:34 | ERROR    | src.models.classical.xgboost_model:load_models:465 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/ASELS_15min_xgboost_model.pkl'
+2025-07-28 10:45:34 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: ASELS_15min
+2025-07-28 10:45:34 | ERROR    | src.models.classical.xgboost_model:load_models:465 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/ASELS_30min_xgboost_model.pkl'
+2025-07-28 10:45:34 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: ASELS_30min
+2025-07-28 10:45:34 | ERROR    | src.models.classical.xgboost_model:load_models:465 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/KCHOL_5min_xgboost_model.pkl'
+2025-07-28 10:45:34 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: KCHOL_5min
+2025-07-28 10:45:34 | ERROR    | src.models.classical.xgboost_model:load_models:465 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/KCHOL_15min_xgboost_model.pkl'
+2025-07-28 10:45:34 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: KCHOL_15min
+2025-07-28 10:45:34 | ERROR    | src.models.classical.xgboost_model:load_models:465 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/KCHOL_30min_xgboost_model.pkl'
+2025-07-28 10:45:34 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: KCHOL_30min
+2025-07-28 10:45:34 | ERROR    | src.models.classical.xgboost_model:load_models:465 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/SAHOL_5min_xgboost_model.pkl'
+2025-07-28 10:45:34 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: SAHOL_5min
+2025-07-28 10:45:34 | ERROR    | src.models.classical.xgboost_model:load_models:465 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/SAHOL_15min_xgboost_model.pkl'
+2025-07-28 10:45:34 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: SAHOL_15min
+2025-07-28 10:45:34 | ERROR    | src.models.classical.xgboost_model:load_models:465 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/SAHOL_30min_xgboost_model.pkl'
+2025-07-28 10:45:34 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: SAHOL_30min
+2025-07-28 10:45:34 | ERROR    | src.models.classical.xgboost_model:load_models:465 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/EREGL_5min_xgboost_model.pkl'
+2025-07-28 10:45:34 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: EREGL_5min
+2025-07-28 10:45:34 | ERROR    | src.models.classical.xgboost_model:load_models:465 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/EREGL_15min_xgboost_model.pkl'
+2025-07-28 10:45:34 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: EREGL_15min
+2025-07-28 10:45:34 | ERROR    | src.models.classical.xgboost_model:load_models:465 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/EREGL_30min_xgboost_model.pkl'
+2025-07-28 10:45:34 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: EREGL_30min
+2025-07-28 10:45:34 | ERROR    | src.models.classical.xgboost_model:load_models:465 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/TUPRS_5min_xgboost_model.pkl'
+2025-07-28 10:45:34 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: TUPRS_5min
+2025-07-28 10:45:34 | ERROR    | src.models.classical.xgboost_model:load_models:465 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/TUPRS_15min_xgboost_model.pkl'
+2025-07-28 10:45:34 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: TUPRS_15min
+2025-07-28 10:45:34 | ERROR    | src.models.classical.xgboost_model:load_models:465 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/TUPRS_30min_xgboost_model.pkl'
+2025-07-28 10:45:34 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: TUPRS_30min
+2025-07-28 10:45:34 | ERROR    | src.models.classical.xgboost_model:load_models:465 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/SISE_5min_xgboost_model.pkl'
+2025-07-28 10:45:34 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: SISE_5min
+2025-07-28 10:45:34 | ERROR    | src.models.classical.xgboost_model:load_models:465 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/SISE_15min_xgboost_model.pkl'
+2025-07-28 10:45:34 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: SISE_15min
+2025-07-28 10:45:34 | ERROR    | src.models.classical.xgboost_model:load_models:465 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/SISE_30min_xgboost_model.pkl'
+2025-07-28 10:45:34 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: SISE_30min
+2025-07-28 10:45:34 | INFO     | src.api.main:load_all_models:140 - 📊 Toplam 30 model durumu kontrol edildi
+2025-07-28 10:45:34 | INFO     | src.api.main:startup_event:122 - ✅ API başlatıldı
+2025-07-28 10:46:00 | INFO     | src.api.main:train_model_background:412 - Background training started for AKBNK 5min
+2025-07-28 10:46:00 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:113 - AKBNK.IS geçmiş veri toplanıyor (2025-07-05 - 2025-07-13)
+2025-07-28 10:46:02 | INFO     | src.data.collectors.yahoo_finance_collector:get_historical_data:127 - AKBNK.IS için 2380 satır geçmiş veri toplandı
+2025-07-28 10:46:03 | DEBUG    | src.features.technical_indicators.indicators:_calculate_moving_averages:109 - Gelişmiş hareketli ortalamalar hesaplandı
+2025-07-28 10:46:03 | DEBUG    | src.features.technical_indicators.indicators:_calculate_momentum_indicators:182 - Gelişmiş momentum göstergeleri hesaplandı
+2025-07-28 10:46:03 | DEBUG    | src.features.technical_indicators.indicators:_calculate_volatility_indicators:238 - Gelişmiş volatilite göstergeleri hesaplandı
+2025-07-28 10:46:03 | DEBUG    | src.features.technical_indicators.indicators:_calculate_volume_indicators:300 - Gelişmiş hacim göstergeleri hesaplandı
+2025-07-28 10:46:03 | ERROR    | src.features.technical_indicators.indicators:_calculate_trend_indicators:386 - Trend gösterge hesaplama hatası: module 'pandas_ta' has no attribute 'plus_di'
+2025-07-28 10:46:03 | DEBUG    | src.features.technical_indicators.indicators:_calculate_price_changes:462 - Gelişmiş fiyat değişimleri hesaplandı
+2025-07-28 10:46:03 | DEBUG    | src.features.technical_indicators.indicators:_calculate_fibonacci_levels:500 - Fibonacci seviyeleri hesaplandı
+2025-07-28 10:46:04 | DEBUG    | src.features.technical_indicators.indicators:_calculate_support_resistance:525 - Destek/Direnç seviyeleri hesaplandı
+2025-07-28 10:46:05 | DEBUG    | src.features.technical_indicators.indicators:_calculate_elliott_wave_indicators:562 - Elliott Wave göstergeleri hesaplandı
+2025-07-28 10:46:05 | DEBUG    | src.features.technical_indicators.indicators:_calculate_advanced_momentum:629 - Gelişmiş momentum göstergeleri hesaplandı
+2025-07-28 10:46:07 | DEBUG    | src.features.technical_indicators.indicators:_calculate_market_structure:679 - Piyasa yapısı göstergeleri hesaplandı
+2025-07-28 10:46:07 | DEBUG    | src.features.technical_indicators.indicators:_calculate_volatility_analysis:767 - Gelişmiş volatilite analizi hesaplandı
+2025-07-28 10:46:07 | DEBUG    | src.features.technical_indicators.indicators:_calculate_volume_analysis:789 - Gelişmiş hacim analizi hesaplandı
+2025-07-28 10:46:07 | DEBUG    | src.features.technical_indicators.indicators:_calculate_price_patterns:831 - Fiyat desenleri hesaplandı
+2025-07-28 10:46:07 | INFO     | src.features.technical_indicators.indicators:calculate_all_indicators:61 - Gelişmiş teknik göstergeler hesaplandı. Toplam 129 sütun
+2025-07-28 10:46:07 | INFO     | src.models.classical.xgboost_model:prepare_features:114 - Özellik hazırlama tamamlandı. 71 özellik, 1755 örnek
+2025-07-28 10:46:07 | ERROR    | src.models.classical.xgboost_model:train_xgboost_model:186 - XGBoost eğitim hatası: Input X contains infinity or a value too large for dtype('float64').
+2025-07-28 10:46:07 | ERROR    | src.models.classical.xgboost_model:train_ensemble_model:293 - Ensemble eğitim hatası: Input X contains infinity or a value too large for dtype('float64').
+2025-07-28 10:46:07 | ERROR    | src.models.classical.xgboost_model:train_deep_learning_model:358 - Derin öğrenme eğitim hatası: Input X contains infinity or a value too large for dtype('float64').
+2025-07-28 10:46:07 | INFO     | src.api.main:train_model_background:444 - ✅ AKBNK 5min model eğitimi tamamlandı
+2025-07-28 10:46:07 | INFO     | src.api.main:train_model:401 - 🚀 AKBNK 5min model eğitimi başlatıldı
+2025-07-28 14:13:18 | INFO     | __main__:<module>:52 - Piyasa Tahmin Sistemi başlatılıyor...
+2025-07-28 14:13:18 | INFO     | __main__:<module>:53 - Desteklenen hisse senetleri: 52
+2025-07-28 14:13:18 | INFO     | __main__:<module>:54 - Tahmin aralıkları: ['5min', '15min', '30min']
+2025-07-28 14:13:18 | INFO     | __main__:<module>:55 - API sunucusu başlatılıyor: http://0.0.0.0:8000
+2025-07-28 14:13:22 | INFO     | src.data.collectors.yahoo_finance_collector:_setup_session:25 - Yahoo Finance session kuruldu
+2025-07-28 14:13:22 | INFO     | src.api.main:startup_event:117 - 🚀 Piyasa Tahmin Sistemi API başlatılıyor...
+2025-07-28 14:13:22 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/AKBNK_5min_xgboost_scaler.pkl'
+2025-07-28 14:13:22 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: AKBNK_5min
+2025-07-28 14:13:22 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/AKBNK_15min_xgboost_scaler.pkl'
+2025-07-28 14:13:22 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: AKBNK_15min
+2025-07-28 14:13:22 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/AKBNK_30min_xgboost_scaler.pkl'
+2025-07-28 14:13:22 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: AKBNK_30min
+2025-07-28 14:13:22 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/GARAN_5min_xgboost_scaler.pkl'
+2025-07-28 14:13:22 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: GARAN_5min
+2025-07-28 14:13:22 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/GARAN_15min_xgboost_scaler.pkl'
+2025-07-28 14:13:22 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: GARAN_15min
+2025-07-28 14:13:22 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/GARAN_30min_xgboost_scaler.pkl'
+2025-07-28 14:13:22 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: GARAN_30min
+2025-07-28 14:13:22 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/ISCTR_5min_xgboost_scaler.pkl'
+2025-07-28 14:13:22 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: ISCTR_5min
+2025-07-28 14:13:22 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/ISCTR_15min_xgboost_scaler.pkl'
+2025-07-28 14:13:22 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: ISCTR_15min
+2025-07-28 14:13:22 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/ISCTR_30min_xgboost_scaler.pkl'
+2025-07-28 14:13:22 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: ISCTR_30min
+2025-07-28 14:13:22 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/THYAO_5min_xgboost_scaler.pkl'
+2025-07-28 14:13:22 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: THYAO_5min
+2025-07-28 14:13:22 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/THYAO_15min_xgboost_scaler.pkl'
+2025-07-28 14:13:22 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: THYAO_15min
+2025-07-28 14:13:22 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/THYAO_30min_xgboost_scaler.pkl'
+2025-07-28 14:13:22 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: THYAO_30min
+2025-07-28 14:13:22 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/ASELS_5min_xgboost_scaler.pkl'
+2025-07-28 14:13:22 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: ASELS_5min
+2025-07-28 14:13:22 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/ASELS_15min_xgboost_scaler.pkl'
+2025-07-28 14:13:22 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: ASELS_15min
+2025-07-28 14:13:22 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/ASELS_30min_xgboost_scaler.pkl'
+2025-07-28 14:13:22 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: ASELS_30min
+2025-07-28 14:13:22 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/KCHOL_5min_xgboost_scaler.pkl'
+2025-07-28 14:13:22 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: KCHOL_5min
+2025-07-28 14:13:22 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/KCHOL_15min_xgboost_scaler.pkl'
+2025-07-28 14:13:22 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: KCHOL_15min
+2025-07-28 14:13:22 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/KCHOL_30min_xgboost_scaler.pkl'
+2025-07-28 14:13:22 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: KCHOL_30min
+2025-07-28 14:13:22 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/SAHOL_5min_xgboost_scaler.pkl'
+2025-07-28 14:13:22 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: SAHOL_5min
+2025-07-28 14:13:22 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/SAHOL_15min_xgboost_scaler.pkl'
+2025-07-28 14:13:22 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: SAHOL_15min
+2025-07-28 14:13:22 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/SAHOL_30min_xgboost_scaler.pkl'
+2025-07-28 14:13:22 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: SAHOL_30min
+2025-07-28 14:13:22 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/EREGL_5min_xgboost_scaler.pkl'
+2025-07-28 14:13:22 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: EREGL_5min
+2025-07-28 14:13:22 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/EREGL_15min_xgboost_scaler.pkl'
+2025-07-28 14:13:22 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: EREGL_15min
+2025-07-28 14:13:22 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/EREGL_30min_xgboost_scaler.pkl'
+2025-07-28 14:13:22 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: EREGL_30min
+2025-07-28 14:13:22 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/TUPRS_5min_xgboost_scaler.pkl'
+2025-07-28 14:13:22 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: TUPRS_5min
+2025-07-28 14:13:22 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/TUPRS_15min_xgboost_scaler.pkl'
+2025-07-28 14:13:22 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: TUPRS_15min
+2025-07-28 14:13:22 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/TUPRS_30min_xgboost_scaler.pkl'
+2025-07-28 14:13:22 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: TUPRS_30min
+2025-07-28 14:13:22 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/SISE_5min_xgboost_scaler.pkl'
+2025-07-28 14:13:22 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: SISE_5min
+2025-07-28 14:13:22 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/SISE_15min_xgboost_scaler.pkl'
+2025-07-28 14:13:22 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: SISE_15min
+2025-07-28 14:13:22 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/SISE_30min_xgboost_scaler.pkl'
+2025-07-28 14:13:22 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: SISE_30min
+2025-07-28 14:13:22 | INFO     | src.api.main:load_all_models:140 - 📊 Toplam 30 model durumu kontrol edildi
+2025-07-28 14:13:22 | INFO     | src.api.main:startup_event:122 - ✅ API başlatıldı
+2025-07-28 14:16:30 | INFO     | __main__:<module>:52 - Piyasa Tahmin Sistemi başlatılıyor...
+2025-07-28 14:16:30 | INFO     | __main__:<module>:53 - Desteklenen hisse senetleri: 52
+2025-07-28 14:16:30 | INFO     | __main__:<module>:54 - Tahmin aralıkları: ['5min', '15min', '30min']
+2025-07-28 14:16:30 | INFO     | __main__:<module>:55 - API sunucusu başlatılıyor: http://0.0.0.0:8000
+2025-07-28 14:16:33 | INFO     | src.data.collectors.yahoo_finance_collector:_setup_session:25 - Yahoo Finance session kuruldu
+2025-07-28 14:16:33 | INFO     | src.api.main:startup_event:117 - 🚀 Piyasa Tahmin Sistemi API başlatılıyor...
+2025-07-28 14:16:33 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/AKBNK_5min_xgboost_selector.pkl'
+2025-07-28 14:16:33 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: AKBNK_5min
+2025-07-28 14:16:33 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/AKBNK_15min_xgboost_selector.pkl'
+2025-07-28 14:16:33 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: AKBNK_15min
+2025-07-28 14:16:33 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/AKBNK_30min_xgboost_selector.pkl'
+2025-07-28 14:16:33 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: AKBNK_30min
+2025-07-28 14:16:33 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/GARAN_5min_xgboost_selector.pkl'
+2025-07-28 14:16:33 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: GARAN_5min
+2025-07-28 14:16:33 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/GARAN_15min_xgboost_selector.pkl'
+2025-07-28 14:16:33 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: GARAN_15min
+2025-07-28 14:16:33 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/GARAN_30min_xgboost_selector.pkl'
+2025-07-28 14:16:33 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: GARAN_30min
+2025-07-28 14:16:33 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/ISCTR_5min_xgboost_selector.pkl'
+2025-07-28 14:16:33 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: ISCTR_5min
+2025-07-28 14:16:33 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/ISCTR_15min_xgboost_selector.pkl'
+2025-07-28 14:16:33 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: ISCTR_15min
+2025-07-28 14:16:33 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/ISCTR_30min_xgboost_selector.pkl'
+2025-07-28 14:16:33 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: ISCTR_30min
+2025-07-28 14:16:33 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/THYAO_5min_xgboost_selector.pkl'
+2025-07-28 14:16:33 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: THYAO_5min
+2025-07-28 14:16:33 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/THYAO_15min_xgboost_selector.pkl'
+2025-07-28 14:16:33 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: THYAO_15min
+2025-07-28 14:16:33 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/THYAO_30min_xgboost_selector.pkl'
+2025-07-28 14:16:33 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: THYAO_30min
+2025-07-28 14:16:33 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/ASELS_5min_xgboost_selector.pkl'
+2025-07-28 14:16:33 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: ASELS_5min
+2025-07-28 14:16:33 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/ASELS_15min_xgboost_selector.pkl'
+2025-07-28 14:16:33 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: ASELS_15min
+2025-07-28 14:16:34 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/ASELS_30min_xgboost_selector.pkl'
+2025-07-28 14:16:34 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: ASELS_30min
+2025-07-28 14:16:34 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/KCHOL_5min_xgboost_selector.pkl'
+2025-07-28 14:16:34 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: KCHOL_5min
+2025-07-28 14:16:34 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/KCHOL_15min_xgboost_selector.pkl'
+2025-07-28 14:16:34 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: KCHOL_15min
+2025-07-28 14:16:34 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/KCHOL_30min_xgboost_selector.pkl'
+2025-07-28 14:16:34 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: KCHOL_30min
+2025-07-28 14:16:34 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/SAHOL_5min_xgboost_selector.pkl'
+2025-07-28 14:16:34 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: SAHOL_5min
+2025-07-28 14:16:34 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/SAHOL_15min_xgboost_selector.pkl'
+2025-07-28 14:16:34 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: SAHOL_15min
+2025-07-28 14:16:34 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/SAHOL_30min_xgboost_selector.pkl'
+2025-07-28 14:16:34 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: SAHOL_30min
+2025-07-28 14:16:34 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/EREGL_5min_xgboost_selector.pkl'
+2025-07-28 14:16:34 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: EREGL_5min
+2025-07-28 14:16:34 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/EREGL_15min_xgboost_selector.pkl'
+2025-07-28 14:16:34 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: EREGL_15min
+2025-07-28 14:16:34 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/EREGL_30min_xgboost_selector.pkl'
+2025-07-28 14:16:34 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: EREGL_30min
+2025-07-28 14:16:34 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/TUPRS_5min_xgboost_selector.pkl'
+2025-07-28 14:16:34 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: TUPRS_5min
+2025-07-28 14:16:34 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/TUPRS_15min_xgboost_selector.pkl'
+2025-07-28 14:16:34 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: TUPRS_15min
+2025-07-28 14:16:34 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/TUPRS_30min_xgboost_selector.pkl'
+2025-07-28 14:16:34 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: TUPRS_30min
+2025-07-28 14:16:34 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/SISE_5min_xgboost_selector.pkl'
+2025-07-28 14:16:34 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: SISE_5min
+2025-07-28 14:16:34 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/SISE_15min_xgboost_selector.pkl'
+2025-07-28 14:16:34 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: SISE_15min
+2025-07-28 14:16:34 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/SISE_30min_xgboost_selector.pkl'
+2025-07-28 14:16:34 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: SISE_30min
+2025-07-28 14:16:34 | INFO     | src.api.main:load_all_models:140 - 📊 Toplam 30 model durumu kontrol edildi
+2025-07-28 14:16:34 | INFO     | src.api.main:startup_event:122 - ✅ API başlatıldı
+2025-07-28 14:35:11 | INFO     | __main__:<module>:52 - Piyasa Tahmin Sistemi başlatılıyor...
+2025-07-28 14:35:11 | INFO     | __main__:<module>:53 - Desteklenen hisse senetleri: 52
+2025-07-28 14:35:11 | INFO     | __main__:<module>:54 - Tahmin aralıkları: ['5min', '15min', '30min']
+2025-07-28 14:35:11 | INFO     | __main__:<module>:55 - API sunucusu başlatılıyor: http://0.0.0.0:8000
+2025-07-28 14:35:14 | INFO     | src.data.collectors.yahoo_finance_collector:_setup_session:25 - Yahoo Finance session kuruldu
+2025-07-28 14:35:14 | INFO     | src.api.main:startup_event:117 - 🚀 Piyasa Tahmin Sistemi API başlatılıyor...
+2025-07-28 14:35:14 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/AKBNK_5min_xgboost_selector.pkl'
+2025-07-28 14:35:14 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: AKBNK_5min
+2025-07-28 14:35:14 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/AKBNK_15min_xgboost_selector.pkl'
+2025-07-28 14:35:14 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: AKBNK_15min
+2025-07-28 14:35:14 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/AKBNK_30min_xgboost_selector.pkl'
+2025-07-28 14:35:14 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: AKBNK_30min
+2025-07-28 14:35:14 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/GARAN_5min_xgboost_selector.pkl'
+2025-07-28 14:35:14 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: GARAN_5min
+2025-07-28 14:35:15 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/GARAN_15min_xgboost_selector.pkl'
+2025-07-28 14:35:15 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: GARAN_15min
+2025-07-28 14:35:15 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/GARAN_30min_xgboost_selector.pkl'
+2025-07-28 14:35:15 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: GARAN_30min
+2025-07-28 14:35:15 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/ISCTR_5min_xgboost_selector.pkl'
+2025-07-28 14:35:15 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: ISCTR_5min
+2025-07-28 14:35:15 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/ISCTR_15min_xgboost_selector.pkl'
+2025-07-28 14:35:15 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: ISCTR_15min
+2025-07-28 14:35:15 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/ISCTR_30min_xgboost_selector.pkl'
+2025-07-28 14:35:15 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: ISCTR_30min
+2025-07-28 14:35:15 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/THYAO_5min_xgboost_selector.pkl'
+2025-07-28 14:35:15 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: THYAO_5min
+2025-07-28 14:35:15 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/THYAO_15min_xgboost_selector.pkl'
+2025-07-28 14:35:15 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: THYAO_15min
+2025-07-28 14:35:15 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/THYAO_30min_xgboost_selector.pkl'
+2025-07-28 14:35:15 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: THYAO_30min
+2025-07-28 14:35:15 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/ASELS_5min_xgboost_selector.pkl'
+2025-07-28 14:35:15 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: ASELS_5min
+2025-07-28 14:35:15 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/ASELS_15min_xgboost_selector.pkl'
+2025-07-28 14:35:15 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: ASELS_15min
+2025-07-28 14:35:15 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/ASELS_30min_xgboost_selector.pkl'
+2025-07-28 14:35:15 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: ASELS_30min
+2025-07-28 14:35:15 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/KCHOL_5min_xgboost_selector.pkl'
+2025-07-28 14:35:15 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: KCHOL_5min
+2025-07-28 14:35:15 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/KCHOL_15min_xgboost_selector.pkl'
+2025-07-28 14:35:15 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: KCHOL_15min
+2025-07-28 14:35:15 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/KCHOL_30min_xgboost_selector.pkl'
+2025-07-28 14:35:15 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: KCHOL_30min
+2025-07-28 14:35:15 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/SAHOL_5min_xgboost_selector.pkl'
+2025-07-28 14:35:15 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: SAHOL_5min
+2025-07-28 14:35:15 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/SAHOL_15min_xgboost_selector.pkl'
+2025-07-28 14:35:15 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: SAHOL_15min
+2025-07-28 14:35:15 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/SAHOL_30min_xgboost_selector.pkl'
+2025-07-28 14:35:15 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: SAHOL_30min
+2025-07-28 14:35:15 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/EREGL_5min_xgboost_selector.pkl'
+2025-07-28 14:35:15 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: EREGL_5min
+2025-07-28 14:35:15 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/EREGL_15min_xgboost_selector.pkl'
+2025-07-28 14:35:15 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: EREGL_15min
+2025-07-28 14:35:15 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/EREGL_30min_xgboost_selector.pkl'
+2025-07-28 14:35:15 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: EREGL_30min
+2025-07-28 14:35:15 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/TUPRS_5min_xgboost_selector.pkl'
+2025-07-28 14:35:15 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: TUPRS_5min
+2025-07-28 14:35:15 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/TUPRS_15min_xgboost_selector.pkl'
+2025-07-28 14:35:15 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: TUPRS_15min
+2025-07-28 14:35:15 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/TUPRS_30min_xgboost_selector.pkl'
+2025-07-28 14:35:15 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: TUPRS_30min
+2025-07-28 14:35:15 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/SISE_5min_xgboost_selector.pkl'
+2025-07-28 14:35:15 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: SISE_5min
+2025-07-28 14:35:15 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/SISE_15min_xgboost_selector.pkl'
+2025-07-28 14:35:15 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: SISE_15min
+2025-07-28 14:35:15 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/SISE_30min_xgboost_selector.pkl'
+2025-07-28 14:35:15 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: SISE_30min
+2025-07-28 14:35:15 | INFO     | src.api.main:load_all_models:140 - 📊 Toplam 30 model durumu kontrol edildi
+2025-07-28 14:35:15 | INFO     | src.api.main:startup_event:122 - ✅ API başlatıldı
+2025-07-28 14:40:57 | INFO     | src.api.main:predict_movement:168 - 📊 AKBNK verisi toplanıyor...
+2025-07-28 14:40:57 | ERROR    | src.api.main:predict_movement:212 - Tahmin hatası: get_historical_data() got an unexpected keyword argument 'period'
+2025-07-28 14:41:49 | INFO     | src.api.main:predict_movement:168 - 📊 AKBNK verisi toplanıyor...
+2025-07-28 14:41:49 | ERROR    | src.api.main:predict_movement:212 - Tahmin hatası: get_historical_data() got an unexpected keyword argument 'period'
+2025-07-28 14:41:49 | INFO     | src.api.main:predict_movement:168 - 📊 AKBNK verisi toplanıyor...
+2025-07-28 14:41:49 | ERROR    | src.api.main:predict_movement:212 - Tahmin hatası: get_historical_data() got an unexpected keyword argument 'period'
+2025-07-28 14:41:49 | INFO     | src.api.main:predict_movement:168 - 📊 AKBNK verisi toplanıyor...
+2025-07-28 14:41:49 | ERROR    | src.api.main:predict_movement:212 - Tahmin hatası: get_historical_data() got an unexpected keyword argument 'period'
+2025-07-28 14:43:43 | INFO     | src.api.main:predict_movement:168 - 📊 AKBNK verisi toplanıyor...
+2025-07-28 14:43:43 | ERROR    | src.api.main:predict_movement:212 - Tahmin hatası: get_historical_data() got an unexpected keyword argument 'period'
+2025-07-28 14:45:12 | INFO     | __main__:<module>:52 - Piyasa Tahmin Sistemi başlatılıyor...
+2025-07-28 14:45:12 | INFO     | __main__:<module>:53 - Desteklenen hisse senetleri: 52
+2025-07-28 14:45:12 | INFO     | __main__:<module>:54 - Tahmin aralıkları: ['5min', '15min', '30min']
+2025-07-28 14:45:12 | INFO     | __main__:<module>:55 - API sunucusu başlatılıyor: http://0.0.0.0:8001
+2025-07-28 14:45:16 | INFO     | src.data.collectors.yahoo_finance_collector:_setup_session:25 - Yahoo Finance session kuruldu
+2025-07-28 14:45:16 | INFO     | src.api.main:startup_event:117 - 🚀 Piyasa Tahmin Sistemi API başlatılıyor...
+2025-07-28 14:45:16 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/AKBNK_5min_xgboost_selector.pkl'
+2025-07-28 14:45:16 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: AKBNK_5min
+2025-07-28 14:45:16 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/AKBNK_15min_xgboost_selector.pkl'
+2025-07-28 14:45:16 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: AKBNK_15min
+2025-07-28 14:45:16 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/AKBNK_30min_xgboost_selector.pkl'
+2025-07-28 14:45:16 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: AKBNK_30min
+2025-07-28 14:45:16 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/GARAN_5min_xgboost_selector.pkl'
+2025-07-28 14:45:16 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: GARAN_5min
+2025-07-28 14:45:16 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/GARAN_15min_xgboost_selector.pkl'
+2025-07-28 14:45:16 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: GARAN_15min
+2025-07-28 14:45:16 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/GARAN_30min_xgboost_selector.pkl'
+2025-07-28 14:45:16 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: GARAN_30min
+2025-07-28 14:45:16 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/ISCTR_5min_xgboost_selector.pkl'
+2025-07-28 14:45:16 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: ISCTR_5min
+2025-07-28 14:45:16 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/ISCTR_15min_xgboost_selector.pkl'
+2025-07-28 14:45:16 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: ISCTR_15min
+2025-07-28 14:45:16 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/ISCTR_30min_xgboost_selector.pkl'
+2025-07-28 14:45:16 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: ISCTR_30min
+2025-07-28 14:45:16 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/THYAO_5min_xgboost_selector.pkl'
+2025-07-28 14:45:16 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: THYAO_5min
+2025-07-28 14:45:16 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/THYAO_15min_xgboost_selector.pkl'
+2025-07-28 14:45:16 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: THYAO_15min
+2025-07-28 14:45:16 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/THYAO_30min_xgboost_selector.pkl'
+2025-07-28 14:45:16 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: THYAO_30min
+2025-07-28 14:45:16 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/ASELS_5min_xgboost_selector.pkl'
+2025-07-28 14:45:16 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: ASELS_5min
+2025-07-28 14:45:16 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/ASELS_15min_xgboost_selector.pkl'
+2025-07-28 14:45:16 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: ASELS_15min
+2025-07-28 14:45:16 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/ASELS_30min_xgboost_selector.pkl'
+2025-07-28 14:45:16 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: ASELS_30min
+2025-07-28 14:45:16 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/KCHOL_5min_xgboost_selector.pkl'
+2025-07-28 14:45:16 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: KCHOL_5min
+2025-07-28 14:45:16 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/KCHOL_15min_xgboost_selector.pkl'
+2025-07-28 14:45:16 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: KCHOL_15min
+2025-07-28 14:45:16 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/KCHOL_30min_xgboost_selector.pkl'
+2025-07-28 14:45:16 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: KCHOL_30min
+2025-07-28 14:45:16 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/SAHOL_5min_xgboost_selector.pkl'
+2025-07-28 14:45:16 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: SAHOL_5min
+2025-07-28 14:45:16 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/SAHOL_15min_xgboost_selector.pkl'
+2025-07-28 14:45:16 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: SAHOL_15min
+2025-07-28 14:45:16 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/SAHOL_30min_xgboost_selector.pkl'
+2025-07-28 14:45:16 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: SAHOL_30min
+2025-07-28 14:45:16 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/EREGL_5min_xgboost_selector.pkl'
+2025-07-28 14:45:16 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: EREGL_5min
+2025-07-28 14:45:16 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/EREGL_15min_xgboost_selector.pkl'
+2025-07-28 14:45:16 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: EREGL_15min
+2025-07-28 14:45:16 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/EREGL_30min_xgboost_selector.pkl'
+2025-07-28 14:45:16 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: EREGL_30min
+2025-07-28 14:45:16 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/TUPRS_5min_xgboost_selector.pkl'
+2025-07-28 14:45:16 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: TUPRS_5min
+2025-07-28 14:45:16 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/TUPRS_15min_xgboost_selector.pkl'
+2025-07-28 14:45:16 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: TUPRS_15min
+2025-07-28 14:45:16 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/TUPRS_30min_xgboost_selector.pkl'
+2025-07-28 14:45:16 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: TUPRS_30min
+2025-07-28 14:45:16 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/SISE_5min_xgboost_selector.pkl'
+2025-07-28 14:45:16 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: SISE_5min
+2025-07-28 14:45:16 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/SISE_15min_xgboost_selector.pkl'
+2025-07-28 14:45:16 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: SISE_15min
+2025-07-28 14:45:16 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/SISE_30min_xgboost_selector.pkl'
+2025-07-28 14:45:16 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: SISE_30min
+2025-07-28 14:45:16 | INFO     | src.api.main:load_all_models:140 - 📊 Toplam 30 model durumu kontrol edildi
+2025-07-28 14:45:16 | INFO     | src.api.main:startup_event:122 - ✅ API başlatıldı
+2025-07-28 14:47:24 | INFO     | __main__:<module>:52 - Piyasa Tahmin Sistemi başlatılıyor...
+2025-07-28 14:47:24 | INFO     | __main__:<module>:53 - Desteklenen hisse senetleri: 52
+2025-07-28 14:47:24 | INFO     | __main__:<module>:54 - Tahmin aralıkları: ['5min', '15min', '30min']
+2025-07-28 14:47:24 | INFO     | __main__:<module>:55 - API sunucusu başlatılıyor: http://0.0.0.0:8001
+2025-07-28 14:47:27 | INFO     | src.data.collectors.yahoo_finance_collector:_setup_session:25 - Yahoo Finance session kuruldu
+2025-07-28 14:47:27 | INFO     | src.api.main:startup_event:117 - 🚀 Piyasa Tahmin Sistemi API başlatılıyor...
+2025-07-28 14:47:27 | INFO     | src.models.classical.xgboost_model:load_models:472 - Model yüklendi: models/AKBNK_5min_xgboost_model.pkl
+2025-07-28 14:47:27 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/AKBNK_5min_ensemble_model.pkl'
+2025-07-28 14:47:27 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: AKBNK_5min
+2025-07-28 14:47:27 | INFO     | src.models.classical.xgboost_model:load_models:472 - Model yüklendi: models/AKBNK_15min_xgboost_model.pkl
+2025-07-28 14:47:27 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/AKBNK_15min_ensemble_model.pkl'
+2025-07-28 14:47:27 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: AKBNK_15min
+2025-07-28 14:47:27 | INFO     | src.models.classical.xgboost_model:load_models:472 - Model yüklendi: models/AKBNK_30min_xgboost_model.pkl
+2025-07-28 14:47:27 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/AKBNK_30min_ensemble_model.pkl'
+2025-07-28 14:47:27 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: AKBNK_30min
+2025-07-28 14:47:27 | INFO     | src.models.classical.xgboost_model:load_models:472 - Model yüklendi: models/GARAN_5min_xgboost_model.pkl
+2025-07-28 14:47:27 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/GARAN_5min_ensemble_model.pkl'
+2025-07-28 14:47:27 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: GARAN_5min
+2025-07-28 14:47:27 | INFO     | src.models.classical.xgboost_model:load_models:472 - Model yüklendi: models/GARAN_15min_xgboost_model.pkl
+2025-07-28 14:47:27 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/GARAN_15min_ensemble_model.pkl'
+2025-07-28 14:47:27 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: GARAN_15min
+2025-07-28 14:47:27 | INFO     | src.models.classical.xgboost_model:load_models:472 - Model yüklendi: models/GARAN_30min_xgboost_model.pkl
+2025-07-28 14:47:27 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/GARAN_30min_ensemble_model.pkl'
+2025-07-28 14:47:27 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: GARAN_30min
+2025-07-28 14:47:27 | INFO     | src.models.classical.xgboost_model:load_models:472 - Model yüklendi: models/ISCTR_5min_xgboost_model.pkl
+2025-07-28 14:47:27 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/ISCTR_5min_ensemble_model.pkl'
+2025-07-28 14:47:27 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: ISCTR_5min
+2025-07-28 14:47:27 | INFO     | src.models.classical.xgboost_model:load_models:472 - Model yüklendi: models/ISCTR_15min_xgboost_model.pkl
+2025-07-28 14:47:27 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/ISCTR_15min_ensemble_model.pkl'
+2025-07-28 14:47:27 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: ISCTR_15min
+2025-07-28 14:47:27 | INFO     | src.models.classical.xgboost_model:load_models:472 - Model yüklendi: models/ISCTR_30min_xgboost_model.pkl
+2025-07-28 14:47:27 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/ISCTR_30min_ensemble_model.pkl'
+2025-07-28 14:47:27 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: ISCTR_30min
+2025-07-28 14:47:27 | INFO     | src.models.classical.xgboost_model:load_models:472 - Model yüklendi: models/THYAO_5min_xgboost_model.pkl
+2025-07-28 14:47:27 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/THYAO_5min_ensemble_model.pkl'
+2025-07-28 14:47:27 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: THYAO_5min
+2025-07-28 14:47:27 | INFO     | src.models.classical.xgboost_model:load_models:472 - Model yüklendi: models/THYAO_15min_xgboost_model.pkl
+2025-07-28 14:47:27 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/THYAO_15min_ensemble_model.pkl'
+2025-07-28 14:47:27 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: THYAO_15min
+2025-07-28 14:47:27 | INFO     | src.models.classical.xgboost_model:load_models:472 - Model yüklendi: models/THYAO_30min_xgboost_model.pkl
+2025-07-28 14:47:27 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/THYAO_30min_ensemble_model.pkl'
+2025-07-28 14:47:27 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: THYAO_30min
+2025-07-28 14:47:27 | INFO     | src.models.classical.xgboost_model:load_models:472 - Model yüklendi: models/ASELS_5min_xgboost_model.pkl
+2025-07-28 14:47:27 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/ASELS_5min_ensemble_model.pkl'
+2025-07-28 14:47:27 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: ASELS_5min
+2025-07-28 14:47:27 | INFO     | src.models.classical.xgboost_model:load_models:472 - Model yüklendi: models/ASELS_15min_xgboost_model.pkl
+2025-07-28 14:47:27 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/ASELS_15min_ensemble_model.pkl'
+2025-07-28 14:47:27 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: ASELS_15min
+2025-07-28 14:47:28 | INFO     | src.models.classical.xgboost_model:load_models:472 - Model yüklendi: models/ASELS_30min_xgboost_model.pkl
+2025-07-28 14:47:28 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/ASELS_30min_ensemble_model.pkl'
+2025-07-28 14:47:28 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: ASELS_30min
+2025-07-28 14:47:28 | INFO     | src.models.classical.xgboost_model:load_models:472 - Model yüklendi: models/KCHOL_5min_xgboost_model.pkl
+2025-07-28 14:47:28 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/KCHOL_5min_ensemble_model.pkl'
+2025-07-28 14:47:28 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: KCHOL_5min
+2025-07-28 14:47:28 | INFO     | src.models.classical.xgboost_model:load_models:472 - Model yüklendi: models/KCHOL_15min_xgboost_model.pkl
+2025-07-28 14:47:28 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/KCHOL_15min_ensemble_model.pkl'
+2025-07-28 14:47:28 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: KCHOL_15min
+2025-07-28 14:47:28 | INFO     | src.models.classical.xgboost_model:load_models:472 - Model yüklendi: models/KCHOL_30min_xgboost_model.pkl
+2025-07-28 14:47:28 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/KCHOL_30min_ensemble_model.pkl'
+2025-07-28 14:47:28 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: KCHOL_30min
+2025-07-28 14:47:28 | INFO     | src.models.classical.xgboost_model:load_models:472 - Model yüklendi: models/SAHOL_5min_xgboost_model.pkl
+2025-07-28 14:47:28 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/SAHOL_5min_ensemble_model.pkl'
+2025-07-28 14:47:28 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: SAHOL_5min
+2025-07-28 14:47:28 | INFO     | src.models.classical.xgboost_model:load_models:472 - Model yüklendi: models/SAHOL_15min_xgboost_model.pkl
+2025-07-28 14:47:28 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/SAHOL_15min_ensemble_model.pkl'
+2025-07-28 14:47:28 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: SAHOL_15min
+2025-07-28 14:47:28 | INFO     | src.models.classical.xgboost_model:load_models:472 - Model yüklendi: models/SAHOL_30min_xgboost_model.pkl
+2025-07-28 14:47:28 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/SAHOL_30min_ensemble_model.pkl'
+2025-07-28 14:47:28 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: SAHOL_30min
+2025-07-28 14:47:28 | INFO     | src.models.classical.xgboost_model:load_models:472 - Model yüklendi: models/EREGL_5min_xgboost_model.pkl
+2025-07-28 14:47:28 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/EREGL_5min_ensemble_model.pkl'
+2025-07-28 14:47:28 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: EREGL_5min
+2025-07-28 14:47:28 | INFO     | src.models.classical.xgboost_model:load_models:472 - Model yüklendi: models/EREGL_15min_xgboost_model.pkl
+2025-07-28 14:47:28 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/EREGL_15min_ensemble_model.pkl'
+2025-07-28 14:47:28 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: EREGL_15min
+2025-07-28 14:47:28 | INFO     | src.models.classical.xgboost_model:load_models:472 - Model yüklendi: models/EREGL_30min_xgboost_model.pkl
+2025-07-28 14:47:28 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/EREGL_30min_ensemble_model.pkl'
+2025-07-28 14:47:28 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: EREGL_30min
+2025-07-28 14:47:28 | INFO     | src.models.classical.xgboost_model:load_models:472 - Model yüklendi: models/TUPRS_5min_xgboost_model.pkl
+2025-07-28 14:47:28 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/TUPRS_5min_ensemble_model.pkl'
+2025-07-28 14:47:28 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: TUPRS_5min
+2025-07-28 14:47:28 | INFO     | src.models.classical.xgboost_model:load_models:472 - Model yüklendi: models/TUPRS_15min_xgboost_model.pkl
+2025-07-28 14:47:28 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/TUPRS_15min_ensemble_model.pkl'
+2025-07-28 14:47:28 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: TUPRS_15min
+2025-07-28 14:47:28 | INFO     | src.models.classical.xgboost_model:load_models:472 - Model yüklendi: models/TUPRS_30min_xgboost_model.pkl
+2025-07-28 14:47:28 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/TUPRS_30min_ensemble_model.pkl'
+2025-07-28 14:47:28 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: TUPRS_30min
+2025-07-28 14:47:28 | INFO     | src.models.classical.xgboost_model:load_models:472 - Model yüklendi: models/SISE_5min_xgboost_model.pkl
+2025-07-28 14:47:28 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/SISE_5min_ensemble_model.pkl'
+2025-07-28 14:47:28 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: SISE_5min
+2025-07-28 14:47:28 | INFO     | src.models.classical.xgboost_model:load_models:472 - Model yüklendi: models/SISE_15min_xgboost_model.pkl
+2025-07-28 14:47:28 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/SISE_15min_ensemble_model.pkl'
+2025-07-28 14:47:28 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: SISE_15min
+2025-07-28 14:47:28 | INFO     | src.models.classical.xgboost_model:load_models:472 - Model yüklendi: models/SISE_30min_xgboost_model.pkl
+2025-07-28 14:47:28 | ERROR    | src.models.classical.xgboost_model:load_models:475 - Model yükleme hatası: [Errno 2] No such file or directory: 'models/SISE_30min_ensemble_model.pkl'
+2025-07-28 14:47:28 | INFO     | src.api.main:load_all_models:135 - ✅ Model yüklendi: SISE_30min
+2025-07-28 14:47:28 | INFO     | src.api.main:load_all_models:140 - 📊 Toplam 30 model durumu kontrol edildi
+2025-07-28 14:47:28 | INFO     | src.api.main:startup_event:122 - ✅ API başlatıldı
