@@ -385,25 +385,25 @@ class AutomationScheduler:
                 enabled=True
             ),
             ScheduledTask(
-                id="ai_full_analysis",
-                name="AI Tam Piyasa Analizi",
-                description="Her 30 dakikada AI ile tüm piyasayı analiz et",
-                function_name="ai_full_market_analysis",
+                id="trend_scanner",
+                name="Anlık Trend Tarayıcısı",
+                description="Her 2 dakikada trend kırılımlarını tara - TÜM HİSSE VE COİNLER",
+                function_name="trend_momentum_scanner",
                 parameters={},
                 schedule_type="minute",
-                schedule_time="*/30",
+                schedule_time="*/2",  # Her 2 dakika
                 status=TaskStatus.PENDING,
                 created_at=datetime.now(),
                 enabled=True
             ),
             ScheduledTask(
-                id="trend_scanner",
-                name="Anlık Trend Tarayıcısı",
-                description="Her 2 dakikada trend kırılımlarını tara",
-                function_name="trend_momentum_scanner",
+                id="ai_full_analysis",
+                name="AI Tam Piyasa Analizi",
+                description="Her 15 dakikada AI ile tüm piyasayı analiz et - TÜM VARLIKLAR",
+                function_name="ai_full_market_analysis",
                 parameters={},
                 schedule_type="minute",
-                schedule_time="*/2",
+                schedule_time="*/15",  # Her 15 dakika
                 status=TaskStatus.PENDING,
                 created_at=datetime.now(),
                 enabled=True
@@ -519,16 +519,37 @@ class AutomationScheduler:
             return {"error": str(e)}
     
     def _ai_full_market_analysis(self) -> Dict:
-        """AI ile tam piyasa analizi"""
+        """AI ile tam piyasa analizi - TÜM HİSSELER VE COİNLER"""
         try:
             from src.ai.market_intelligence import AIMarketIntelligence
             
+            logger.info("🤖 AI ile tüm piyasa analizi başlatılıyor...")
+            
             ai_analyst = AIMarketIntelligence()
             
-            # Tüm hisseleri ve coinleri analiz et
+            # Kapsamlı piyasa analizi (tüm hisseler + coinler)
             analysis_result = ai_analyst.analyze_full_market()
             
-            logger.info(f"🤖 AI tam piyasa analizi tamamlandı")
+            # Önemli bulgular
+            total_analyzed = (
+                len(analysis_result.get("turkish_stocks", {})) + 
+                len(analysis_result.get("us_stocks", {})) + 
+                len(analysis_result.get("crypto_currencies", {}))
+            )
+            
+            top_opportunities = analysis_result.get("top_opportunities", [])
+            risk_alerts = analysis_result.get("risk_alerts", [])
+            
+            logger.info(f"🤖 AI tam piyasa analizi tamamlandı: {total_analyzed} varlık analiz edildi, "
+                       f"{len(top_opportunities)} fırsat, {len(risk_alerts)} risk uyarısı")
+            
+            # AI önerilerini kaydet/bildir
+            if top_opportunities:
+                self._process_ai_opportunities(top_opportunities)
+                
+            if risk_alerts:
+                self._process_risk_alerts(risk_alerts)
+            
             return analysis_result
             
         except Exception as e:
@@ -536,20 +557,40 @@ class AutomationScheduler:
             return {"error": str(e)}
     
     def _trend_momentum_scanner(self) -> Dict:
-        """Anlık trend momentum tarayıcısı"""
+        """Anlık trend momentum tarayıcısı - TÜM VARLIKLAR İÇİN ANLIK TAKİP"""
         try:
             from src.ai.trend_scanner import TrendMomentumScanner
             
+            logger.info("📈 Anlık trend momentum taraması başlatılıyor...")
+            
             scanner = TrendMomentumScanner()
             
-            # Anlık yükselme trendlerini tara
+            # Tüm hisse ve coinlerde anlık trend kırılımlarını tara
             trending_assets = scanner.scan_breaking_trends()
             
-            # Bildirim gönder
-            if trending_assets['urgent_alerts']:
-                self._send_urgent_notifications(trending_assets['urgent_alerts'])
+            # Acil uyarıları işle
+            urgent_alerts = trending_assets.get('urgent_alerts', [])
+            if urgent_alerts:
+                logger.info(f"🚨 {len(urgent_alerts)} ACIL TREND TESPİT EDİLDİ!")
+                self._send_urgent_notifications(urgent_alerts)
             
-            logger.info(f"📈 Trend tarama tamamlandı: {len(trending_assets.get('trending', []))} trend tespit edildi")
+            # Trending assets bilgisi
+            trending_count = len(trending_assets.get('trending_assets', []))
+            extreme_momentum = len(trending_assets.get('momentum_levels', {}).get('extreme', []))
+            strong_momentum = len(trending_assets.get('momentum_levels', {}).get('strong', []))
+            
+            logger.info(f"📈 Trend tarama tamamlandı: {trending_count} trend, "
+                       f"{extreme_momentum} ekstrem momentum, {strong_momentum} güçlü momentum")
+            
+            # En iyi momentum fırsatlarını logla
+            if extreme_momentum > 0:
+                extreme_assets = trending_assets['momentum_levels']['extreme']
+                for asset in extreme_assets[:3]:  # İlk 3'ü
+                    logger.info(f"🔥 EKSTREM MOMENTUM: {asset['symbol']} - "
+                               f"Fiyat: %{asset.get('price_change_15m', 0):.2f}, "
+                               f"Volume: {asset.get('volume_spike_2h', 1):.1f}x, "
+                               f"Momentum: {asset.get('momentum_score', 0):.1f}/10")
+            
             return trending_assets
             
         except Exception as e:
@@ -557,34 +598,94 @@ class AutomationScheduler:
             return {"error": str(e)}
     
     def _send_urgent_notifications(self, alerts: list):
-        """Acil bildirimleri gönder"""
+        """Acil bildirimleri gönder - HEMEN İŞLEM AÇIN uyarıları"""
         try:
             from src.notifications.telegram_bot import TelegramNotificationBot
             
             bot = TelegramNotificationBot()
             
             for alert in alerts:
+                # Detaylı analiz mesajı oluştur
+                symbol = alert.get('symbol', 'UNKNOWN')
+                asset_type = alert.get('asset_type', 'unknown')
+                current_price = alert.get('current_price', 0)
+                price_change_15m = alert.get('price_change_15m', 0)
+                price_change_24h = alert.get('price_change_24h', 0)
+                volume_spike = alert.get('volume_spike_2h', alert.get('volume_spike_1h', 1))
+                momentum_score = alert.get('momentum_score', 0)
+                urgency_score = alert.get('urgency_score', 0)
+                ai_confidence = alert.get('ai_confidence', 0)
+                momentum_level = alert.get('momentum_level', 'unknown')
+                
+                # Mesaj formatı
                 message = f"""
-🚨 ACIL TREND TESPİTİ 🚨
+🚨 ACIL TREND TESPİTİ - HEMEN İŞLEM AÇ! 🚨
 
-📈 {alert['symbol']} - {alert['type']}
-💰 Fiyat: ${alert['current_price']:.4f}
-📊 Değişim: {alert['change_percent']:.2f}%
-⚡ Momentum: {alert['momentum_score']:.1f}/10
-🎯 AI Skoru: {alert['ai_confidence']:.1f}%
+📈 {symbol} ({asset_type.upper()})
+💰 Fiyat: ${current_price:.6f}
+📊 15dk Değişim: %{price_change_15m:.2f}
+📈 24s Değişim: %{price_change_24h:.2f}
+⚡ Volume Spike: {volume_spike:.1f}x
+🎯 Momentum: {momentum_score:.1f}/10
+🔥 Acil Seviye: {urgency_score:.0f}/100
+🤖 AI Güven: %{ai_confidence:.0f}
+📊 Momentum Level: {momentum_level.upper()}
 
-📝 Analiz: {alert['analysis']}
-⏰ Tespit Zamanı: {alert['timestamp']}
+📝 Analiz: {alert.get('ai_analysis', 'Güçlü yükseliş momentum tespit edildi!')}
 
-🔥 HEMEN İŞLEM AÇMAYI DEĞERLENDİRİN!
+⏰ Tespit: {datetime.now().strftime('%H:%M:%S')}
+
+🔥 Bu güçlü momentum kırılımı nadiren görülür!
+💡 HEMEN pozisyon değerlendirin!
+⚠️ Risk yönetimini unutmayın!
+
+#TrendAlert #Momentum #{symbol.replace('.IS', '').replace('USDT', '')}
                 """
                 
-                bot.send_urgent_alert(message)
+                # Telegram bot'a senkron gönder
+                bot.send_urgent_alert_sync(message, "CRITICAL")
             
             logger.info(f"🚨 {len(alerts)} acil bildirim gönderildi")
             
         except Exception as e:
             logger.error(f"❌ Acil bildirim hatası: {e}")
+    
+    def _process_ai_opportunities(self, opportunities: list):
+        """AI fırsatlarını işle"""
+        try:
+            logger.info(f"💡 {len(opportunities)} AI fırsatı tespit edildi:")
+            
+            for i, opp in enumerate(opportunities[:5], 1):  # İlk 5 fırsat
+                symbol = opp.get('symbol', 'UNKNOWN')
+                category = opp.get('category', 'unknown')
+                momentum = opp.get('momentum_score', 0)
+                confidence = opp.get('ai_confidence', 0)
+                signal = opp.get('signal', 'HOLD')
+                price_change = opp.get('price_change', 0)
+                
+                logger.info(f"  {i}. {symbol} ({category}) - "
+                           f"Momentum: {momentum:.1f}, Güven: {confidence:.0f}%, "
+                           f"Sinyal: {signal}, Değişim: %{price_change:.2f}")
+            
+        except Exception as e:
+            logger.error(f"❌ AI fırsat işleme hatası: {e}")
+    
+    def _process_risk_alerts(self, risk_alerts: list):
+        """Risk uyarılarını işle"""
+        try:
+            if risk_alerts:
+                logger.warning(f"⚠️ {len(risk_alerts)} risk uyarısı:")
+                
+                for alert in risk_alerts[:3]:  # İlk 3 uyarı
+                    alert_type = alert.get('type', 'UNKNOWN')
+                    symbol = alert.get('symbol', 'UNKNOWN')
+                    message = alert.get('message', 'Risk tespit edildi')
+                    severity = alert.get('severity', 'MEDIUM')
+                    
+                    logger.warning(f"  ⚠️ {severity}: {symbol} - {message}")
+                    
+        except Exception as e:
+            logger.error(f"❌ Risk uyarı işleme hatası: {e}")
     
     def _system_health_check(self) -> Dict:
         """Sistem sağlık kontrolü"""

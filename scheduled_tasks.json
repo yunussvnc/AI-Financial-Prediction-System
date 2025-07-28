@@ -1,0 +1,151 @@
+{
+  "daily_market_news": {
+    "id": "daily_market_news",
+    "name": "G\u00fcnl\u00fck Piyasa Haberleri",
+    "description": "Her sabah 09:00'da piyasa haberlerini topla",
+    "function_name": "collect_market_news",
+    "parameters": {
+      "max_articles": 20
+    },
+    "schedule_type": "daily",
+    "schedule_time": "09:00",
+    "status": "pending",
+    "created_at": "2025-07-29T00:02:38.557209",
+    "last_run": null,
+    "next_run": "2025-07-29T09:00:00",
+    "run_count": 0,
+    "error_count": 0,
+    "last_error": null,
+    "enabled": true
+  },
+  "hourly_crypto_signals": {
+    "id": "hourly_crypto_signals",
+    "name": "Saatlik Kripto Sinyalleri",
+    "description": "Her saat kripto sinyal analizi",
+    "function_name": "crypto_signals",
+    "parameters": {
+      "symbols": [
+        "BTCUSDT",
+        "ETHUSDT"
+      ]
+    },
+    "schedule_type": "hourly",
+    "schedule_time": "",
+    "status": "pending",
+    "created_at": "2025-07-29T00:02:38.557209",
+    "last_run": null,
+    "next_run": "2025-07-29T01:02:38.558211",
+    "run_count": 0,
+    "error_count": 0,
+    "last_error": null,
+    "enabled": true
+  },
+  "price_alerts_check": {
+    "id": "price_alerts_check",
+    "name": "Fiyat Uyar\u0131 Kontrol\u00fc",
+    "description": "Her 5 dakikada fiyat uyar\u0131lar\u0131n\u0131 kontrol et",
+    "function_name": "price_alerts",
+    "parameters": {
+      "check_all": true
+    },
+    "schedule_type": "minute",
+    "schedule_time": "*/5",
+    "status": "pending",
+    "created_at": "2025-07-29T00:02:38.557209",
+    "last_run": null,
+    "next_run": "2025-07-29T00:07:38.558211",
+    "run_count": 0,
+    "error_count": 0,
+    "last_error": null,
+    "enabled": true
+  },
+  "daily_report": {
+    "id": "daily_report",
+    "name": "G\u00fcnl\u00fck Rapor",
+    "description": "Her ak\u015fam 20:00'da g\u00fcnl\u00fck analiz raporu",
+    "function_name": "send_daily_report",
+    "parameters": {
+      "include_portfolio": true
+    },
+    "schedule_type": "daily",
+    "schedule_time": "20:00",
+    "status": "pending",
+    "created_at": "2025-07-29T00:02:38.557209",
+    "last_run": null,
+    "next_run": "2025-07-29T20:00:00",
+    "run_count": 0,
+    "error_count": 0,
+    "last_error": null,
+    "enabled": true
+  },
+  "weekly_cleanup": {
+    "id": "weekly_cleanup",
+    "name": "Haftal\u0131k Temizlik",
+    "description": "Her Pazar eski loglar\u0131 temizle",
+    "function_name": "cleanup_logs",
+    "parameters": {
+      "days_old": 30
+    },
+    "schedule_type": "weekly",
+    "schedule_time": "sunday",
+    "status": "pending",
+    "created_at": "2025-07-29T00:02:38.557209",
+    "last_run": null,
+    "next_run": "2025-08-03T00:02:38.558211",
+    "run_count": 0,
+    "error_count": 0,
+    "last_error": null,
+    "enabled": true
+  },
+  "trend_scanner": {
+    "id": "trend_scanner",
+    "name": "Anl\u0131k Trend Taray\u0131c\u0131s\u0131",
+    "description": "Her 2 dakikada trend k\u0131r\u0131l\u0131mlar\u0131n\u0131 tara - T\u00dcM H\u0130SSE VE CO\u0130NLER",
+    "function_name": "trend_momentum_scanner",
+    "parameters": {},
+    "schedule_type": "minute",
+    "schedule_time": "*/2",
+    "status": "pending",
+    "created_at": "2025-07-29T00:02:38.557209",
+    "last_run": null,
+    "next_run": "2025-07-29T00:04:38.558211",
+    "run_count": 0,
+    "error_count": 0,
+    "last_error": null,
+    "enabled": true
+  },
+  "ai_full_analysis": {
+    "id": "ai_full_analysis",
+    "name": "AI Tam Piyasa Analizi",
+    "description": "Her 15 dakikada AI ile t\u00fcm piyasay\u0131 analiz et - T\u00dcM VARLIKLAR",
+    "function_name": "ai_full_market_analysis",
+    "parameters": {},
+    "schedule_type": "minute",
+    "schedule_time": "*/15",
+    "status": "pending",
+    "created_at": "2025-07-29T00:02:38.557209",
+    "last_run": null,
+    "next_run": "2025-07-29T00:17:38.558211",
+    "run_count": 0,
+    "error_count": 0,
+    "last_error": null,
+    "enabled": true
+  },
+  "test_task": {
+    "id": "test_task",
+    "name": "Test G\u00f6revi",
+    "description": "Her 10 saniyede bir test",
+    "function_name": "system_health_check",
+    "parameters": {},
+    "schedule_type": "minute",
+    "schedule_time": "*/1",
+    "status": "pending",
+    "created_at": "2025-07-29T00:02:38.560211",
+    "last_run": null,
+    "next_run": "2025-07-29T00:03:38.560211",
+    "run_count": 0,
+    "error_count": 0,
+    "last_error": null,
+    "enabled": true
+  }
+}
