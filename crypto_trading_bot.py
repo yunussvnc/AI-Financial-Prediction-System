@@ -685,37 +685,14 @@ def main():
     """Ana fonksiyon"""
     print("🔐 BİNANCE API AYARLARI")
     print("=" * 50)
-    print("1️⃣ Konfigürasyon dosyasından yükle")
-    print("2️⃣ Manuel API anahtarı gir")
-    print("3️⃣ API anahtarı olmadan devam et (halka açık veriler)")
-    print("=" * 50)
     
-    api_mode = input("Seçiminizi yapın (1-3): ").strip()
-    
-    if api_mode == "1":
-        # Konfigürasyon dosyasından yükle
-        if BINANCE_API_KEY and BINANCE_API_SECRET and BINANCE_API_KEY != "your_api_key_here":
-            bot = CryptoTradingBot(BINANCE_API_KEY, BINANCE_API_SECRET)
-        else:
-            print("❌ Konfigürasyon dosyasında geçerli API anahtarları bulunamadı")
-            print("📝 binance_config.py dosyasını düzenleyip API anahtarlarınızı girin")
-            bot = CryptoTradingBot()
-    
-    elif api_mode == "2":
-        print("\n🔑 Binance API Anahtarlarını Girin:")
-        print("📋 API anahtarınızı almak için:")
-        print("   1. Binance.com > Profil > API Management")
-        print("   2. Create API > System Generated")
-        print("   3. Spot & Margin Trading aktif edin")
-        api_key = input("\nAPI Key: ").strip()
-        api_secret = input("API Secret: ").strip()
-        
-        if api_key and api_secret:
-            bot = CryptoTradingBot(api_key, api_secret)
-        else:
-            print("❌ API anahtarları girilmedi, halka açık verilerle devam edilecek")
-            bot = CryptoTradingBot()
+    # Otomatik olarak konfigürasyon dosyasından yükle
+    if BINANCE_API_KEY and BINANCE_API_SECRET and BINANCE_API_KEY != "your_api_key_here":
+        print("✅ Konfigürasyon dosyasından API anahtarları otomatik yüklendi")
+        bot = CryptoTradingBot(BINANCE_API_KEY, BINANCE_API_SECRET)
     else:
+        print("⚠️ Konfigürasyon dosyasında geçerli API anahtarları bulunamadı")
+        print("📝 binance_config.py dosyasını düzenleyip API anahtarlarınızı girin")
         print("📊 Halka açık verilerle devam ediliyor...")
         bot = CryptoTradingBot()
     
