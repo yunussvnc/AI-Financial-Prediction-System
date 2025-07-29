@@ -4,7 +4,6 @@ Demo Model Creator
 Creates basic XGBoost models for testing purposes
 """
 
-import os
 import pickle
 import pandas as pd
 import numpy as np
