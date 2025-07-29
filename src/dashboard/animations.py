@@ -2,10 +2,6 @@
 Dashboard Animasyonları ve Geçiş Efektleri
 """
 import streamlit as st
-import time
-import threading
-from typing import Dict, List, Optional, Callable
-import json
 
 
 class AnimationManager:
