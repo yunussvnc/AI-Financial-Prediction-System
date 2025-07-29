@@ -3,14 +3,12 @@
 Real-time finansal veri akışı için WebSocket bağlantıları
 """
 
-import asyncio
 import websocket
 import json
 import pandas as pd
-from datetime import datetime
 import threading
 import time
-from typing import Dict, List, Callable
+from typing import List, Callable
 import logging
 
 class AdvancedDataCollector:
