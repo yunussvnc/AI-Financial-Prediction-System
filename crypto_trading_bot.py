@@ -3,11 +3,9 @@ Kripto Para Trading Bot - Anlık Alım/Satım Sinyalleri
 Bitcoin ve Altcoin Analiz Sistemi
 """
 import requests
-import json
 import time
 import pandas as pd
-import numpy as np
-from datetime import datetime, timedelta
+from datetime import datetime
 from typing import Dict, List, Optional
 import warnings
 warnings.filterwarnings('ignore')
