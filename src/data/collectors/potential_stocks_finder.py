@@ -1,11 +1,9 @@
 """
 Yüksek potansiyelli hisseleri bulup sisteme ekleyen modül
 """
-import pandas as pd
 import numpy as np
-from typing import Dict, List, Optional
-from datetime import datetime, timedelta
-import yfinance as yf
+from typing import Dict, List
+from datetime import datetime
 from loguru import logger
 
 from config.settings import config

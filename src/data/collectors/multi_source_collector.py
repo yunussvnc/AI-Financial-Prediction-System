@@ -2,13 +2,9 @@
 Çoklu Veri Kaynağı Toplayıcısı
 """
 import pandas as pd
-import numpy as np
-import requests
 import yfinance as yf
-import json
-import os
 from datetime import datetime, timedelta
-from typing import Dict, List, Optional, Union
+from typing import Dict, List, Optional
 import time
 import asyncio
 import aiohttp
