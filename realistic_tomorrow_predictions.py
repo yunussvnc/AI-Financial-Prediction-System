@@ -3,7 +3,6 @@ Gerçekçi Yarın Tahmin Sistemi
 Sorumlu AI ile piyasa analizi
 """
 import requests
-import json
 import random
 from datetime import datetime, timedelta
 from typing import Dict, List
