@@ -2,12 +2,10 @@
 Kripto Para API Entegrasyonu - Ana Sistem
 """
 import requests
-import json
 import pandas as pd
 import numpy as np
-from datetime import datetime, timedelta
+from datetime import datetime
 from typing import Dict, List, Optional
-import time
 
 class CryptoAPIIntegration:
     """Kripto para API entegrasyonu"""
