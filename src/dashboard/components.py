@@ -4,15 +4,11 @@ Modern Dashboard Bileşenleri
 import streamlit as st
 import pandas as pd
 import numpy as np
-import plotly.graph_objects as go
 import plotly.express as px
 from plotly.subplots import make_subplots
 import requests
 from datetime import datetime, timedelta
 from typing import Dict, List, Optional, Tuple
-import asyncio
-import threading
-import time
 
 
 class AdvancedChartComponents:
@@ -523,4 +519,4 @@ if __name__ == "__main__":
     # Grafik testi
     chart_components = AdvancedChartComponents()
     fig = chart_components.create_candlestick_chart(test_data)
-    print("Grafik bileşenleri test edildi") 
+    print("Grafik bileşenleri test edildi")
