@@ -8,10 +8,9 @@ import pandas as pd
 import numpy as np
 import requests
 import logging
-from datetime import datetime, timedelta
+from datetime import datetime
 from typing import Dict, List, Any, Optional
 import concurrent.futures
-import time
 from dataclasses import dataclass
 
 # Gemini AI API
