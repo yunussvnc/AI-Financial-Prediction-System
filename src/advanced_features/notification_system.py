@@ -11,9 +11,7 @@ import logging
 from datetime import datetime
 from email.mime.text import MIMEText
 from email.mime.multipart import MIMEMultipart
-from email.mime.image import MIMEImage
-from typing import Dict, List, Optional
-import pandas as pd
+from typing import Dict
 
 class AdvancedNotificationSystem:
     """Gelişmiş bildirim sistemi"""
