@@ -5,10 +5,10 @@ Machine Learning ve Deep Learning ile sinyal analizi
 
 import pandas as pd
 import numpy as np
-from datetime import datetime, timedelta
+from datetime import datetime
 import pickle
 import os
-from typing import Dict, List, Tuple, Optional
+from typing import Dict
 import logging
 
 class AISignalGenerator:
@@ -148,7 +148,7 @@ class AISignalGenerator:
         try:
             import xgboost as xgb
             from sklearn.model_selection import train_test_split
-            from sklearn.metrics import accuracy_score, classification_report
+            from sklearn.metrics import accuracy_score
             
             # Özellikler hazırla
             features_df = self.prepare_features(df)
@@ -226,7 +226,6 @@ class AISignalGenerator:
     def train_lstm_model(self, df: pd.DataFrame, symbol: str, sequence_length: int = 60):
         """LSTM model eğitimi"""
         try:
-            import tensorflow as tf
             from tensorflow.keras.models import Sequential
             from tensorflow.keras.layers import LSTM, Dense, Dropout
             from sklearn.preprocessing import MinMaxScaler
