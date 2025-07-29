@@ -7,8 +7,8 @@ import schedule
 import time
 import threading
 import logging
-from datetime import datetime, timedelta
-from typing import Callable, Dict, List, Optional, Any
+from datetime import datetime
+from typing import Dict, List, Optional, Any
 import json
 import os
 from dataclasses import dataclass, asdict
