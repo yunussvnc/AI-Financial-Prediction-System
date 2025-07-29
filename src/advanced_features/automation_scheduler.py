@@ -10,8 +10,7 @@ from datetime import datetime, timedelta
 import json
 import os
 import logging
-from typing import Dict, List, Callable, Optional
-import pandas as pd
+from typing import Dict, Callable
 
 class AdvancedScheduler:
     """Gelişmiş zamanlama sistemi"""
