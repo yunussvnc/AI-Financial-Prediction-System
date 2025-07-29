@@ -4,7 +4,7 @@ Gelişmiş teknik gösterge hesaplama modülü
 import pandas as pd
 import numpy as np
 import pandas_ta as ta
-from typing import Dict, List, Optional, Tuple
+from typing import List, Tuple
 from loguru import logger
 import math
 
