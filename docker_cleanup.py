@@ -5,7 +5,6 @@ Removes unused Docker images, containers, and volumes
 """
 
 import subprocess
-import sys
 
 def run_command(command, description):
     """Run a shell command and handle errors"""

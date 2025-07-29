@@ -10,7 +10,7 @@
 # Docker kullanımı sadece production deployment için önerilir
 
 # Python 3.11 base image (daha güncel ve güvenli)
-FROM python:3.11-slim
+FROM python:3.11-slim-bookworm
 # Çalışma dizinini ayarla
 WORKDIR /app
 
