@@ -2,7 +2,7 @@
 Proje konfigürasyon ayarları
 """
 import os
-from typing import List, Dict
+from typing import List
 from dataclasses import dataclass, field
 
 @dataclass
