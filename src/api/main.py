@@ -5,12 +5,8 @@ from fastapi import FastAPI, HTTPException, BackgroundTasks
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from datetime import datetime
-import pandas as pd
-import numpy as np
-from typing import Dict, List, Optional, Any
+from typing import Dict, List, Any
 from loguru import logger
-import asyncio
-import time
 
 from config.settings import config
 from src.data.collectors.yahoo_finance_collector import YahooFinanceCollector
