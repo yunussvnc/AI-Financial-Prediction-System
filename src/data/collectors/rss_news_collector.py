@@ -6,12 +6,11 @@ Finansal haberler için RSS kaynaklarından veri toplama
 import feedparser
 import requests
 from datetime import datetime, timedelta
-from typing import List, Dict, Optional
+from typing import List, Dict
 import logging
 from dataclasses import dataclass
 import time
 import re
-from urllib.parse import urlparse
 
 # Logging yapılandırması
 logging.basicConfig(level=logging.INFO)
