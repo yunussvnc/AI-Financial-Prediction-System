@@ -6,9 +6,9 @@ pandas-ta kullanarak kapsamlı teknik göstergeler
 import pandas as pd
 import numpy as np
 import pandas_ta as ta
-from typing import Dict, List, Optional, Tuple
+from typing import Dict, Optional
 import yfinance as yf
-from datetime import datetime, timedelta
+from datetime import datetime
 import logging
 
 # Logging yapılandırması
