@@ -4,7 +4,6 @@ Manuel Telegram Bot Test
 """
 
 import requests
-import json
 from config.telegram_config import TELEGRAM_BOT_TOKEN
 
 def send_message_to_chat(chat_id: str, message: str):
