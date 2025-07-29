@@ -7,7 +7,6 @@ Removes temporary files, cache files, and unnecessary artifacts
 import os
 import shutil
 import glob
-import sys
 from pathlib import Path
 
 def remove_pycache_dirs():
