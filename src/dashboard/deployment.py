@@ -4,16 +4,11 @@ Dashboard Deployment ve Monitoring Modülü
 import streamlit as st
 import subprocess
 import os
-import sys
 import json
 import time
 import psutil
 import requests
 from datetime import datetime, timedelta
-from typing import Dict, List, Optional
-import logging
-import threading
-import schedule
 import numpy as np
 
 
