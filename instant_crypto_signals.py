@@ -2,14 +2,10 @@
 Anlık Kripto Sinyal Sistemi
 Hemen al/sat emirleri için özel bot
 """
-import requests
-import json
 import time
-import pandas as pd
 import numpy as np
 from datetime import datetime
 from typing import Dict, List
-import threading
 import queue
 
 class InstantCryptoSignals:
