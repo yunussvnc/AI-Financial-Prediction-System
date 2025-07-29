@@ -3,7 +3,6 @@ Basit Kripto AI Yorum Sistemi
 Tüm coinler için hızlı analiz
 """
 import random
-import time
 from datetime import datetime
 
 class SimpleCryptoAI:

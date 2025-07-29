@@ -4,7 +4,6 @@ Bu script ile bot'unuzu test edebilir ve chat ID'nizi bulabilirsiniz
 """
 
 import asyncio
-from telegram import Bot
 from telegram.ext import Application, CommandHandler, MessageHandler, filters
 import logging
 
