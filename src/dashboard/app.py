@@ -8,12 +8,9 @@ import plotly.graph_objects as go
 import plotly.express as px
 from plotly.subplots import make_subplots
 import requests
-import json
 from datetime import datetime, timedelta
 import time
 from typing import Dict, List, Optional
-import asyncio
-import threading
 import sys
 import os
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '../../')))
@@ -69,7 +66,6 @@ except ImportError as e:
 try:
     from src.data.collectors.rss_news_collector import RSSNewsCollector
     from src.features.technical_indicators.advanced_ta import AdvancedTechnicalAnalyzer
-    from src.notifications.telegram_bot import TelegramNotificationBot
     from src.automation.scheduler import AutomationScheduler
     NEW_FEATURES_ENABLED = True
     print("✅ Yeni özellikler yüklendi")
@@ -79,7 +75,7 @@ except ImportError as e:
 
 # Finnhub API import
 try:
-    from src.data.collectors.finnhub_collector import FinnhubAPI, FinnhubDataProcessor
+    from src.data.collectors.finnhub_collector import FinnhubAPI
     FINNHUB_ENABLED = True
     print("✅ Finnhub API yüklendi")
 except ImportError as e:
@@ -3158,7 +3154,6 @@ Güven: %{confidence*100:.1f} | Beklenen Kâr: %{profit_pct:.2f}
         """Toplu hisse senedi AI analizi"""
         try:
             import random
-            from datetime import datetime
             
             st.info("🧠 AI analizi başlatılıyor...")
             
