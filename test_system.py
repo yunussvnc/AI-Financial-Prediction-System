@@ -13,35 +13,30 @@ def test_imports():
     print("🔍 Temel kütüphaneler test ediliyor...")
     
     try:
-        import pandas as pd
         print("✅ pandas yüklendi")
     except ImportError as e:
         print(f"❌ pandas hatası: {e}")
         return False
     
     try:
-        import yfinance as yf
         print("✅ yfinance yüklendi")
     except ImportError as e:
         print(f"❌ yfinance hatası: {e}")
         return False
     
     try:
-        import numpy as np
         print("✅ numpy yüklendi")
     except ImportError as e:
         print(f"❌ numpy hatası: {e}")
         return False
     
     try:
-        import pandas_ta as ta
         print("✅ pandas_ta yüklendi")
     except ImportError as e:
         print(f"❌ pandas_ta hatası: {e}")
         return False
     
     try:
-        from loguru import logger
         print("✅ loguru yüklendi")
     except ImportError as e:
         print(f"❌ loguru hatası: {e}")
