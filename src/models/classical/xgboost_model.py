@@ -8,14 +8,13 @@ from sklearn.ensemble import RandomForestClassifier, GradientBoostingClassifier,
 from sklearn.linear_model import LogisticRegression
 from sklearn.svm import SVC
 from sklearn.neural_network import MLPClassifier
-from sklearn.model_selection import train_test_split, GridSearchCV, cross_val_score
+from sklearn.model_selection import train_test_split, cross_val_score
 from sklearn.preprocessing import StandardScaler, RobustScaler
-from sklearn.feature_selection import SelectKBest, f_classif, RFE
-from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score, classification_report
-from sklearn.pipeline import Pipeline
+from sklearn.feature_selection import SelectKBest, f_classif
+from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score
 import joblib
 import optuna
-from typing import Dict, List, Optional, Tuple, Any
+from typing import Dict, Tuple, Any
 from loguru import logger
 import warnings
 warnings.filterwarnings('ignore')
@@ -24,7 +23,6 @@ import sys
 import os
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '../../../')))
 
-from config.settings import config
 
 
 class AdvancedMLModels:
