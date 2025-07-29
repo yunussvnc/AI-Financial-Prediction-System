@@ -3,14 +3,8 @@ Responsive Dashboard Tasarımı ve Performans Optimizasyonu
 """
 import streamlit as st
 import pandas as pd
-import numpy as np
-from typing import Dict, List, Optional, Tuple
-import time
-import threading
+from typing import Dict, List
 from concurrent.futures import ThreadPoolExecutor
-import asyncio
-import json
-import pickle
 from functools import lru_cache
 
 
