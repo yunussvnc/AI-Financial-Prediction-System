@@ -4,7 +4,6 @@ Direct HTTP API ile mesaj gönder
 """
 
 import requests
-import json
 from config.telegram_config import TELEGRAM_BOT_TOKEN
 
 def send_message_now():
