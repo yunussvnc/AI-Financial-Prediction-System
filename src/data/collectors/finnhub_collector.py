@@ -5,7 +5,6 @@ Gerçek zamanlı hisse senedi verileri ve piyasa analizi
 
 import requests
 import pandas as pd
-import numpy as np
 from datetime import datetime, timedelta
 import time
 import logging

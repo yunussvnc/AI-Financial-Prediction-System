@@ -1,16 +1,13 @@
 """
 Dashboard Test Modülü
 """
-import unittest
 import streamlit as st
 import pandas as pd
 import numpy as np
 import requests
 import json
-from datetime import datetime, timedelta
-from typing import Dict, List, Optional
-import asyncio
-import threading
+from datetime import datetime
+from typing import Dict
 import time
 
 from src.dashboard.app import ModernDashboardApp

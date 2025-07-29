@@ -4,13 +4,12 @@ Veri Kaynakları Test Modülü
 import asyncio
 import pandas as pd
 import numpy as np
-from datetime import datetime, timedelta
-from typing import Dict, List, Optional
+from datetime import datetime
+from typing import Dict
 import time
 from loguru import logger
 
 from src.data.collectors.multi_source_collector import MultiSourceDataCollector, DataQualityChecker
-from config.settings import config
 
 
 class DataSourceTester:
