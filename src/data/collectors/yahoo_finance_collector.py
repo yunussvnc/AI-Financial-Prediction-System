@@ -3,12 +3,10 @@ Yahoo Finance API'sinden veri toplama modülü
 """
 import yfinance as yf
 import pandas as pd
-from datetime import datetime, timedelta
 from typing import Optional, Dict, List
 import time
 from loguru import logger
 
-from config.settings import config
 
 
 class YahooFinanceCollector:
