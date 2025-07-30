@@ -36,19 +36,24 @@ except ImportError as e:
     BINANCE_API_SECRET = None
     print(f"Kripto Trading Bot yüklenemedi: {e}")
 
-# OpenAI AI import etmeye çalış (İkinci tanımlama)
+# OpenAI AI güvenli konfigürasyonu
 try:
     import openai
+    from config.env_config import env_config
+    
     if 'OPENAI_ENABLED' not in globals():
         OPENAI_ENABLED = True
-        # OpenAI API key'ini buraya ekleyin
-        OPENAI_API_KEY = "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"
-        openai.api_key = OPENAI_API_KEY
-        print("✅ OpenAI başarıyla yüklendi ve yapılandırıldı (İkinci tanımlama)")
+        # Environment'tan güvenli bir şekilde API key'i al
+        openai_config = env_config.get_openai_config()
+        openai.api_key = openai_config['api_key']
+        print("✅ OpenAI güvenli konfigürasyon ile yüklendi")
 except ImportError as e:
     if 'OPENAI_ENABLED' not in globals():
         OPENAI_ENABLED = False
     print(f"⚠️ OpenAI yüklenemedi: {e}")
+except ValueError as e:
+    OPENAI_ENABLED = False
+    print(f"⚠️ OpenAI konfigürasyon hatası: {e}")
 
 # Gelişmiş özellikler import
 try:
@@ -82,14 +87,18 @@ except ImportError as e:
     FINNHUB_ENABLED = False
     print(f"⚠️ Finnhub API yüklenemedi: {e}")
 
-# OpenAI AI import etmeye çalış
+# OpenAI AI konfigürasyonu - merkezi yönetim
 try:
     import openai
+    from config.env_config import env_config
     OPENAI_ENABLED = True
-    # OpenAI API key'ini buraya ekleyin
-    OPENAI_API_KEY = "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"
-    openai.api_key = OPENAI_API_KEY
+    # Güvenli environment config kullanımı
+    openai_config = env_config.get_openai_config()
+    openai.api_key = openai_config['api_key']
     print("✅ OpenAI başarıyla yüklendi ve yapılandırıldı")
+except ImportError as e:
+    OPENAI_ENABLED = False
+    print(f"⚠️ OpenAI yüklenemedi: {e}")
 except Exception as e:
     OPENAI_ENABLED = False
     print(f"❌ OpenAI hatası: {e}")
