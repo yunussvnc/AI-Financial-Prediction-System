@@ -36,19 +36,19 @@ except ImportError as e:
     BINANCE_API_SECRET = None
     print(f"Kripto Trading Bot yüklenemedi: {e}")
 
-# Gemini AI import etmeye çalış
+# OpenAI AI import etmeye çalış (İkinci tanımlama)
 try:
-    import google.generativeai as genai
-    GEMINI_ENABLED = True
-    # Gemini API key'ini buraya ekleyin
-    GEMINI_API_KEY = "AIzaSyCXhkIsP9CChEnzsdlcemvl64vphtZHRrE"  # Gerçek API key
-    genai.configure(api_key=GEMINI_API_KEY)
-    GEMINI_MODEL = genai.GenerativeModel('gemini-pro')
-    print("✅ Gemini AI başarıyla yüklendi ve yapılandırıldı")
+    import openai
+    if 'OPENAI_ENABLED' not in globals():
+        OPENAI_ENABLED = True
+        # OpenAI API key'ini buraya ekleyin
+        OPENAI_API_KEY = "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"
+        openai.api_key = OPENAI_API_KEY
+        print("✅ OpenAI başarıyla yüklendi ve yapılandırıldı (İkinci tanımlama)")
 except ImportError as e:
-    GEMINI_ENABLED = False
-    GEMINI_MODEL = None
-    print(f"⚠️ Gemini AI yüklenemedi: {e}")
+    if 'OPENAI_ENABLED' not in globals():
+        OPENAI_ENABLED = False
+    print(f"⚠️ OpenAI yüklenemedi: {e}")
 
 # Gelişmiş özellikler import
 try:
@@ -82,19 +82,17 @@ except ImportError as e:
     FINNHUB_ENABLED = False
     print(f"⚠️ Finnhub API yüklenemedi: {e}")
 
-# Gemini AI import etmeye çalış (düzeltilmiş)
+# OpenAI AI import etmeye çalış
 try:
-    import google.generativeai as genai
-    GEMINI_ENABLED = True
-    # Gemini API key'ini buraya ekleyin
-    GEMINI_API_KEY = "AIzaSyCXhkIsP9CChEnzsdlcemvl64vphtZHRrE"  # Gerçek API key
-    genai.configure(api_key=GEMINI_API_KEY)
-    GEMINI_MODEL = genai.GenerativeModel('gemini-pro')
-    print("✅ Gemini AI başarıyla yüklendi ve yapılandırıldı")
+    import openai
+    OPENAI_ENABLED = True
+    # OpenAI API key'ini buraya ekleyin
+    OPENAI_API_KEY = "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"
+    openai.api_key = OPENAI_API_KEY
+    print("✅ OpenAI başarıyla yüklendi ve yapılandırıldı")
 except Exception as e:
-    GEMINI_ENABLED = False
-    GEMINI_MODEL = None
-    print(f"❌ Gemini AI hatası: {e}")
+    OPENAI_ENABLED = False
+    print(f"❌ OpenAI hatası: {e}")
 
 # Kripto Trading Bot entegrasyonu
 try:
