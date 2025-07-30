@@ -9,6 +9,7 @@ from loguru import logger
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from config.settings import config
+from src.utils.port_manager import port_manager
 
 def setup_logging():
     """Logging konfigürasyonu"""
@@ -52,11 +53,15 @@ if __name__ == "__main__":
         logger.info("Piyasa Tahmin Sistemi başlatılıyor...")
         logger.info(f"Desteklenen hisse senetleri: {len(config.model.symbols)}")
         logger.info(f"Tahmin aralıkları: {config.model.prediction_intervals}")
-        logger.info(f"API sunucusu başlatılıyor: http://{config.app.api_host}:{config.app.api_port}")
+        
+        # Dynamic port allocation
+        api_port = port_manager.allocate_api_port()
+        logger.info(f"API sunucusu başlatılıyor: http://{config.app.api_host}:{api_port}")
+        
         uvicorn.run(
             "src.api.main:app",
             host=config.app.api_host,
-            port=8001,  # Port değiştirildi - 8000 kullanımda
+            port=api_port,  # Dynamic port
             reload=config.app.debug,
             log_level=config.app.log_level.lower()
         )
