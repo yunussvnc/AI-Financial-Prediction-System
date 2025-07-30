@@ -15,8 +15,19 @@ import sys
 import os
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '../../')))
 
+# Feature flags ile kontrollü değişken tanımlamaları
 from config.settings import config
 from config.feature_flags import feature_flags, print_feature_status
+
+# Global değişkenleri tanımla
+OPENAI_ENABLED = False
+CRYPTO_BOT_ENABLED = False
+FINNHUB_ENABLED = False
+ADVANCED_FEATURES_ENABLED = False
+NEW_FEATURES_ENABLED = False
+CRYPTO_ENABLED = False
+BINANCE_API_KEY = None
+BINANCE_API_SECRET = None
 
 # Feature status yazdır
 print_feature_status()
@@ -30,11 +41,17 @@ if feature_flags.is_enabled('CRYPTO_BOT_ENABLED'):
         except ImportError:
             BINANCE_API_KEY = None
             BINANCE_API_SECRET = None
+        CRYPTO_BOT_ENABLED = True
+        CRYPTO_ENABLED = True
         print("✅ Kripto Trading Bot yüklendi")
     except ImportError as e:
         print(f"⚠️ Kripto Trading Bot yüklenemedi: {e}")
+        CRYPTO_BOT_ENABLED = False
+        CRYPTO_ENABLED = False
 else:
     print("⚠️ Kripto para özelliği devre dışı")
+    CRYPTO_BOT_ENABLED = False
+    CRYPTO_ENABLED = False
 
 # OpenAI AI güvenli konfigürasyonu
 try:
