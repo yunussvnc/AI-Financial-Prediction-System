@@ -42,6 +42,22 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+# Global error handler
+@app.exception_handler(APIError)
+async def api_error_handler(request: Request, exc: APIError):
+    return JSONResponse(
+        status_code=exc.status_code,
+        content=create_error_response(exc, request_id=str(id(request)))
+    )
+
+@app.exception_handler(Exception)
+async def general_error_handler(request: Request, exc: Exception):
+    logger.error(f"Unhandled exception: {str(exc)}")
+    return JSONResponse(
+        status_code=500,
+        content=create_error_response(exc, request_id=str(id(request)))
+    )
+
 # Global değişkenler
 data_collector = YahooFinanceCollector()
 technical_indicators = AdvancedTechnicalIndicators()
