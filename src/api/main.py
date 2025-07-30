@@ -180,15 +180,31 @@ async def load_all_models():
 
 
 @app.get("/health")
+@handle_api_errors
 async def health_check():
-    """Sistem sağlık kontrolü"""
-    return {
-        "status": "healthy",
-        "timestamp": datetime.now().isoformat(),
-        "models_loaded": len([m for m in models_loaded.values() if m]),
-        "symbols_supported": len(config.model.symbols),
-        "intervals_supported": config.model.prediction_intervals
-    }
+    """Gelişmiş sistem sağlık kontrolü"""
+    try:
+        # Sistem health check'lerini çalıştır
+        health_results = health_checker.run_checks()
+        
+        # API specific checks
+        api_status = {
+            "models_loaded": len([m for m in models_loaded.values() if m]),
+            "symbols_supported": len(config.model.symbols),
+            "intervals_supported": config.model.prediction_intervals,
+            "environment_config": "loaded" if env_config else "missing"
+        }
+        
+        return {
+            "status": health_results.get("overall_status", "healthy"),
+            "timestamp": datetime.now().isoformat(),
+            "api": api_status,
+            "system": health_results.get("checks", {}),
+            "version": "2.0.0"
+        }
+    except Exception as e:
+        logger.error(f"Health check failed: {e}")
+        raise APIError("Health check failed", 503)
 
 
 @app.post("/predict", response_model=PredictionResponse)
