@@ -106,20 +106,21 @@ except Exception as e:
     OPENAI_ENABLED = False
     print(f"❌ OpenAI hatası: {e}")
 
-# Kripto Trading Bot entegrasyonu
-try:
-    sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(__file__))))
-    from crypto_trading_bot import CryptoTradingBot
+# Kripto Trading Bot entegrasyonu - merkezi feature flag yönetimi
+if feature_flags.is_enabled('CRYPTO_BOT_ENABLED'):
     try:
-        from binance_config import BINANCE_API_KEY, BINANCE_API_SECRET
-        CRYPTO_BOT_ENABLED = True
+        sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(__file__))))
+        from crypto_trading_bot import CryptoTradingBot
+        try:
+            from binance_config import BINANCE_API_KEY, BINANCE_API_SECRET
+        except ImportError:
+            BINANCE_API_KEY = None
+            BINANCE_API_SECRET = None
+        print("✅ Kripto Trading Bot entegrasyonu aktif")
     except ImportError:
-        BINANCE_API_KEY = None
-        BINANCE_API_SECRET = None
-        CRYPTO_BOT_ENABLED = True  # Halka açık verilerle çalışabilir
-except ImportError:
-    CRYPTO_BOT_ENABLED = False
-    print("⚠️ Kripto Trading Bot yüklenemedi")
+        print("⚠️ Kripto Trading Bot yüklenemedi")
+else:
+    print("⚠️ Kripto Trading Bot devre dışı")
 
 
 # Sayfa konfigürasyonu
