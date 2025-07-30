@@ -72,6 +72,22 @@ except ValueError as e:
     OPENAI_ENABLED = False
     print(f"⚠️ OpenAI konfigürasyon hatası: {e}")
 
+# OpenAI AI konfigürasyonu - merkezi yönetim
+try:
+    import openai
+    from config.env_config import env_config
+    OPENAI_ENABLED = True
+    # Güvenli environment config kullanımı
+    openai_config = env_config.get_openai_config()
+    openai.api_key = openai_config['api_key']
+    print("✅ OpenAI başarıyla yüklendi ve yapılandırıldı")
+except ImportError as e:
+    OPENAI_ENABLED = False
+    print(f"⚠️ OpenAI yüklenemedi: {e}")
+except Exception as e:
+    OPENAI_ENABLED = False
+    print(f"❌ OpenAI hatası: {e}")
+
 # Gelişmiş özellikler - feature flag ile
 if feature_flags.is_enabled('ADVANCED_FEATURES_ENABLED'):
     try:
@@ -79,11 +95,14 @@ if feature_flags.is_enabled('ADVANCED_FEATURES_ENABLED'):
         from src.advanced_features.ai_signal_generator import AISignalGenerator
         from src.advanced_features.automation_scheduler import AdvancedScheduler, TradingAutomation
         from src.advanced_features.notification_system import AdvancedNotificationSystem
+        ADVANCED_FEATURES_ENABLED = True
         print("✅ Gelişmiş özellikler yüklendi")
     except ImportError as e:
         print(f"⚠️ Gelişmiş özellikler yüklenemedi: {e}")
+        ADVANCED_FEATURES_ENABLED = False
 else:
     print("⚠️ Gelişmiş özellikler devre dışı")
+    ADVANCED_FEATURES_ENABLED = False
 
 # Yeni özellikler - feature flag ile
 if feature_flags.is_enabled('NEW_FEATURES_ENABLED'):
@@ -91,21 +110,27 @@ if feature_flags.is_enabled('NEW_FEATURES_ENABLED'):
         from src.data.collectors.rss_news_collector import RSSNewsCollector
         from src.features.technical_indicators.advanced_ta import AdvancedTechnicalAnalyzer
         from src.automation.scheduler import AutomationScheduler
+        NEW_FEATURES_ENABLED = True
         print("✅ Yeni özellikler yüklendi")
     except ImportError as e:
         print(f"⚠️ Yeni özellikler yüklenemedi: {e}")
+        NEW_FEATURES_ENABLED = False
 else:
     print("⚠️ Yeni özellikler devre dışı")
+    NEW_FEATURES_ENABLED = False
 
 # Finnhub API - feature flag ile
 if feature_flags.is_enabled('FINNHUB_ENABLED'):
     try:
         from src.data.collectors.finnhub_collector import FinnhubAPI
+        FINNHUB_ENABLED = True
         print("✅ Finnhub API yüklendi")
     except ImportError as e:
         print(f"⚠️ Finnhub API yüklenemedi: {e}")
+        FINNHUB_ENABLED = False
 else:
     print("⚠️ Finnhub API devre dışı")
+    FINNHUB_ENABLED = False
 
 # OpenAI AI konfigürasyonu - merkezi yönetim
 try:
