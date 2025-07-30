@@ -462,10 +462,19 @@ class AdvancedMLModels:
                 scaler_path = f"models/{symbol}_{interval}_{model_type}_scaler.pkl"
                 selector_path = f"models/{symbol}_{interval}_{model_type}_selector.pkl"
                 
+                # Dosya mevcudiyetini kontrol et
+                if not os.path.exists(model_path):
+                    logger.warning(f"Model dosyası bulunamadı: {model_path}")
+                    continue
+                
                 # Yükle
                 self.models[model_key] = joblib.load(model_path)
-                self.scalers[model_key] = joblib.load(scaler_path)
-                self.feature_selectors[model_key] = joblib.load(selector_path)
+                
+                # Scaler ve selector opsiyonel
+                if os.path.exists(scaler_path):
+                    self.scalers[model_key] = joblib.load(scaler_path)
+                if os.path.exists(selector_path):
+                    self.feature_selectors[model_key] = joblib.load(selector_path)
                 
                 logger.info(f"Model yüklendi: {model_path}")
             
