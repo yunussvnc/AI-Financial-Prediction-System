@@ -1,6 +1,10 @@
 """
 FastAPI tabanlı REST API
 """
+import sys
+import os
+sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(__file__))))
+
 from fastapi import FastAPI, HTTPException, BackgroundTasks
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
@@ -9,6 +13,7 @@ from typing import Dict, List, Any
 from loguru import logger
 
 from config.settings import config
+from config.env_config import env_config
 from src.data.collectors.yahoo_finance_collector import YahooFinanceCollector
 from src.features.technical_indicators.indicators import AdvancedTechnicalIndicators
 from src.models.classical.xgboost_model import AdvancedMLModels
@@ -105,6 +110,20 @@ class ModelInfoResponse(BaseModel):
     best_model: str
     last_training: datetime
     feature_importance: Dict[str, float]
+
+
+class AIAnalysisRequest(BaseModel):
+    """AI Analizi isteği"""
+    symbol: str
+    prompt: str = "Bu hisse senedi hakkında detaylı analiz yap"
+
+
+class AIAnalysisResponse(BaseModel):
+    """AI Analizi yanıtı"""
+    symbol: str
+    analysis: str
+    timestamp: datetime
+    model_used: str
 
 
 @app.on_event("startup")
@@ -498,6 +517,119 @@ async def update_stock_list():
     except Exception as e:
         logger.error(f"Hisse listesi güncelleme hatası: {e}")
         raise HTTPException(status_code=500, detail=f"Hisse listesi güncelleme hatası: {str(e)}")
+
+
+@app.post("/ai/analyze", response_model=AIAnalysisResponse)
+async def ai_analyze_stock(request: AIAnalysisRequest):
+    """
+    OpenAI ile hisse senedi analizi yapar
+    
+    Args:
+        request: AI analizi isteği
+    
+    Returns:
+        AIAnalysisResponse: AI analizi sonucu
+    """
+    try:
+        import openai
+        from openai import OpenAI
+        
+        # OpenAI istemcisini başlat
+        client = OpenAI(api_key=env_config.OPENAI_API_KEY)
+        
+        symbol = request.symbol.upper()
+        
+        # Hisse verisini topla
+        logger.info(f"📊 {symbol} verisi toplanıyor...")
+        
+        from datetime import datetime, timedelta
+        end_date = datetime.now().strftime('%Y-%m-%d')
+        start_date = (datetime.now() - timedelta(days=30)).strftime('%Y-%m-%d')
+        
+        data = data_collector.get_historical_data(symbol, start_date, end_date, interval="1d")
+        
+        if data is None or data.empty:
+            raise HTTPException(status_code=404, detail=f"{symbol} verisi bulunamadı")
+        
+        # Hisse analizi yap
+        analysis = stock_analyzer.analyze_stock_potential(symbol)
+        
+        # AI için prompt hazırla
+        current_price = data.iloc[-1]['close'] if not data.empty else 0
+        price_change = ((current_price - data.iloc[0]['close']) / data.iloc[0]['close'] * 100) if len(data) > 1 else 0
+        
+        ai_prompt = f"""
+        {request.prompt}
+        
+        Hisse Senedi: {symbol}
+        Güncel Fiyat: {current_price:.2f} TL
+        30 Günlük Değişim: %{price_change:.2f}
+        
+        Teknik Analiz Verileri:
+        - Teknik Skor: {analysis.get('technical_score', 0):.2f}/1.00
+        - Momentum Skor: {analysis.get('momentum_score', 0):.2f}/1.00
+        - Volatilite Skor: {analysis.get('volatility_score', 0):.2f}/1.00
+        - Hacim Skor: {analysis.get('volume_score', 0):.2f}/1.00
+        - Toplam Skor: {analysis.get('total_score', 0):.2f}/1.00
+        - Potansiyel Seviye: {analysis.get('potential_level', 'Bilinmiyor')}
+        
+        Son 5 günlük fiyat verileri:
+        {data[['close', 'volume']].tail().to_string()}
+        
+        Lütfen bu verileri analiz ederek kapsamlı bir yatırım önerisi ver. Teknik analiz, risk değerlendirmesi ve gelecek öngörüleri dahil et.
+        """
+        
+        # OpenAI API çağrısı
+        response = client.chat.completions.create(
+            model=env_config.MODEL_NAME,
+            messages=[
+                {
+                    "role": "system", 
+                    "content": "Sen uzman bir finansal analistin. Hisse senedi analizlerinde teknik analiz, risk yönetimi ve piyasa trendlerini kullanarak detaylı öneriler veriyorsun."
+                },
+                {
+                    "role": "user", 
+                    "content": ai_prompt
+                }
+            ],
+            temperature=env_config.MODEL_TEMPERATURE,
+            max_tokens=env_config.MAX_TOKENS
+        )
+        
+        ai_analysis = response.choices[0].message.content
+        
+        # Yanıtı hazırla
+        result = AIAnalysisResponse(
+            symbol=symbol,
+            analysis=ai_analysis,
+            timestamp=datetime.now(),
+            model_used=env_config.MODEL_NAME
+        )
+        
+        logger.info(f"✅ {symbol} AI analizi tamamlandı")
+        return result
+        
+    except Exception as e:
+        logger.error(f"AI analiz hatası: {e}")
+        raise HTTPException(status_code=500, detail=f"AI analiz hatası: {str(e)}")
+
+
+@app.get("/config/check")
+async def check_config():
+    """
+    Yapılandırma durumunu kontrol eder
+    
+    Returns:
+        Dict: Yapılandırma durumu
+    """
+    return {
+        "openai_configured": bool(env_config.OPENAI_API_KEY),
+        "api_host": env_config.API_HOST,
+        "api_port": env_config.API_PORT,
+        "debug_mode": env_config.DEBUG,
+        "model_name": env_config.MODEL_NAME,
+        "log_level": env_config.LOG_LEVEL
+    }
 
 
 if __name__ == "__main__":
