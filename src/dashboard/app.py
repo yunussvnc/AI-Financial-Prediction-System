@@ -16,25 +16,25 @@ import os
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '../../')))
 
 from config.settings import config
+from config.feature_flags import feature_flags, print_feature_status
 
-# Kripto para entegrasyonu
-try:
-    from crypto_integration import crypto_api
-    CRYPTO_ENABLED = True
-except ImportError:
-    CRYPTO_ENABLED = False
-    print("⚠️ Kripto para entegrasyonu yüklenemedi")
+# Feature status yazdır
+print_feature_status()
 
-# Kripto Trading Bot'u import etmeye çalış
-try:
-    from crypto_trading_bot import CryptoTradingBot
-    from binance_config import BINANCE_API_KEY, BINANCE_API_SECRET
-    CRYPTO_BOT_ENABLED = True
-except ImportError as e:
-    CRYPTO_BOT_ENABLED = False
-    BINANCE_API_KEY = None
-    BINANCE_API_SECRET = None
-    print(f"Kripto Trading Bot yüklenemedi: {e}")
+# Kripto para entegrasyonu - feature flag ile
+if feature_flags.is_enabled('CRYPTO_BOT_ENABLED'):
+    try:
+        from crypto_trading_bot import CryptoTradingBot
+        try:
+            from binance_config import BINANCE_API_KEY, BINANCE_API_SECRET
+        except ImportError:
+            BINANCE_API_KEY = None
+            BINANCE_API_SECRET = None
+        print("✅ Kripto Trading Bot yüklendi")
+    except ImportError as e:
+        print(f"⚠️ Kripto Trading Bot yüklenemedi: {e}")
+else:
+    print("⚠️ Kripto para özelliği devre dışı")
 
 # OpenAI AI güvenli konfigürasyonu
 try:
@@ -55,37 +55,40 @@ except ValueError as e:
     OPENAI_ENABLED = False
     print(f"⚠️ OpenAI konfigürasyon hatası: {e}")
 
-# Gelişmiş özellikler import
-try:
-    from src.advanced_features.websocket_data_collector import AdvancedDataCollector, TechnicalAnalysisEngine
-    from src.advanced_features.ai_signal_generator import AISignalGenerator
-    from src.advanced_features.automation_scheduler import AdvancedScheduler, TradingAutomation
-    from src.advanced_features.notification_system import AdvancedNotificationSystem
-    ADVANCED_FEATURES_ENABLED = True
-    print("✅ Gelişmiş özellikler yüklendi")
-except ImportError as e:
-    ADVANCED_FEATURES_ENABLED = False
-    print(f"⚠️ Gelişmiş özellikler yüklenemedi: {e}")
+# Gelişmiş özellikler - feature flag ile
+if feature_flags.is_enabled('ADVANCED_FEATURES_ENABLED'):
+    try:
+        from src.advanced_features.websocket_data_collector import AdvancedDataCollector, TechnicalAnalysisEngine
+        from src.advanced_features.ai_signal_generator import AISignalGenerator
+        from src.advanced_features.automation_scheduler import AdvancedScheduler, TradingAutomation
+        from src.advanced_features.notification_system import AdvancedNotificationSystem
+        print("✅ Gelişmiş özellikler yüklendi")
+    except ImportError as e:
+        print(f"⚠️ Gelişmiş özellikler yüklenemedi: {e}")
+else:
+    print("⚠️ Gelişmiş özellikler devre dışı")
 
-# Yeni özellikler import
-try:
-    from src.data.collectors.rss_news_collector import RSSNewsCollector
-    from src.features.technical_indicators.advanced_ta import AdvancedTechnicalAnalyzer
-    from src.automation.scheduler import AutomationScheduler
-    NEW_FEATURES_ENABLED = True
-    print("✅ Yeni özellikler yüklendi")
-except ImportError as e:
-    NEW_FEATURES_ENABLED = False
-    print(f"⚠️ Yeni özellikler yüklenemedi: {e}")
+# Yeni özellikler - feature flag ile
+if feature_flags.is_enabled('NEW_FEATURES_ENABLED'):
+    try:
+        from src.data.collectors.rss_news_collector import RSSNewsCollector
+        from src.features.technical_indicators.advanced_ta import AdvancedTechnicalAnalyzer
+        from src.automation.scheduler import AutomationScheduler
+        print("✅ Yeni özellikler yüklendi")
+    except ImportError as e:
+        print(f"⚠️ Yeni özellikler yüklenemedi: {e}")
+else:
+    print("⚠️ Yeni özellikler devre dışı")
 
-# Finnhub API import
-try:
-    from src.data.collectors.finnhub_collector import FinnhubAPI
-    FINNHUB_ENABLED = True
-    print("✅ Finnhub API yüklendi")
-except ImportError as e:
-    FINNHUB_ENABLED = False
-    print(f"⚠️ Finnhub API yüklenemedi: {e}")
+# Finnhub API - feature flag ile
+if feature_flags.is_enabled('FINNHUB_ENABLED'):
+    try:
+        from src.data.collectors.finnhub_collector import FinnhubAPI
+        print("✅ Finnhub API yüklendi")
+    except ImportError as e:
+        print(f"⚠️ Finnhub API yüklenemedi: {e}")
+else:
+    print("⚠️ Finnhub API devre dışı")
 
 # OpenAI AI konfigürasyonu - merkezi yönetim
 try:
