@@ -4,7 +4,15 @@ Centralized feature management system
 """
 import os
 from typing import Dict, Any
-from config.env_config import env_config
+
+# Güvenli import - circular import'u önlemek için
+try:
+    from .env_config import env_config
+except ImportError:
+    # Fallback - direct environment read
+    class FallbackConfig:
+        OPENAI_API_KEY = os.getenv('OPENAI_API_KEY', '')
+    env_config = FallbackConfig()
 
 
 class FeatureFlags:
