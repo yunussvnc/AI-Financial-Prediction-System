@@ -1,0 +1,46 @@
+# Core dependencies only - without TensorFlow for quick setup
+streamlit>=1.28.0
+pandas>=2.0.0
+numpy>=1.24.0
+plotly>=5.17.0
+requests>=2.31.0
+loguru>=0.7.0
+
+# API and web framework
+fastapi>=0.104.0
+uvicorn>=0.24.0
+pydantic>=2.5.0
+
+# Data collection and processing
+yfinance>=0.2.18
+ta>=0.10.2
+pandas-ta>=0.3.14b0
+scikit-learn>=1.3.0
+xgboost>=2.0.0
+
+# Environment and configuration
+python-dotenv>=1.0.0
+pyyaml>=6.0.1
+
+# Database and cache
+redis>=5.0.0
+sqlalchemy>=2.0.0
+
+# Basic ML and visualization
+matplotlib>=3.7.0
+seaborn>=0.12.0
+joblib>=1.3.0
+
+# API integrations
+openai>=1.3.0
+python-telegram-bot>=20.7.0
+
+# Additional utilities
+aiofiles>=23.2.0
+python-multipart>=0.0.6
+schedule>=1.2.0
+psutil>=5.9.0
+
+# Optional: Add these if you need full ML features
+# tensorflow>=2.15.0  # Uncomment for deep learning
+# prophet>=1.1.4      # Uncomment for time series forecasting
