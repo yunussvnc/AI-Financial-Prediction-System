@@ -53,26 +53,7 @@ else:
     CRYPTO_BOT_ENABLED = False
     CRYPTO_ENABLED = False
 
-# OpenAI AI güvenli konfigürasyonu
-try:
-    import openai
-    from config.env_config import env_config
-    
-    if 'OPENAI_ENABLED' not in globals():
-        OPENAI_ENABLED = True
-        # Environment'tan güvenli bir şekilde API key'i al
-        openai_config = env_config.get_openai_config()
-        openai.api_key = openai_config['api_key']
-        print("✅ OpenAI güvenli konfigürasyon ile yüklendi")
-except ImportError as e:
-    if 'OPENAI_ENABLED' not in globals():
-        OPENAI_ENABLED = False
-    print(f"⚠️ OpenAI yüklenemedi: {e}")
-except ValueError as e:
-    OPENAI_ENABLED = False
-    print(f"⚠️ OpenAI konfigürasyon hatası: {e}")
-
-# OpenAI AI konfigürasyonu - merkezi yönetim
+# OpenAI AI konfigürasyonu - merkezi yönetim (tek tanım)
 try:
     import openai
     from config.env_config import env_config
