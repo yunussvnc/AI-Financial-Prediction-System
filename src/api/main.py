@@ -5,8 +5,9 @@ import sys
 import os
 sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(__file__))))
 
-from fastapi import FastAPI, HTTPException, BackgroundTasks
+from fastapi import FastAPI, HTTPException, BackgroundTasks, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 from datetime import datetime
 from typing import Dict, List, Any
@@ -19,6 +20,10 @@ from src.features.technical_indicators.indicators import AdvancedTechnicalIndica
 from src.models.classical.xgboost_model import AdvancedMLModels
 from src.data.collectors.potential_stocks_finder import PotentialStocksFinder
 from src.data.collectors.stock_analyzer import StockAnalyzer
+from src.utils.error_handling import APIError, handle_api_errors, create_error_response, health_checker, setup_basic_health_checks
+
+# Setup health checks
+setup_basic_health_checks()
 
 
 # FastAPI uygulaması
