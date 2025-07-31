@@ -41,6 +41,7 @@ print_feature_status()
 
 # Kripto para entegrasyonu - feature flag ile
 crypto_api = None
+CryptoTradingBot = None
 if feature_flags.is_enabled('CRYPTO_BOT_ENABLED'):
     try:
         from crypto_trading_bot import CryptoTradingBot
@@ -60,6 +61,7 @@ if feature_flags.is_enabled('CRYPTO_BOT_ENABLED'):
         BINANCE_API_KEY = None
         BINANCE_API_SECRET = None
         crypto_api = None
+        CryptoTradingBot = None
 else:
     print("⚠️ Kripto para özelliği devre dışı")
     CRYPTO_BOT_ENABLED = False
@@ -67,6 +69,7 @@ else:
     BINANCE_API_KEY = None
     BINANCE_API_SECRET = None
     crypto_api = None
+    CryptoTradingBot = None
 
 # OpenAI AI konfigürasyonu - merkezi yönetim (tek tanım)
 try:
