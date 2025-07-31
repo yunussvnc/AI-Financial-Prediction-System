@@ -2570,10 +2570,7 @@ Güven: %{confidence*100:.1f} | Beklenen Kâr: %{profit_pct:.2f}
             Risk uyarılarını ve yasal sorumluluk reddi ifadelerini ekle.
             """
             
-            # Gemini AI'dan analiz al
-            with st.spinner("🤖 Gemini AI analizi yapılıyor..."):
-                response = GEMINI_MODEL.generate_content(prompt)
-                ai_analysis = response.text
+            
             
             # Gemini AI analizini güzel formatla göster
             st.markdown("### 🤖 Gemini AI - Profesyonel Hisse Analizi")
@@ -2849,14 +2846,10 @@ Güven: %{confidence*100:.1f} | Beklenen Kâr: %{profit_pct:.2f}
             st.info("Teknik analiz servisi geçici olarak kullanılamıyor.")
             
     def generate_stock_ai_commentary(self, symbol: str, interval: str):
-        """Hisse senedi için dinamik Gemini AI yorumu üret"""
+        """Hisse senedi için AI yorumu üret"""
         try:
-            if GEMINI_ENABLED and GEMINI_MODEL:
-                # Gemini AI ile profesyonel analiz
-                self.generate_gemini_stock_analysis(symbol, interval)
-            else:
-                # Fallback olarak simülasyon analizi
-                self.generate_stock_ai_commentary_simulation(symbol, interval)
+            # Simülasyon analizi kullan
+            self.generate_stock_ai_commentary_simulation(symbol, interval)
                 
         except Exception as e:
             st.error(f"❌ AI analizi hatası: {e}")
@@ -2945,13 +2938,7 @@ Güven: %{confidence*100:.1f} | Beklenen Kâr: %{profit_pct:.2f}
             Risk uyarılarını ve yasal sorumluluk reddi ifadelerini ekle.
             """
             
-            # Gemini AI'dan analiz al
-            with st.spinner("🤖 Gemini AI analizi yapılıyor..."):
-                response = GEMINI_MODEL.generate_content(prompt)
-                ai_analysis = response.text
-            
-            # Gemini AI analizini güzel formatla göster
-            st.markdown("### 🤖 Gemini AI - Profesyonel Hisse Analizi")
+           
             
             # Başlık kartı
             st.markdown(f"""
@@ -3497,12 +3484,8 @@ Güven: %{confidence*100:.1f} | Beklenen Kâr: %{profit_pct:.2f}
     def display_crypto_ai_commentary(self, signal, df, crypto_bot):
         """Gemini AI ile kripto analizi göster"""
         try:
-            if GEMINI_ENABLED and GEMINI_MODEL:
-                # Gemini AI ile gelişmiş analiz
-                self.display_gemini_crypto_analysis(signal, df, crypto_bot)
-            else:
-                # Standart analiz göster
-                self.display_standard_crypto_analysis(signal, df, crypto_bot)
+            # Standart analiz göster
+            self.display_standard_crypto_analysis(signal, df, crypto_bot)
                 
         except Exception as e:
             st.error(f"❌ Kripto AI analizi hatası: {e}")
@@ -3547,13 +3530,26 @@ Güven: %{confidence*100:.1f} | Beklenen Kâr: %{profit_pct:.2f}
             Bu bir yatırım tavsiyesi değil, analiz amaçlı olduğunu belirt.
             """
             
-            # Gemini AI'dan analiz al
-            with st.spinner("🤖 Gemini AI kripto analizi yapılıyor..."):
-                response = GEMINI_MODEL.generate_content(prompt)
-                ai_analysis = response.text
+            # OpenAI API ile analiz yap
+            if OPENAI_ENABLED and openai_client:
+                try:
+                    response = openai_client.chat.completions.create(
+                        model="gpt-4",
+                        messages=[
+                            {"role": "system", "content": "Sen profesyonel bir kripto para analisti ve yatırım danışmanısın. Teknik analiz konusunda uzmansın."},
+                            {"role": "user", "content": prompt}
+                        ],
+                        max_tokens=1000,
+                        temperature=0.7
+                    )
+                    ai_analysis = response.choices[0].message.content
+                except Exception as e:
+                    ai_analysis = f"OpenAI API'den analiz alınamadı: {e}\n\nStandart teknik analiz gösteriliyor."
+            else:
+                ai_analysis = "OpenAI entegrasyonu aktif değil. Standart teknik analiz gösteriliyor."
             
             # Analizi güzel formatla göster
-            st.markdown("### 🤖 Gemini AI - Kripto Analizi")
+            st.markdown("### 🤖 OpenAI GPT-4 - Kripto Analizi")
             
             # Üst bilgi kartı
             st.markdown(f"""
@@ -4191,7 +4187,6 @@ Güven: %{confidence*100:.1f} | Beklenen Kâr: %{profit_pct:.2f}
                 # Modül durumları
                 modules = {
                     "Crypto Bot": CRYPTO_BOT_ENABLED,
-                    "Gemini AI": GEMINI_ENABLED,
                     "Gelişmiş Özellikler": ADVANCED_FEATURES_ENABLED
                 }
                 
@@ -4236,17 +4231,6 @@ Güven: %{confidence*100:.1f} | Beklenen Kâr: %{profit_pct:.2f}
             
             with api_col2:
                 # Gemini AI test
-                if GEMINI_ENABLED and GEMINI_MODEL:
-                    try:
-                        # Basit test
-                        test_response = GEMINI_MODEL.generate_content("Test")
-                        gemini_status = "✅ Aktif" if test_response else "❌ Hatalı"
-                    except:
-                        gemini_status = "❌ Hatalı"
-                else:
-                    gemini_status = "⚪ Yapılandırılmamış"
-                
-                st.write(f"🤖 Gemini AI: {gemini_status}")
             
             # Session state bilgileri
             st.markdown("### 💾 Session State")
