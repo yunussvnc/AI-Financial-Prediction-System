@@ -78,7 +78,6 @@ try:
     OPENAI_ENABLED = True
     # Güvenli environment config kullanımı
     openai_config = env_config.get_openai_config()
-    openai.api_key = openai_config['api_key']
     openai_client = openai.OpenAI(api_key=openai_config['api_key'])
     print("✅ OpenAI başarıyla yüklendi ve yapılandırıldı")
 except ImportError as e:
@@ -88,7 +87,16 @@ except ImportError as e:
 except Exception as e:
     OPENAI_ENABLED = False
     openai_client = None
-    print(f"❌ OpenAI hatası: {e}")
+    print(f"❌ OpenAI yapılandırma hatası: {e}")
+    # Fallback - basit client
+    try:
+        import openai
+        openai_client = openai.OpenAI(api_key=os.getenv('OPENAI_API_KEY', ''))
+        if openai_client and os.getenv('OPENAI_API_KEY'):
+            OPENAI_ENABLED = True
+            print("✅ OpenAI fallback client başarılı")
+    except Exception as fallback_error:
+        print(f"❌ OpenAI fallback hatası: {fallback_error}")
 
 # Gelişmiş özellikler - feature flag ile
 if feature_flags.is_enabled('ADVANCED_FEATURES_ENABLED'):
