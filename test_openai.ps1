@@ -14,7 +14,8 @@ try {
     Write-Host "Model: $($response.model_used)"
     Write-Host "Analiz:"
     Write-Host $response.analysis
-} catch {
+}
+catch {
     Write-Host "❌ Hata: $($_.Exception.Message)"
     Write-Host "Detay: $($_.ErrorDetails.Message)"
 }
