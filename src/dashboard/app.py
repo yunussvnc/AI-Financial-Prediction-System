@@ -36,9 +36,11 @@ TELEGRAM_BOT_ENABLED = feature_flags.is_enabled('TELEGRAM_BOT_ENABLED')
 print_feature_status()
 
 # Kripto para entegrasyonu - feature flag ile
+crypto_api = None
 if feature_flags.is_enabled('CRYPTO_BOT_ENABLED'):
     try:
         from crypto_trading_bot import CryptoTradingBot
+        from crypto_integration import crypto_api
         try:
             from binance_config import BINANCE_API_KEY, BINANCE_API_SECRET
         except ImportError:
@@ -53,12 +55,14 @@ if feature_flags.is_enabled('CRYPTO_BOT_ENABLED'):
         CRYPTO_ENABLED = False
         BINANCE_API_KEY = None
         BINANCE_API_SECRET = None
+        crypto_api = None
 else:
     print("⚠️ Kripto para özelliği devre dışı")
     CRYPTO_BOT_ENABLED = False
     CRYPTO_ENABLED = False
     BINANCE_API_KEY = None
     BINANCE_API_SECRET = None
+    crypto_api = None
 
 # OpenAI AI konfigürasyonu - merkezi yönetim (tek tanım)
 try:
