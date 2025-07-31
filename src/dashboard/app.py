@@ -28,8 +28,6 @@ NEW_FEATURES_ENABLED = feature_flags.is_enabled('NEW_FEATURES_ENABLED')
 CRYPTO_ENABLED = feature_flags.is_enabled('CRYPTO_BOT_ENABLED')
 BINANCE_API_KEY = None
 BINANCE_API_SECRET = None
-GEMINI_ENABLED = False
-GEMINI_MODEL = None
 TELEGRAM_BOT_ENABLED = feature_flags.is_enabled('TELEGRAM_BOT_ENABLED')
 
 # Eksik nesneleri tanımla
