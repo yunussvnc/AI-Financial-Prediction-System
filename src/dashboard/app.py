@@ -135,22 +135,6 @@ else:
     print("⚠️ Finnhub API devre dışı")
     FINNHUB_ENABLED = False
 
-# OpenAI AI konfigürasyonu - merkezi yönetim
-try:
-    import openai
-    from config.env_config import env_config
-    OPENAI_ENABLED = True
-    # Güvenli environment config kullanımı
-    openai_config = env_config.get_openai_config()
-    openai.api_key = openai_config['api_key']
-    print("✅ OpenAI başarıyla yüklendi ve yapılandırıldı")
-except ImportError as e:
-    OPENAI_ENABLED = False
-    print(f"⚠️ OpenAI yüklenemedi: {e}")
-except Exception as e:
-    OPENAI_ENABLED = False
-    print(f"❌ OpenAI hatası: {e}")
-
 # Kripto Trading Bot entegrasyonu - merkezi feature flag yönetimi
 if feature_flags.is_enabled('CRYPTO_BOT_ENABLED'):
     try:
