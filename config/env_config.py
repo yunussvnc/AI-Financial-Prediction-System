@@ -67,15 +67,7 @@ class EnvironmentConfig:
         
         return True
     
-    @classmethod
-    def get_openai_config(cls) -> dict:
-        """OpenAI yapılandırmasını döndür"""
-        return {
-            'api_key': cls.OPENAI_API_KEY,
-            'model': cls.MODEL_NAME,
-            'temperature': cls.MODEL_TEMPERATURE,
-            'max_tokens': cls.MAX_TOKENS
-        }
+
 
 
 # Global config instance
