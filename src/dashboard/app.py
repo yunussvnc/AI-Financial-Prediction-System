@@ -32,6 +32,10 @@ GEMINI_ENABLED = False
 GEMINI_MODEL = None
 TELEGRAM_BOT_ENABLED = feature_flags.is_enabled('TELEGRAM_BOT_ENABLED')
 
+# Eksik nesneleri tanımla
+crypto_api = None
+CryptoTradingBot = None
+
 # Feature status yazdır
 print_feature_status()
 
