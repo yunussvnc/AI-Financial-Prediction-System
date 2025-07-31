@@ -20,7 +20,6 @@ from config.settings import config
 from config.feature_flags import feature_flags, print_feature_status
 
 # Global değişkenleri tanımla - Pylance hatalarını önlemek için
-OPENAI_ENABLED = feature_flags.is_enabled('OPENAI_ENABLED')
 CRYPTO_BOT_ENABLED = feature_flags.is_enabled('CRYPTO_BOT_ENABLED')
 FINNHUB_ENABLED = feature_flags.is_enabled('FINNHUB_ENABLED')
 ADVANCED_FEATURES_ENABLED = feature_flags.is_enabled('ADVANCED_FEATURES_ENABLED')
@@ -71,32 +70,26 @@ else:
     crypto_api = None
     CryptoTradingBot = None
 
-# OpenAI AI konfigürasyonu - merkezi yönetim (tek tanım)
+# OpenAI konfigürasyonu - basit ve güvenli
+OPENAI_ENABLED = False
+openai_client = None
+
 try:
     import openai
-    from config.env_config import env_config
-    OPENAI_ENABLED = True
-    # Güvenli environment config kullanımı
-    openai_config = env_config.get_openai_config()
-    openai_client = openai.OpenAI(api_key=openai_config['api_key'])
-    print("✅ OpenAI başarıyla yüklendi ve yapılandırıldı")
-except ImportError as e:
-    OPENAI_ENABLED = False
-    openai_client = None
-    print(f"⚠️ OpenAI yüklenemedi: {e}")
+    api_key = os.getenv('OPENAI_API_KEY', '')
+    
+    if api_key:
+        # En basit OpenAI client
+        openai_client = openai.OpenAI(api_key=api_key)
+        OPENAI_ENABLED = True
+        print("✅ OpenAI başarıyla yüklendi ve yapılandırıldı")
+    else:
+        print("⚠️ OPENAI_API_KEY bulunamadı - OpenAI devre dışı")
+        
 except Exception as e:
     OPENAI_ENABLED = False
     openai_client = None
-    print(f"❌ OpenAI yapılandırma hatası: {e}")
-    # Fallback - basit client
-    try:
-        import openai
-        openai_client = openai.OpenAI(api_key=os.getenv('OPENAI_API_KEY', ''))
-        if openai_client and os.getenv('OPENAI_API_KEY'):
-            OPENAI_ENABLED = True
-            print("✅ OpenAI fallback client başarılı")
-    except Exception as fallback_error:
-        print(f"❌ OpenAI fallback hatası: {fallback_error}")
+    print(f"❌ OpenAI hatası: {e}")
 
 # Gelişmiş özellikler - feature flag ile
 if feature_flags.is_enabled('ADVANCED_FEATURES_ENABLED'):
