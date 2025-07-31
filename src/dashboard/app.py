@@ -448,7 +448,7 @@ class ModernDashboardApp:
         """API'den tahmin alır"""
         try:
             # Kripto para kontrolü
-            if symbol in self.crypto_symbols and CRYPTO_ENABLED:
+            if symbol in self.crypto_symbols and CRYPTO_ENABLED and crypto_api:
                 return crypto_api.get_crypto_prediction(symbol)
             
             # Normal hisse senedi tahmini
@@ -1637,6 +1637,10 @@ Güven: %{confidence*100:.1f} | Beklenen Kâr: %{profit_pct:.2f}
             st.error("❌ Kripto para entegrasyonu aktif değil!")
             return
         
+        if not crypto_api:
+            st.error("❌ Kripto API yüklenemedi!")
+            return
+        
         # En iyi fırsatları göster
         st.markdown("### 🚀 En İyi Kripto Fırsatları")
         
@@ -1658,7 +1662,10 @@ Güven: %{confidence*100:.1f} | Beklenen Kâr: %{profit_pct:.2f}
         
         crypto_data = []
         for symbol in self.crypto_symbols:
-            prediction = crypto_api.get_crypto_prediction(symbol)
+            if crypto_api:
+                prediction = crypto_api.get_crypto_prediction(symbol)
+            else:
+                prediction = None
             crypto_data.append({
                 'Coin': symbol.replace('USDT', ''),
                 'Fiyat': f"${prediction['current_price']:.6f}",
@@ -1703,9 +1710,12 @@ Güven: %{confidence*100:.1f} | Beklenen Kâr: %{profit_pct:.2f}
         
         strong_signals = []
         for symbol in self.crypto_symbols:
-            prediction = crypto_api.get_crypto_prediction(symbol)
-            if prediction['confidence'] >= min_confidence:
-                strong_signals.append(prediction)
+            if crypto_api:
+                prediction = crypto_api.get_crypto_prediction(symbol)
+                if prediction and prediction.get('confidence', 0) >= min_confidence:
+                    strong_signals.append(prediction)
+            else:
+                st.warning("⚠️ Crypto API mevcut değil")
         
         # Güven seviyesine göre sırala
         strong_signals.sort(key=lambda x: x['confidence'], reverse=True)
@@ -1732,7 +1742,10 @@ Güven: %{confidence*100:.1f} | Beklenen Kâr: %{profit_pct:.2f}
             
             for i, crypto in enumerate(selected_cryptos):
                 symbol = crypto + 'USDT'
-                prediction = crypto_api.get_crypto_prediction(symbol)
+                if crypto_api:
+                    prediction = crypto_api.get_crypto_prediction(symbol)
+                else:
+                    prediction = None
                 
                 with cols[i]:
                     self.display_live_crypto_price(prediction)
