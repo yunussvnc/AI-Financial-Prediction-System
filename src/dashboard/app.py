@@ -1926,12 +1926,15 @@ Güven: %{confidence*100:.1f} | Beklenen Kâr: %{profit_pct:.2f}
             return
             
         # Kripto bot oluştur
-        if BINANCE_API_KEY and BINANCE_API_SECRET:
+        if CryptoTradingBot and BINANCE_API_KEY and BINANCE_API_SECRET:
             crypto_bot = CryptoTradingBot(BINANCE_API_KEY, BINANCE_API_SECRET)
             st.success("🔑 Binance API ile gerçek veri modu aktif")
-        else:
+        elif CryptoTradingBot:
             crypto_bot = CryptoTradingBot()
             st.info("📊 Halka açık veriler kullanılıyor")
+        else:
+            st.error("❌ CryptoTradingBot sınıfı yüklenemedi!")
+            return
         
         # Analiz seçenekleri
         st.markdown("### 🎛️ Analiz Seçenekleri")
@@ -2440,10 +2443,13 @@ Güven: %{confidence*100:.1f} | Beklenen Kâr: %{profit_pct:.2f}
         # Manuel yenileme butonu
         if st.button("🔄 Şimdi Tara", key="manual_crypto_refresh"):
             # Kripto bot oluştur
-            if BINANCE_API_KEY and BINANCE_API_SECRET:
+            if CryptoTradingBot and BINANCE_API_KEY and BINANCE_API_SECRET:
                 crypto_bot = CryptoTradingBot(BINANCE_API_KEY, BINANCE_API_SECRET)
-            else:
+            elif CryptoTradingBot:
                 crypto_bot = CryptoTradingBot()
+            else:
+                st.error("❌ CryptoTradingBot sınıfı yüklenemedi!")
+                return
             
             with st.spinner("Anlık fırsatlar taranıyor..."):
                 self.run_crypto_single_scan(crypto_bot)
@@ -3926,7 +3932,7 @@ Güven: %{confidence*100:.1f} | Beklenen Kâr: %{profit_pct:.2f}
                 if 'trading_automation' not in st.session_state:
                     # Crypto bot'u automation'a bağla
                     crypto_bot = None
-                    if CRYPTO_BOT_ENABLED:
+                    if CRYPTO_BOT_ENABLED and CryptoTradingBot:
                         try:
                             crypto_bot = CryptoTradingBot(BINANCE_API_KEY, BINANCE_API_SECRET)
                         except:
@@ -4221,7 +4227,7 @@ Güven: %{confidence*100:.1f} | Beklenen Kâr: %{profit_pct:.2f}
             
             with api_col1:
                 # Binance API test
-                if CRYPTO_BOT_ENABLED and BINANCE_API_KEY:
+                if CRYPTO_BOT_ENABLED and CryptoTradingBot and BINANCE_API_KEY:
                     try:
                         crypto_bot = CryptoTradingBot(BINANCE_API_KEY, BINANCE_API_SECRET)
                         # Basit ping test
