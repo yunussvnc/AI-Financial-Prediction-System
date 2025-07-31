@@ -36,6 +36,10 @@ class FeatureFlags:
         self._features['TENSORFLOW_ENABLED'] = self._check_tensorflow()
         self._features['PROPHET_ENABLED'] = self._check_prophet()
         
+        # Legacy features
+        self._features['GEMINI_ENABLED'] = False  # Deprecated
+        self._features['CRYPTO_ENABLED'] = self._features['CRYPTO_BOT_ENABLED']
+        
     def _check_openai(self) -> bool:
         """Check OpenAI availability"""
         try:

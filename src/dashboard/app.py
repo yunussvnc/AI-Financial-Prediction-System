@@ -19,15 +19,18 @@ sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '../../'
 from config.settings import config
 from config.feature_flags import feature_flags, print_feature_status
 
-# Global değişkenleri tanımla
-OPENAI_ENABLED = False
-CRYPTO_BOT_ENABLED = False
-FINNHUB_ENABLED = False
-ADVANCED_FEATURES_ENABLED = False
-NEW_FEATURES_ENABLED = False
-CRYPTO_ENABLED = False
+# Global değişkenleri tanımla - Pylance hatalarını önlemek için
+OPENAI_ENABLED = feature_flags.is_enabled('OPENAI_ENABLED')
+CRYPTO_BOT_ENABLED = feature_flags.is_enabled('CRYPTO_BOT_ENABLED')
+FINNHUB_ENABLED = feature_flags.is_enabled('FINNHUB_ENABLED')
+ADVANCED_FEATURES_ENABLED = feature_flags.is_enabled('ADVANCED_FEATURES_ENABLED')
+NEW_FEATURES_ENABLED = feature_flags.is_enabled('NEW_FEATURES_ENABLED')
+CRYPTO_ENABLED = feature_flags.is_enabled('CRYPTO_BOT_ENABLED')
 BINANCE_API_KEY = None
 BINANCE_API_SECRET = None
+GEMINI_ENABLED = False
+GEMINI_MODEL = None
+TELEGRAM_BOT_ENABLED = feature_flags.is_enabled('TELEGRAM_BOT_ENABLED')
 
 # Feature status yazdır
 print_feature_status()
@@ -48,10 +51,14 @@ if feature_flags.is_enabled('CRYPTO_BOT_ENABLED'):
         print(f"⚠️ Kripto Trading Bot yüklenemedi: {e}")
         CRYPTO_BOT_ENABLED = False
         CRYPTO_ENABLED = False
+        BINANCE_API_KEY = None
+        BINANCE_API_SECRET = None
 else:
     print("⚠️ Kripto para özelliği devre dışı")
     CRYPTO_BOT_ENABLED = False
     CRYPTO_ENABLED = False
+    BINANCE_API_KEY = None
+    BINANCE_API_SECRET = None
 
 # OpenAI AI konfigürasyonu - merkezi yönetim (tek tanım)
 try:
@@ -404,6 +411,14 @@ class ModernDashboardApp:
     """Modern dashboard uygulama sınıfı"""
     
     def __init__(self):
+        # Feature flags'leri kontrol et
+        self.openai_enabled = feature_flags.is_enabled('OPENAI_ENABLED')
+        self.crypto_bot_enabled = feature_flags.is_enabled('CRYPTO_BOT_ENABLED')
+        self.finnhub_enabled = feature_flags.is_enabled('FINNHUB_ENABLED')
+        self.advanced_features_enabled = feature_flags.is_enabled('ADVANCED_FEATURES_ENABLED')
+        self.new_features_enabled = feature_flags.is_enabled('NEW_FEATURES_ENABLED')
+        
+        # API konfigürasyonu
         # Eğer host 0.0.0.0 ise localhost kullan
         api_host = config.app.api_host
         if api_host == "0.0.0.0":
@@ -1882,7 +1897,7 @@ Güven: %{confidence*100:.1f} | Beklenen Kâr: %{profit_pct:.2f}
         """Kripto para analiz sayfası"""
         st.markdown("## 🪙 Kripto Para Analizi")
         
-        if not CRYPTO_BOT_ENABLED:
+        if not self.crypto_bot_enabled:
             st.error("❌ Kripto Trading Bot yüklenemedi!")
             return
             
