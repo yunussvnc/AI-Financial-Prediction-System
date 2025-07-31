@@ -2478,14 +2478,10 @@ Güven: %{confidence*100:.1f} | Beklenen Kâr: %{profit_pct:.2f}
                     st.metric(label=symbol.replace('USDT', ''), value="N/A")
     
     def generate_stock_ai_commentary(self, symbol: str, interval: str):
-        """Hisse senedi için dinamik Gemini AI yorumu üret"""
+        """Hisse senedi için AI yorumu üret"""
         try:
-            if GEMINI_ENABLED and GEMINI_MODEL:
-                # Gemini AI ile profesyonel analiz
-                self.generate_gemini_stock_analysis(symbol, interval)
-            else:
-                # Fallback olarak simülasyon analizi
-                self.generate_stock_ai_commentary_simulation(symbol, interval)
+            # Simülasyon analizi kullan
+            self.generate_stock_ai_commentary_simulation(symbol, interval)
                 
         except Exception as e:
             st.error(f"❌ AI analizi hatası: {e}")
