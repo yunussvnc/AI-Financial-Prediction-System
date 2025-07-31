@@ -49,6 +49,12 @@ class APIConfig:
     quandl_key: str = os.getenv("QUANDL_KEY", "")
     quandl_base_url: str = "https://www.quandl.com/api/v3"
     
+    # OpenAI API
+    openai_api_key: str = os.getenv("OPENAI_API_KEY", "")
+    openai_model: str = os.getenv("OPENAI_MODEL", "gpt-4")
+    openai_max_tokens: int = int(os.getenv("OPENAI_MAX_TOKENS", "1500"))
+    openai_temperature: float = float(os.getenv("OPENAI_TEMPERATURE", "0.7"))
+    
     # Binance API (Kripto)
     binance_key: str = os.getenv("BINANCE_KEY", "")
     binance_secret: str = os.getenv("BINANCE_SECRET", "")
