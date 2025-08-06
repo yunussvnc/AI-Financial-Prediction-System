@@ -1,52 +1,76 @@
-# Financial Market Prediction System
+# 🚀 AI-Powered Financial Market Prediction System
 
-A comprehensive financial market prediction system for Turkish stocks (BIST) using machine learning and technical analysis.
+**Türk hisse senetleri (BIST) ve kripto para piyasaları için gelişmiş AI destekli tahmin ve analiz sistemi**
 
-## 🏗️ Project Structure
+## 📋 Proje Özellikleri
+
+### 🎯 Ana Özellikler
+- **🏦 BIST Hisse Senetleri Analizi**: 52+ Türk hisse senedi destekli gerçek zamanlı analiz
+- **₿ Kripto Para Trading Bot**: Bitcoin, Ethereum ve 20+ altcoin için anlık sinyal üretimi
+- **🤖 AI Analiz Motoru**: OpenAI GPT-4 destekli profesyonel yatırım önerileri
+- **📈 Teknik Analiz**: 50+ teknik gösterge (RSI, MACD, Bollinger Bands, vb.)
+- **⚡ Gerçek Zamanlı Veri**: Yahoo Finance ve Binance API entegrasyonu
+- **📱 Modern Dashboard**: Streamlit tabanlı responsive web arayüzü
+- **🔔 Telegram Bot**: Anlık sinyal bildirimleri ve otomasyon
+
+## 🏗️ Proje Yapısı
 
 ```
-├── src/                    # Source code
+├── src/                    # Kaynak kod
 │   ├── api/               # FastAPI REST API
-│   ├── dashboard/         # Streamlit web interface
-│   ├── data/             # Data collection & processing
-│   ├── features/         # Technical indicators
-│   └── models/           # ML models
-├── data/                  # Data storage
-│   ├── raw/              # Raw market data
-│   ├── processed/        # Cleaned data
-│   └── models/           # Trained models
+│   ├── dashboard/         # Streamlit web arayüzü
+│   ├── data/             # Veri toplama ve işleme
+│   ├── features/         # Teknik göstergeler
+│   └── models/           # ML modelleri
+├── data/                  # Veri depolama
+│   ├── raw/              # Ham piyasa verisi
+│   ├── processed/        # Temizlenmiş veri
+│   └── models/           # Eğitilmiş modeller
 ├── notebooks/            # Jupyter notebooks
-├── logs/                 # Application logs
-└── config/              # Configuration files
+├── logs/                 # Uygulama logları
+└── config/              # Konfigürasyon dosyaları
 ```
 
-## 🚀 Quick Start
+## 🚀 Hızlı Başlangıç
 
-### Option 1: Python Virtual Environment (Recommended for Development)
+### 1. Kurulum
 
 ```bash
-# Create and activate virtual environment
+# Repository'yi klonlayın
+git clone https://github.com/yunussvnc/Geli-misBorsaAIbotu.git
+cd Geli-misBorsaAIbotu
+
+# Virtual environment oluşturun
 python -m venv venv
-venv\\Scripts\\activate  # Windows
+venv\Scripts\activate  # Windows
 # source venv/bin/activate  # Linux/Mac
 
-# Install dependencies
-pip install -r requirements-light.txt
+# Bağımlılıkları yükleyin
+pip install -r requirements.txt
 
-# Create demo models (first time only)
-python create_demo_models.py
-
-# Start the API
-python src/main.py
-
-# Start the dashboard (in another terminal)
-streamlit run src/dashboard/app.py --server.port 8502
+# Çevre değişkenlerini ayarlayın
+copy .env.example .env
+# .env dosyasını düzenleyip API anahtarlarınızı ekleyin
 ```
 
-**Accessible URLs:**
+### 2. İlk Çalıştırma
 
-- API: http://localhost:8001
-- Dashboard: http://localhost:8502
+```bash
+# Demo modelleri oluşturun (sadece ilk sefer)
+python create_demo_models.py
+
+# API sunucusunu başlatın
+python src/main.py
+
+# Dashboard'u başlatın (yeni terminal)
+streamlit run src/dashboard/app.py --server.port 8501
+```
+
+### 3. Erişim Adresleri
+
+- **Dashboard**: http://localhost:8501
+- **API Docs**: http://localhost:8001/docs
+- **Health Check**: http://localhost:8001/health
 
 ### Option 2: Docker (Optional - Production Deployment)
 
@@ -130,3 +154,16 @@ Logs are stored in `logs/app.log` with rotation and configurable levels.
 ## 📄 License
 
 This project is licensed under the MIT License.
+
+## ⚠️ Disclaimer
+
+Bu sistem eğitim ve araştırma amaçlıdır. Yatırım tavsiyesi değildir. Kripto para ve hisse senedi yatırımları risklidir. Sadece kaybetmeyi göze alabileceğiniz para ile yatırım yapın.
+
+## 📞 İletişim
+
+- GitHub Issues: [Sorun bildir](https://github.com/yunussvnc/Geli-misBorsaAIbotu/issues)
+- Repository: [GitHub](https://github.com/yunussvnc/Geli-misBorsaAIbotu)
+
+---
+
+⭐ Bu projeyi beğendiyseniz yıldız verin!
