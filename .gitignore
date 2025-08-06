@@ -60,6 +60,36 @@ data/models/*
 # Jupyter
 .ipynb_checkpoints/
 
-# Environment variables
+# Environment variables (GİZLİ DOSYALAR - ASLA YÜKLENMEMELİ!)
 .env
-.env.local
+.env.*
+*.env
+config.ini
+settings.ini
+
+# API Keys ve Credentials (ÇOK ÖNEMLİ!)
+*_config.py
+binance_config.py
+openai_config.py
+telegram_config.py
+api_keys.py
+credentials.py
+secrets.py
+keys/
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+db.sqlite3
+
+# Model files (büyük dosyalar)
+*.h5
+*.pkl
+*.joblib
+*.model
+
+# Test Coverage
+.coverage
+.pytest_cache/
+htmlcov/
