@@ -37,8 +37,8 @@
 
 ```bash
 # Repository'yi klonlayın
-git clone https://github.com/yunussvnc/Geli-misBorsaAIbotu.git
-cd Geli-misBorsaAIbotu
+git clone https://github.com/yunussvnc/AI-Financial-Prediction-System.git
+cd AI-Financial-Prediction-System
 
 # Virtual environment oluşturun
 python -m venv venv
@@ -161,8 +161,8 @@ Bu sistem eğitim ve araştırma amaçlıdır. Yatırım tavsiyesi değildir. Kr
 
 ## 📞 İletişim
 
-- GitHub Issues: [Sorun bildir](https://github.com/yunussvnc/Geli-misBorsaAIbotu/issues)
-- Repository: [GitHub](https://github.com/yunussvnc/Geli-misBorsaAIbotu)
+- GitHub Issues: [Sorun bildir](https://github.com/yunussvnc/AI-Financial-Prediction-System/issues)
+- Repository: [GitHub](https://github.com/yunussvnc/AI-Financial-Prediction-System)
 
 ---
 
