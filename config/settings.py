@@ -4,6 +4,9 @@ Proje konfigürasyon ayarları
 import os
 from typing import List
 from dataclasses import dataclass, field
+from dotenv import load_dotenv
+
+load_dotenv()
 
 @dataclass
 class DatabaseConfig:

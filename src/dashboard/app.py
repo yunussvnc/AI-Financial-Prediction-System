@@ -13,7 +13,9 @@ import time
 from typing import Dict, List, Optional
 import sys
 import os
+from dotenv import load_dotenv
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '../../')))
+load_dotenv()
 
 # Feature flags ile kontrollü değişken tanımlamaları
 from config.settings import config

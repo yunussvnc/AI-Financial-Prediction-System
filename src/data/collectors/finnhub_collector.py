@@ -8,13 +8,15 @@ import pandas as pd
 from datetime import datetime, timedelta
 import time
 import logging
+import os
 from typing import Dict, List, Optional
 
 class FinnhubAPI:
     """Finnhub API için client"""
     
     def __init__(self, api_key: str = None):
-        self.api_key = api_key or "d23o95hr01qv4g01gtgd23o95hr01qv4g01gth0"  # Sizin API key
+        # Environment-first API key resolution to avoid hardcoded credentials.
+        self.api_key = api_key or os.getenv("FINNHUB_KEY", "")
         self.base_url = "https://finnhub.io/api/v1"
         self.session = requests.Session()
         self.session.params = {'token': self.api_key}
