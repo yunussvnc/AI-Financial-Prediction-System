@@ -64,6 +64,7 @@ data/models/*
 .env
 .env.*
 *.env
+!.env.example
 config.ini
 settings.ini
 
